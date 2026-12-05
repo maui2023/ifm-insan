@@ -2,8 +2,54 @@
   'use strict';
 
   var AUTH_SESSION_KEY = 'ifm_admin_mock_auth';
+  var LANG_STORAGE_KEY = 'ifm_admin_lang';
   var DEFAULT_USER = 'admin';
   var DEFAULT_PASS = 'admin';
+
+  var currentLang = window.IFM_PORTAL_I18N.getSavedLang(LANG_STORAGE_KEY, 'ms');
+
+  function t(key, vars) {
+    return window.IFM_PORTAL_I18N.t(currentLang, key, vars);
+  }
+
+  function syncLanguageSelectors(lang) {
+    var ids = ['admin-login-lang-select', 'admin-lang-select', 'sd09-lang-select', 'laf-lang-select', 'dsi-lang-select'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el) el.value = lang;
+    }
+  }
+
+  function applyLanguage(lang, syncSubSelects) {
+    currentLang = lang || 'ms';
+    window.IFM_PORTAL_I18N.saveLang(LANG_STORAGE_KEY, currentLang);
+    window.IFM_PORTAL_I18N.applyHtmlLang(currentLang);
+    document.title = t('admin.pageTitle');
+
+    var loginSel = document.getElementById('admin-login-lang-select');
+    var adminSel = document.getElementById('admin-lang-select');
+    if (loginSel) loginSel.value = currentLang;
+    if (adminSel) adminSel.value = currentLang;
+    if (syncSubSelects) {
+      syncLanguageSelectors(currentLang);
+    }
+
+    window.IFM_PORTAL_I18N.translateDom(currentLang, document);
+
+    var guideEl = document.getElementById('guide-grid-container');
+    if (guideEl) {
+      guideEl.innerHTML = t('admin.guideHtml');
+    }
+
+    var errEl = document.getElementById('login-error');
+    if (errEl && !errEl.hidden) {
+      errEl.textContent = t('admin.loginError');
+    }
+
+    if (isLoggedIn()) {
+      renderDashboard();
+    }
+  }
 
   var FALLBACK_DUMMY = {
     ifmMockupExportVersion: '1.0-mockup',
@@ -267,25 +313,25 @@
 
   function formatStatusBadge(evalRes) {
     if (evalRes.status === 'READY') {
-      return '<span class="badge badge-ready">Sedia untuk LAF</span>';
+      return '<span class="badge badge-ready">' + escapeHtml(t('admin.badgeReady')) + '</span>';
     }
     if (evalRes.status === 'PENDING_NUMERIC') {
-      return '<span class="badge badge-pending">Menunggu Petunjuk Angka</span>';
+      return '<span class="badge badge-pending">' + escapeHtml(t('admin.badgePendingNumeric')) + '</span>';
     }
     if (evalRes.status === 'INCOMPLETE') {
-      return '<span class="badge badge-incomplete">Respons Belum Lengkap</span>';
+      return '<span class="badge badge-incomplete">' + escapeHtml(t('admin.badgeIncomplete')) + '</span>';
     }
     if (evalRes.status === 'CONDITION_C') {
-      return '<span class="badge badge-danger">Keadaan C (Sekatan)</span>';
+      return '<span class="badge badge-danger">' + escapeHtml(t('admin.badgeCondCFull')) + '</span>';
     }
-    return '<span class="badge badge-danger">Ralat Pemprosesan</span>';
+    return '<span class="badge badge-danger">' + escapeHtml(t('admin.badgeErrorFull')) + '</span>';
   }
 
   function formatConditionBadge(evalRes) {
-    if (evalRes.condition === 'A') return '<span class="badge badge-navy">Keadaan A</span>';
-    if (evalRes.condition === 'B') return '<span class="badge badge-gold">Keadaan B</span>';
-    if (evalRes.condition === 'C') return '<span class="badge badge-danger">Keadaan C</span>';
-    if (evalRes.condition === 'ERROR') return '<span class="badge badge-danger">Ralat</span>';
+    if (evalRes.condition === 'A') return '<span class="badge badge-navy">' + escapeHtml(t('admin.badgeCondA')) + '</span>';
+    if (evalRes.condition === 'B') return '<span class="badge badge-gold">' + escapeHtml(t('admin.badgeCondB')) + '</span>';
+    if (evalRes.condition === 'C') return '<span class="badge badge-danger">' + escapeHtml(t('admin.badgeCondC')) + '</span>';
+    if (evalRes.condition === 'ERROR') return '<span class="badge badge-danger">' + escapeHtml(t('admin.badgeError')) + '</span>';
     return '—';
   }
 
@@ -336,10 +382,10 @@
         var ev = filtered[i].evalRes;
         var p = r.participant || {};
         var numericLabel = (r.numericIndicators && r.numericIndicators.locked)
-          ? '<span class="badge badge-ready">LOCKED</span>'
-          : '<span class="badge badge-pending">Belum Kunci</span>';
+          ? '<span class="badge badge-ready">' + escapeHtml(t('admin.badgeLocked')) + '</span>'
+          : '<span class="badge badge-pending">' + escapeHtml(t('admin.badgeNotLocked')) + '</span>';
         var routeLabel = (r.routeSelection && r.routeSelection.confirmed)
-          ? '<span class="badge badge-navy">Laluan ' + r.routeSelection.route + '</span>'
+          ? '<span class="badge badge-navy">' + escapeHtml(t('admin.badgeRoute', { route: r.routeSelection.route })) + '</span>'
           : '—';
         var reprocessTag = r.isReprocessed11A ? ' <span class="badge badge-gold">11A</span>' : '';
 
@@ -350,10 +396,10 @@
           '<td>' + formatConditionBadge(ev) + '</td>' +
           '<td>' + numericLabel + '</td>' +
           '<td>' + routeLabel + '</td>' +
-          '<td><button type="button" class="btn btn-primary btn-sm btn-open-record" data-record-id="' + escapeHtml(r.recordId) + '">Urus / LAF</button></td>' +
+          '<td><button type="button" class="btn btn-primary btn-sm btn-open-record" data-record-id="' + escapeHtml(r.recordId) + '">' + escapeHtml(t('admin.btnOpenRecord')) + '</button></td>' +
           '</tr>';
       }
-      tbody.innerHTML = html || '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Tiada rekod sepadan dengan penapis.</td></tr>';
+      tbody.innerHTML = html || '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">' + escapeHtml(t('admin.noMatchingRecords')) + '</td></tr>';
 
       var btns = tbody.querySelectorAll('.btn-open-record');
       for (var b = 0; b < btns.length; b++) {
@@ -398,28 +444,35 @@
     var p = record.participant || {};
 
     document.getElementById('detail-heading').textContent = (p.fullName || '-') + ' (' + (p.participantId || '-') + ')';
-    document.getElementById('detail-subheading').textContent =
-      'ID Rekod: ' + record.recordId +
-      (record.parentRecordId ? ' | Pautan 11A daripada: ' + record.parentRecordId : '') +
-      ' | Bahasa pilihan: ' + (record.lang || 'ms');
+    var parentText = record.parentRecordId
+      ? t('admin.detailSubParentFmt', { parentId: record.parentRecordId })
+      : '';
+    document.getElementById('detail-subheading').textContent = t('admin.detailSubFmt', {
+      id: record.recordId,
+      parent: parentText,
+      lang: record.lang || 'ms'
+    });
 
     // Status Banner
     var banner = document.getElementById('detail-status-banner');
     if (ev.status === 'READY') {
       banner.className = 'alert-box alert-success';
-      banner.textContent = 'Status: Sedia untuk Analisis & LAF (Keadaan ' + ev.condition + '). Semua 20 respons sah dan Petunjuk Angka telah dikunci.';
+      banner.textContent = t('admin.bannerReady', { cond: ev.condition });
     } else if (ev.status === 'PENDING_NUMERIC') {
       banner.className = 'alert-box alert-warn';
-      banner.textContent = 'Status: Menunggu Petunjuk Angka. 20 respons lengkap, sila kunci Petunjuk Angka melalui Simulator Team Pengasas di bawah.';
+      banner.textContent = t('admin.bannerPendingNumeric');
     } else if (ev.status === 'CONDITION_C') {
       banner.className = 'alert-box alert-error';
-      banner.textContent = 'KEADAAN C (SEKATAN KESELAMATAN): Kedua-dua set soalan Kecenderungan & Berstruktur menghasilkan 0 tick. Tiada LAF rasmi dan tiada laluan DSI dibenarkan.';
+      banner.textContent = t('admin.bannerCondC');
     } else if (ev.status === 'ERROR_STRUCTURED_ZERO') {
       banner.className = 'alert-box alert-error';
-      banner.textContent = 'RALAT PEMPROSESAN: Soalan Berstruktur menghasilkan 0 tick. Analisis ditahan mengikut peraturan SD-07.';
+      banner.textContent = t('admin.bannerErrorZero');
     } else {
       banner.className = 'alert-box alert-info';
-      banner.textContent = 'Status: Respons belum lengkap (Kecenderungan: ' + ev.tendency.answeredCount + '/10, Berstruktur: ' + ev.structured.answeredCount + '/10).';
+      banner.textContent = t('admin.bannerIncomplete', {
+        t: ev.tendency.answeredCount,
+        s: ev.structured.answeredCount
+      });
     }
 
     // Team Pengasas Panel
@@ -427,8 +480,8 @@
     document.getElementById('tp-dob').textContent = p.dob || '-';
     var ni = record.numericIndicators || {};
     document.getElementById('tp-lock-status').textContent = ni.locked
-      ? 'TERKUNCI (' + (ni.formulaVersion || '-') + ' @ ' + (ni.lockedAt || '-') + ')'
-      : 'Belum Dikunci';
+      ? t('admin.tpLockedVal', { ver: ni.formulaVersion || '-', at: ni.lockedAt || '-' })
+      : t('admin.tpUnlockedVal');
 
     var tpInputArea = document.getElementById('tp-input-area');
     var tp11aArea = document.getElementById('tp-11a-area');
@@ -453,9 +506,9 @@
       var sumVal = ev.status === 'READY' ? ev.totals[d] : '—';
       var cat = '—';
       if (ev.status === 'READY') {
-        if (ev.totals[d] >= 2) cat = '<span class="badge badge-ready">Fungsi Awal</span>';
-        else if (ev.totals[d] === 1) cat = '<span class="badge badge-navy">Fungsi Sokongan</span>';
-        else cat = '<span style="color:var(--text-muted);">Tidak dipaparkan</span>';
+        if (ev.totals[d] >= 2) cat = '<span class="badge badge-ready">' + escapeHtml(t('admin.mCatPrelim')) + '</span>';
+        else if (ev.totals[d] === 1) cat = '<span class="badge badge-navy">' + escapeHtml(t('admin.mCatSupport')) + '</span>';
+        else cat = '<span style="color:var(--text-muted);">' + escapeHtml(t('admin.mCatHidden')) + '</span>';
       }
       matrixHtml += '<tr>' +
         '<td><strong>' + d + '</strong></td>' +
@@ -475,17 +528,27 @@
 
     if (ev.lafEligible) {
       routeBox.hidden = false;
+      var lafRouteDict = (window.IFM_LAF_I18N[currentLang] || window.IFM_LAF_I18N.ms).routes;
+      document.getElementById('route-opt-a-title').textContent = lafRouteDict.options.A.title;
+      document.getElementById('route-opt-a-desc').textContent = lafRouteDict.options.A.desc;
+      document.getElementById('route-opt-b-title').textContent = lafRouteDict.options.B.title;
+      document.getElementById('route-opt-b-desc').textContent = lafRouteDict.options.B.desc;
+      document.getElementById('route-opt-c-title').textContent = lafRouteDict.options.C.title;
+      document.getElementById('route-opt-c-desc').textContent = lafRouteDict.options.C.desc;
+      document.getElementById('route-confirm-label').textContent = lafRouteDict.confirmLabel;
+      document.getElementById('btn-confirm-route').textContent = lafRouteDict.confirmBtn;
+
       if (record.routeSelection && record.routeSelection.confirmed) {
         routeForm.hidden = true;
         routeLockedSummary.hidden = false;
         routeLockedSummary.innerHTML =
-          '<strong>Laluan Dikunci: Laluan ' + escapeHtml(record.routeSelection.route) + '</strong> ' +
+          '<strong>' + escapeHtml(t('admin.routeLockedTitle', { route: record.routeSelection.route })) + '</strong> ' +
           '(' + escapeHtml(record.routeSelection.confirmedAt) + '). ' +
-          (record.routeSelection.route === 'A'
-            ? 'Akses SD-09 hingga SD-11 ditutup bagi rekod ini.'
+          escapeHtml(record.routeSelection.route === 'A'
+            ? t('admin.routeLockedA')
             : record.routeSelection.route === 'C' && !policy.lafAllowed
-              ? 'LAF dikunci sehingga penilaian SD-09 dimuktamadkan.'
-              : 'LAF tersedia untuk paparan dan cetakan.');
+              ? t('admin.routeLockedCWait')
+              : t('admin.routeLockedOpen'));
       } else {
         routeForm.hidden = false;
         routeLockedSummary.hidden = true;
@@ -580,7 +643,7 @@
     if (isLocked) {
       sd09Msg.hidden = false;
       sd09Msg.textContent = dict.statusLabels.LOCKED + ' (' + (workingSd09.lockedAt || '-') + '). ' +
-        (policy.route === 'C' ? 'Paparan LAF kini dibuka untuk perbandingan.' : '');
+        (policy.route === 'C' ? t('admin.sd09RouteCUnlocked') : '');
     } else {
       sd09Msg.hidden = true;
     }
@@ -611,7 +674,7 @@
       var mr = workingSd09.methodResponses[mCode] || {};
       var st = mr.status || 'IN_PROGRESS';
       if (st === 'COMPLETED') completedCount++;
-      var badge = st === 'COMPLETED' ? ' ✓' : (st === 'NOT_CONTINUED' ? ' (Tidak Diteruskan)' : '');
+      var badge = st === 'COMPLETED' ? ' ✓' : (st === 'NOT_CONTINUED' ? ' (' + t('admin.sd09MethodNotContinued') + ')' : '');
       tabsHtml += '<button type="button" class="sd09-method-tab' + (mCode === activeSd09Method ? ' is-active' : '') +
         '" data-mcode="' + escapeHtml(mCode) + '">' + escapeHtml((dict.methods[mCode] || mCode) + badge) + '</button>';
     }
@@ -714,14 +777,8 @@
     var cmp = window.IFM_SISPA.evaluateComparison(record, ev);
     var summaryEl = document.getElementById('sd10-status-summary');
 
-    var statusTextMap = {
-      DSI_ACCESS_CLOSED: 'Akses DSI ditutup.',
-      ASSESSMENT_INCOMPLETE: 'Penilaian belum lengkap — lengkapkan kaedah yang dipilih untuk menjana rumusan SD-10.',
-      AWAITING_CONFIRMATION: 'Menunggu pengesahan & penguncian (LOCK) SD-09.',
-      DSI_NOT_DETECTED: 'DAPATAN DSI TIDAK DAPAT DIKESAN — Penilaian sah & dikunci, tetapi tiada tick organisasi.',
-      DSI_READY: 'DSI LAYAK DIKELUARKAN — Sekurang-kurangnya satu tick organisasi dikesan.'
-    };
-    summaryEl.textContent = 'Status Operasi SD-10: ' + (statusTextMap[cmp.statusCode] || cmp.statusCode);
+    var statusTextMap = t('admin.sd10StatusMap');
+    summaryEl.textContent = t('admin.sd10StatusPrefix') + (statusTextMap[cmp.statusCode] || cmp.statusCode);
 
     var tbody = document.getElementById('sd10-tbody');
     var dims = window.IFM_SISPA.DIMENSIONS;
@@ -729,13 +786,14 @@
     for (var p = 0; p < ev.preliminary.length; p++) lafMap[ev.preliminary[p]] = 1;
     for (var s = 0; s < ev.supporting.length; s++) lafMap[ev.supporting[s]] = 1;
 
+    var catText = t('admin.sd10CatMap');
     var catLabel = {
-      DOMINANT: '<span class="badge badge-ready">Dominan</span>',
-      SUPPORTING: '<span class="badge badge-navy">Sokongan</span>',
-      DEVELOPABLE: '<span class="badge badge-gold">Boleh Dibangunkan</span>',
-      UNSUPPORTED: '<span style="color:var(--text-muted);">Belum disokong</span>',
-      INCOMPLETE_BD: '<span class="badge badge-pending">Belum lengkap dinilai</span>',
-      NONE: '<span style="color:var(--text-muted);">Tidak dipaparkan</span>'
+      DOMINANT: '<span class="badge badge-ready">' + escapeHtml(catText.DOMINANT) + '</span>',
+      SUPPORTING: '<span class="badge badge-navy">' + escapeHtml(catText.SUPPORTING) + '</span>',
+      DEVELOPABLE: '<span class="badge badge-gold">' + escapeHtml(catText.DEVELOPABLE) + '</span>',
+      UNSUPPORTED: '<span style="color:var(--text-muted);">' + escapeHtml(catText.UNSUPPORTED) + '</span>',
+      INCOMPLETE_BD: '<span class="badge badge-pending">' + escapeHtml(catText.INCOMPLETE_BD) + '</span>',
+      NONE: '<span style="color:var(--text-muted);">' + escapeHtml(catText.NONE) + '</span>'
     };
 
     var html = '';
@@ -746,7 +804,7 @@
       var k1 = det ? det.k1 : '—';
       var k2 = det && det.k2 !== null && det.k2 !== undefined ? det.k2 : '—';
       var cat = det ? (catLabel[det.category] || det.category) : '—';
-      var had = det && det.limited ? '<span class="badge badge-pending">Terhad</span>' : '—';
+      var had = det && det.limited ? '<span class="badge badge-pending">' + escapeHtml(t('admin.sd10LimitedBadge')) + '</span>' : '—';
       html += '<tr>' +
         '<td><strong>' + d + '</strong></td>' +
         '<td>' + lafBit + '</td>' +
@@ -803,6 +861,8 @@
     document.getElementById('dsi-fw-name').textContent = dsiDict.frameworkHeader;
     document.getElementById('dsi-fw-sub').textContent = dsiDict.frameworkSub;
     document.getElementById('dsi-doc-title').textContent = dsiDict.docTitle;
+    var dsiStamp = document.getElementById('dsi-mockup-stamp');
+    if (dsiStamp) dsiStamp.textContent = window.IFM_PORTAL_I18N.t(lang, 'common.mockupStamp');
 
     var p = record.participant || {};
     var sd09 = record.sd09 || {};
@@ -890,7 +950,7 @@
     if (ev.status === 'CONDITION_C') {
       blockedNotice.hidden = false;
       blockedNotice.className = 'alert-box alert-error no-print';
-      blockedNotice.textContent = 'DAPATAN TIDAK DAPAT DIKESAN (Keadaan C): Tiada LAF rasmi atau laluan DSI boleh dijana bagi rekod ini.';
+      blockedNotice.textContent = t('admin.lafBlockedCondC');
       sheet.hidden = true;
       printBtn.disabled = true;
       return;
@@ -899,7 +959,7 @@
     if (policy.needsRouteSelection) {
       blockedNotice.hidden = false;
       blockedNotice.className = 'alert-box alert-info no-print';
-      blockedNotice.textContent = 'Sila pilih dan sahkan Laluan Penggunaan LAF (A, B, atau C) di bahagian atas sebelum kandungan LAF dipaparkan.';
+      blockedNotice.textContent = t('admin.lafBlockedNeedsRoute');
       sheet.hidden = true;
       printBtn.disabled = true;
       return;
@@ -908,7 +968,7 @@
     if (!policy.lafAllowed) {
       blockedNotice.hidden = false;
       blockedNotice.className = 'alert-box alert-warn no-print';
-      blockedNotice.textContent = 'LALUAN C (PENILAIAN BEBAS): Kandungan LAF dikunci pada sistem dan tidak boleh dipaparkan atau dicetak sehingga penilaian SD-09 dimuktamadkan dan dikunci.';
+      blockedNotice.textContent = t('admin.lafBlockedRouteC');
       sheet.hidden = true;
       printBtn.disabled = true;
       return;
@@ -922,6 +982,8 @@
     var langSelect = document.getElementById('laf-lang-select');
     var lang = langSelect.value || record.lang || 'ms';
     var dict = window.IFM_LAF_I18N[lang] || window.IFM_LAF_I18N.ms;
+    var lafStamp = document.getElementById('laf-mockup-stamp');
+    if (lafStamp) lafStamp.textContent = window.IFM_PORTAL_I18N.t(lang, 'common.mockupStamp');
 
     document.getElementById('laf-fw-name').textContent = dict.frameworkHeader;
     document.getElementById('laf-fw-sub').textContent = dict.frameworkSub;
@@ -1007,7 +1069,7 @@
     var tbody = document.getElementById('audit-tbody');
     if (!tbody) return;
     if (logs.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Tiada log audit direkodkan lagi.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">' + escapeHtml(t('admin.auditEmpty')) + '</td></tr>';
       return;
     }
     var html = '';
@@ -1061,9 +1123,17 @@
         setLoggedIn(true);
         syncAuthView();
       } else {
-        errEl.textContent = 'Nama pengguna atau kata laluan salah. (Lalai mockup: admin / admin)';
+        errEl.textContent = t('admin.loginError');
         errEl.hidden = false;
       }
+    });
+
+    // Global Language Switchers
+    document.getElementById('admin-login-lang-select').addEventListener('change', function () {
+      applyLanguage(this.value, true);
+    });
+    document.getElementById('admin-lang-select').addEventListener('change', function () {
+      applyLanguage(this.value, true);
     });
 
     // Logout
@@ -1103,10 +1173,10 @@
         .then(function (payload) {
           var res = window.IFM_MOCK_STORE.loadDummyData(payload, 'admin');
           if (res.ok) {
-            showToast('Data dummy berjaya dimuatkan (' + res.added + ' baharu, ' + res.updated + ' dikemas kini).');
+            showToast(t('admin.toastDummyLoaded', { added: res.added, updated: res.updated }));
             renderDashboard();
           } else {
-            showToast(res.error || 'Gagal memuatkan data dummy.', 'error');
+            showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res, 'admin.toastDummyFailed'), 'error');
           }
         });
     });
@@ -1116,7 +1186,7 @@
       window.IFM_MOCK_STORE.clearAll('admin');
       selectedRecordId = null;
       document.getElementById('record-detail-section').hidden = true;
-      showToast('Semua data mockup telah dikosongkan ke keadaan bersih.');
+      showToast(t('admin.toastCleared'));
       renderDashboard();
     });
 
@@ -1135,13 +1205,13 @@
           var parsed = JSON.parse(String(reader.result || ''));
           var res = window.IFM_MOCK_STORE.importJsonData(parsed, 'admin');
           if (res.ok) {
-            showToast('Import JSON berjaya (' + res.added + ' baharu, ' + res.updated + ' dikemas kini).');
+            showToast(t('common.importSuccess', { added: res.added, updated: res.updated }));
             renderDashboard();
           } else {
-            showToast(res.error || 'Format JSON tidak sah.', 'error');
+            showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res, 'common.importInvalidFormat'), 'error');
           }
         } catch (err) {
-          showToast('Fail JSON rosak atau tidak sah.', 'error');
+          showToast(t('common.importCorrupt'), 'error');
         }
       };
       reader.readAsText(file);
@@ -1173,10 +1243,10 @@
       var formula = document.getElementById('tp-formula-version').value.trim() || 'FPD-SIM-V1.0';
       var res = window.IFM_MOCK_STORE.lockNumericIndicators(selectedRecordId, ticks, formula, 'Team Pengasas (Simulasi)');
       if (res.ok) {
-        showToast('Petunjuk Angka berjaya dikunci (LOCK).');
+        showToast(t('admin.toastNumericLocked'));
         renderDashboard();
       } else {
-        showToast(res.error, 'error');
+        showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res), 'error');
       }
     });
 
@@ -1199,10 +1269,10 @@
       );
       if (res.ok) {
         selectedRecordId = res.record.recordId;
-        showToast('Rekod baharu 11A (' + res.record.recordId + ') dijana dan dipaut kepada rekod asal.');
+        showToast(t('admin.toast11aSuccess', { id: res.record.recordId }));
         renderDashboard();
       } else {
-        showToast(res.error, 'error');
+        showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res), 'error');
       }
     });
 
@@ -1231,10 +1301,10 @@
       if (!chosen) return;
       var res = window.IFM_MOCK_STORE.confirmRoute(selectedRecordId, chosen.value, 'admin');
       if (res.ok) {
-        showToast('Laluan ' + chosen.value + ' disahkan dan dikunci.');
+        showToast(t('admin.toastRouteConfirmed', { route: chosen.value }));
         renderDashboard();
       } else {
-        showToast(res.error, 'error');
+        showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res), 'error');
       }
     });
 
@@ -1266,7 +1336,7 @@
         }
         if (checked.length > 2) {
           this.checked = false;
-          showToast('Maksimum 2 kaedah penilaian sahaja dibenarkan (SD-09 V3.1).', 'error');
+          showToast(t('admin.toastMax2Methods'), 'error');
           return;
         }
         workingSd09.selectedMethods = checked;
@@ -1296,10 +1366,10 @@
       syncWorkingSd09Header();
       var res = window.IFM_MOCK_STORE.saveSD09(selectedRecordId, workingSd09, { action: 'SAVE_DRAFT' }, 'admin');
       if (res.ok) {
-        showToast('Draf penilaian SD-09 disimpan.');
+        showToast(t('admin.toastSd09DraftSaved'));
         renderDashboard();
       } else {
-        showToast(res.error, 'error');
+        showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res), 'error');
       }
     });
 
@@ -1313,10 +1383,10 @@
         'admin'
       );
       if (res.ok) {
-        showToast('Kaedah ' + activeSd09Method + ' berjaya dilengkapkan.');
+        showToast(t('admin.toastSd09MethodDone', { method: activeSd09Method }));
         renderDashboard();
       } else {
-        showToast(res.error, 'error');
+        showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res), 'error');
       }
     });
 
@@ -1331,10 +1401,10 @@
         'admin'
       );
       if (res.ok) {
-        showToast('Penilaian SD-09 ditamatkan & dikunci dengan 1 kaedah.');
+        showToast(t('admin.toastSd09Terminated'));
         renderDashboard();
       } else {
-        showToast(res.error, 'error');
+        showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res), 'error');
       }
     });
 
@@ -1343,10 +1413,10 @@
       syncWorkingSd09Header();
       var res = window.IFM_MOCK_STORE.saveSD09(selectedRecordId, workingSd09, { action: 'LOCK_ALL' }, 'admin');
       if (res.ok) {
-        showToast('Penilaian SD-09 dimuktamadkan & dikunci. (Laluan C dibuka untuk LAF & DSI sedia dinilai)');
+        showToast(t('admin.toastSd09Locked'));
         renderDashboard();
       } else {
-        showToast(res.error, 'error');
+        showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res), 'error');
       }
     });
 
@@ -1371,6 +1441,7 @@
       window.print();
     });
 
+    applyLanguage(currentLang, true);
     syncAuthView();
   });
 })();

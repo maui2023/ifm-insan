@@ -12,21 +12,30 @@
 </head>
 <body class="admin-body">
 
-  <div class="mockup-ribbon no-print">
+  <div class="mockup-ribbon no-print" data-i18n="admin.ribbon">
     MOD MOCKUP / SIMULASI SAHAJA — Data disimpan dalam cache pelayar (localStorage). Tiada pelayan atau pangkalan data sebenar.
   </div>
 
   <!-- LOGIN STAGE -->
   <section id="admin-login-stage" class="login-wrap no-print">
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:12px;">
+      <label for="admin-login-lang-select" style="font-size:0.8rem;font-weight:600;color:var(--navy);" data-i18n="common.langLabel">Bahasa:</label>
+      <select id="admin-login-lang-select" style="padding:4px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.82rem;">
+        <option value="ms">Bahasa Melayu (BM)</option>
+        <option value="en">English (EN)</option>
+        <option value="zh-Hans">中文（简体）</option>
+      </select>
+    </div>
+
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
       <img src="../assets/logo-ifm.jpg" alt="Logo IFM" style="height:42px;width:auto;">
       <div>
-        <h1 style="margin:0;">Dashboard Admin IFM</h1>
-        <p style="margin:0;font-size:0.82rem;">Mod Mockup • Team IFM &amp; Pengurusan</p>
+        <h1 style="margin:0;" data-i18n="admin.loginTitle">Dashboard Admin IFM</h1>
+        <p style="margin:0;font-size:0.82rem;" data-i18n="admin.loginSub">Mod Mockup • Team IFM &amp; Pengurusan</p>
       </div>
     </div>
 
-    <div class="alert-box alert-info">
+    <div class="alert-box alert-info" data-i18n="admin.loginDefaultHtml" data-i18n-html="true">
       Kelayakan lalai mockup: Nama Pengguna <strong>admin</strong> / Kata Laluan <strong>admin</strong>
     </div>
 
@@ -34,18 +43,18 @@
 
     <form id="admin-login-form">
       <div class="form-field">
-        <label for="login-username">Nama Pengguna</label>
+        <label for="login-username" data-i18n="common.usernameLabel">Nama Pengguna</label>
         <input type="text" id="login-username" autocomplete="username" value="admin" required>
       </div>
       <div class="form-field">
-        <label for="login-password">Kata Laluan</label>
+        <label for="login-password" data-i18n="common.passwordLabel">Kata Laluan</label>
         <input type="password" id="login-password" autocomplete="current-password" value="admin" required>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Log Masuk ke Dashboard</button>
+      <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="admin.loginBtn">Log Masuk ke Dashboard</button>
     </form>
 
     <p style="margin-top:16px;text-align:center;font-size:0.84rem;">
-      <a href="../index.html">&larr; Kembali ke Aliran Peserta (Muka 01)</a>
+      <a href="../index.html" data-i18n="admin.backToParticipant">&larr; Kembali ke Aliran Peserta (Muka 01)</a>
     </p>
   </section>
 
@@ -56,19 +65,25 @@
         <div class="admin-brand">
           <img src="../assets/logo-ifm.jpg" alt="Logo IFM">
           <div>
-            <p class="admin-brand-title">Dashboard Admin &amp; Pengurusan IFM</p>
-            <p class="admin-brand-sub">Operasi SD-07 V3.1 • LAF SD-08 V1.1 • Penilaian SD-09 V3.1 • Analisis SD-10 V1.2 • DSI SD-11 V1.1</p>
+            <p class="admin-brand-title" data-i18n="admin.brandTitle">Dashboard Admin &amp; Pengurusan IFM</p>
+            <p class="admin-brand-sub" data-i18n="admin.brandSub">Operasi SD-07 V3.1 • LAF SD-08 V1.1 • Penilaian SD-09 V3.1 • Analisis SD-10 V1.2 • DSI SD-11 V1.1</p>
           </div>
         </div>
 
         <div class="admin-toolbar">
-          <button type="button" id="btn-load-dummy" class="btn btn-gold btn-sm">Muat Data Dummy</button>
-          <button type="button" id="btn-upload-json" class="btn btn-secondary btn-sm">Upload JSON</button>
+          <label for="admin-lang-select" style="font-size:0.82rem;font-weight:600;color:var(--navy);" data-i18n="common.langLabel">Bahasa:</label>
+          <select id="admin-lang-select" style="padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.84rem;">
+            <option value="ms">Bahasa Melayu (BM)</option>
+            <option value="en">English (EN)</option>
+            <option value="zh-Hans">中文（简体）</option>
+          </select>
+          <button type="button" id="btn-load-dummy" class="btn btn-gold btn-sm" data-i18n="admin.btnLoadDummy">Muat Data Dummy</button>
+          <button type="button" id="btn-upload-json" class="btn btn-secondary btn-sm" data-i18n="common.uploadJson">Upload JSON</button>
           <input type="file" id="input-upload-json" accept=".json,application/json" hidden>
-          <button type="button" id="btn-download-all-json" class="btn btn-secondary btn-sm">Download Semua JSON</button>
-          <button type="button" id="btn-clear-data" class="btn btn-danger-outline btn-sm">Kosongkan Data</button>
-          <a href="../index.html" class="btn btn-secondary btn-sm">Aliran Peserta</a>
-          <button type="button" id="btn-logout" class="btn btn-secondary btn-sm">Log Keluar</button>
+          <button type="button" id="btn-download-all-json" class="btn btn-secondary btn-sm" data-i18n="admin.btnDownloadAll">Download Semua JSON</button>
+          <button type="button" id="btn-clear-data" class="btn btn-danger-outline btn-sm" data-i18n="admin.btnClearData">Kosongkan Data</button>
+          <a href="../index.html" class="btn btn-secondary btn-sm" data-i18n="admin.btnParticipantFlow">Aliran Peserta</a>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-sm" data-i18n="common.logout">Log Keluar</button>
         </div>
       </div>
     </header>
@@ -77,48 +92,48 @@
       <div id="admin-toast" class="alert-box alert-success no-print" hidden></div>
 
       <nav class="admin-tabs no-print" aria-label="Menu Dashboard">
-        <button type="button" class="tab-btn is-active" data-tab="operations">Operasi &amp; Rekod Peserta</button>
-        <button type="button" class="tab-btn" data-tab="guide">Panduan Rujukan Team IFM (PDF 07–11)</button>
-        <button type="button" class="tab-btn" data-tab="audit">Log Audit Simulasi</button>
+        <button type="button" class="tab-btn is-active" data-tab="operations" data-i18n="admin.tabOperations">Operasi &amp; Rekod Peserta</button>
+        <button type="button" class="tab-btn" data-tab="guide" data-i18n="admin.tabGuide">Panduan Rujukan Team IFM (PDF 07–11)</button>
+        <button type="button" class="tab-btn" data-tab="audit" data-i18n="admin.tabAudit">Log Audit Simulasi</button>
       </nav>
 
       <!-- TAB 1: OPERATIONS -->
       <section id="tab-operations">
         <div class="kpi-grid no-print">
           <div class="kpi-card">
-            <p class="kpi-label">Jumlah Rekod</p>
+            <p class="kpi-label" data-i18n="admin.kpiTotal">Jumlah Rekod</p>
             <p class="kpi-value" id="kpi-total">0</p>
           </div>
           <div class="kpi-card">
-            <p class="kpi-label">Sedia untuk LAF (Keadaan A / B)</p>
+            <p class="kpi-label" data-i18n="admin.kpiReady">Sedia untuk LAF (Keadaan A / B)</p>
             <p class="kpi-value" id="kpi-ready">0</p>
           </div>
           <div class="kpi-card">
-            <p class="kpi-label">Menunggu Petunjuk Angka</p>
+            <p class="kpi-label" data-i18n="admin.kpiPendingNumeric">Menunggu Petunjuk Angka</p>
             <p class="kpi-value" id="kpi-pending-numeric">0</p>
           </div>
           <div class="kpi-card">
-            <p class="kpi-label">Keadaan C / Ralat / Belum Lengkap</p>
+            <p class="kpi-label" data-i18n="admin.kpiBlocked">Keadaan C / Ralat / Belum Lengkap</p>
             <p class="kpi-value" id="kpi-blocked">0</p>
           </div>
         </div>
 
         <div id="records-list-panel" class="panel-card no-print">
           <div class="panel-header">
-            <h2 class="panel-title">Senarai Rekod Peserta</h2>
+            <h2 class="panel-title" data-i18n="admin.recordsTitle">Senarai Rekod Peserta</h2>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <label for="filter-status" style="font-size:0.85rem;font-weight:600;color:var(--navy);">Penapis Status:</label>
+              <label for="filter-status" style="font-size:0.85rem;font-weight:600;color:var(--navy);" data-i18n="admin.filterLabel">Penapis Status:</label>
               <select id="filter-status" style="padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.86rem;">
-                <option value="ALL">Semua Rekod</option>
-                <option value="READY">Sedia (Keadaan A / B)</option>
-                <option value="PENDING_NUMERIC">Menunggu Petunjuk Angka</option>
-                <option value="INCOMPLETE">Respons Belum Lengkap</option>
-                <option value="BLOCKED">Keadaan C / Ralat</option>
+                <option value="ALL" data-i18n="admin.filterAll">Semua Rekod</option>
+                <option value="READY" data-i18n="admin.filterReady">Sedia (Keadaan A / B)</option>
+                <option value="PENDING_NUMERIC" data-i18n="admin.filterPendingNumeric">Menunggu Petunjuk Angka</option>
+                <option value="INCOMPLETE" data-i18n="admin.filterIncomplete">Respons Belum Lengkap</option>
+                <option value="BLOCKED" data-i18n="admin.filterBlocked">Keadaan C / Ralat</option>
               </select>
             </div>
           </div>
 
-          <div id="empty-state-box" class="alert-box alert-info" hidden>
+          <div id="empty-state-box" class="alert-box alert-info" hidden data-i18n="admin.emptyStateHtml" data-i18n-html="true">
             Tiada rekod dalam cache pelayar (keadaan lalai bersih). Anda boleh mengisi aliran peserta dari
             <a href="../mula.html" style="text-decoration:underline;font-weight:600;">Muka Pendaftaran</a>,
             memuat naik fail <strong>.json</strong> melalui butang <strong>Upload JSON</strong>, atau menekan
@@ -129,13 +144,13 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>ID Rekod / Peserta</th>
-                  <th>Nama Peserta</th>
-                  <th>Status Operasi</th>
-                  <th>Keadaan</th>
-                  <th>Petunjuk Angka</th>
-                  <th>Laluan LAF</th>
-                  <th>Tindakan</th>
+                  <th data-i18n="admin.thRecordId">ID Rekod / Peserta</th>
+                  <th data-i18n="admin.thParticipantName">Nama Peserta</th>
+                  <th data-i18n="admin.thOpStatus">Status Operasi</th>
+                  <th data-i18n="admin.thCondition">Keadaan</th>
+                  <th data-i18n="admin.thNumeric">Petunjuk Angka</th>
+                  <th data-i18n="admin.thRoute">Laluan LAF</th>
+                  <th data-i18n="admin.thAction">Tindakan</th>
                 </tr>
               </thead>
               <tbody id="records-tbody"></tbody>
@@ -148,12 +163,12 @@
           <div id="record-operations-panel" class="panel-card no-print">
             <div class="panel-header">
               <div>
-                <h2 class="panel-title" id="detail-heading">Pengurusan Rekod</h2>
+                <h2 class="panel-title" id="detail-heading" data-i18n="admin.detailHeadingDefault">Pengurusan Rekod</h2>
                 <p id="detail-subheading" style="margin:2px 0 0;font-size:0.84rem;color:var(--text-muted);"></p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="btn-download-single-json" class="btn btn-secondary btn-sm">Muat Turun JSON Rekod Ini</button>
-                <button type="button" id="btn-close-detail" class="btn btn-secondary btn-sm">Tutup Paparan</button>
+                <button type="button" id="btn-download-single-json" class="btn btn-secondary btn-sm" data-i18n="admin.btnDownloadSingle">Muat Turun JSON Rekod Ini</button>
+                <button type="button" id="btn-close-detail" class="btn btn-secondary btn-sm" data-i18n="admin.btnCloseDetail">Tutup Paparan</button>
               </div>
             </div>
 
@@ -162,18 +177,18 @@
             <div class="subgrid-2">
               <!-- Team Pengasas Simulator -->
               <div class="panel-card" style="margin-bottom:0;background:var(--bg-surface);">
-                <h3 style="margin:0 0 8px;font-size:0.98rem;color:var(--navy);">1. Pengasingan Team Pengasas (Petunjuk Angka)</h3>
-                <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 10px;">
+                <h3 style="margin:0 0 8px;font-size:0.98rem;color:var(--navy);" data-i18n="admin.tpTitle">1. Pengasingan Team Pengasas (Petunjuk Angka)</h3>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 10px;" data-i18n="admin.tpDescHtml" data-i18n-html="true">
                   Mengikut SD-07: Team Pengasas hanya menerima <strong>ID Peserta</strong> dan <strong>Tarikh Lahir</strong> sahaja (tanpa nama/telefon/respons).
                 </p>
                 <div style="font-size:0.85rem;background:#fff;border:1px solid var(--border);padding:10px;border-radius:var(--radius);margin-bottom:12px;">
-                  <div><strong>ID Peserta:</strong> <span id="tp-participant-id">—</span></div>
-                  <div><strong>Tarikh Lahir:</strong> <span id="tp-dob">—</span></div>
-                  <div><strong>Status LOCK:</strong> <span id="tp-lock-status">—</span></div>
+                  <div><strong data-i18n="admin.tpParticipantId">ID Peserta:</strong> <span id="tp-participant-id">—</span></div>
+                  <div><strong data-i18n="admin.tpDob">Tarikh Lahir:</strong> <span id="tp-dob">—</span></div>
+                  <div><strong data-i18n="admin.tpLockStatus">Status LOCK:</strong> <span id="tp-lock-status">—</span></div>
                 </div>
 
                 <div id="tp-input-area">
-                  <p style="font-size:0.82rem;font-weight:600;margin:0 0 6px;color:var(--navy);">Simulasi Output Petunjuk Angka (1 = Hadir, 0 = Tiada):</p>
+                  <p style="font-size:0.82rem;font-weight:600;margin:0 0 6px;color:var(--navy);" data-i18n="admin.tpSimHint">Simulasi Output Petunjuk Angka (1 = Hadir, 0 = Tiada):</p>
                   <div class="sispa-toggle-grid">
                     <label class="sispa-toggle-item"><input type="checkbox" class="tp-tick-cb" data-dim="SK"> SK</label>
                     <label class="sispa-toggle-item"><input type="checkbox" class="tp-tick-cb" data-dim="IK"> IK</label>
@@ -182,20 +197,20 @@
                     <label class="sispa-toggle-item"><input type="checkbox" class="tp-tick-cb" data-dim="AF"> AF</label>
                   </div>
                   <div class="form-field" style="margin-bottom:10px;">
-                    <label for="tp-formula-version">Versi Formula (Simulasi)</label>
+                    <label for="tp-formula-version" data-i18n="admin.tpFormulaLabel">Versi Formula (Simulasi)</label>
                     <input type="text" id="tp-formula-version" value="FPD-SIM-V1.0">
                   </div>
-                  <button type="button" id="btn-lock-numeric" class="btn btn-primary btn-sm">Kunci Petunjuk Angka (LOCK)</button>
+                  <button type="button" id="btn-lock-numeric" class="btn btn-primary btn-sm" data-i18n="admin.btnLockNumeric">Kunci Petunjuk Angka (LOCK)</button>
                 </div>
 
                 <!-- 11A Correction -->
                 <div id="tp-11a-area" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-strong);" hidden>
-                  <h4 style="margin:0 0 6px;font-size:0.88rem;color:var(--navy);">Pembetulan Tarikh Lahir (Prosedur 11A)</h4>
-                  <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">
+                  <h4 style="margin:0 0 6px;font-size:0.88rem;color:var(--navy);" data-i18n="admin.c11aTitle">Pembetulan Tarikh Lahir (Prosedur 11A)</h4>
+                  <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;" data-i18n="admin.c11aDesc">
                     Menjana rekod transaksi baharu yang dipaut kepada rekod asal tanpa memadam atau menimpa LAF asal.
                   </p>
                   <div class="form-field" style="margin-bottom:8px;">
-                    <label for="c11a-dob">Tarikh Lahir Baharu</label>
+                    <label for="c11a-dob" data-i18n="admin.c11aDobLabel">Tarikh Lahir Baharu</label>
                     <input type="date" id="c11a-dob">
                   </div>
                   <div class="sispa-toggle-grid" style="margin:8px 0;">
@@ -205,26 +220,26 @@
                     <label class="sispa-toggle-item"><input type="checkbox" class="c11a-tick-cb" data-dim="PS"> PS</label>
                     <label class="sispa-toggle-item"><input type="checkbox" class="c11a-tick-cb" data-dim="AF"> AF</label>
                   </div>
-                  <button type="button" id="btn-reprocess-11a" class="btn btn-secondary btn-sm">Jana Rekod Terpaut (11A)</button>
+                  <button type="button" id="btn-reprocess-11a" class="btn btn-secondary btn-sm" data-i18n="admin.btnReprocess11a">Jana Rekod Terpaut (11A)</button>
                 </div>
               </div>
 
               <!-- 3-Source Comparison (Admin Only) -->
               <div class="panel-card" style="margin-bottom:0;background:var(--bg-surface);">
-                <h3 style="margin:0 0 8px;font-size:0.98rem;color:var(--navy);">2. Matriks Perbandingan 3 Sumber (Dalaman Team IFM)</h3>
-                <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 10px;">
+                <h3 style="margin:0 0 8px;font-size:0.98rem;color:var(--navy);" data-i18n="admin.matrixTitle">2. Matriks Perbandingan 3 Sumber (Dalaman Team IFM)</h3>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 10px;" data-i18n="admin.matrixDescHtml" data-i18n-html="true">
                   Skor tick dan Petunjuk Angka hanya untuk audit dalaman Team IFM dan <strong>dilarang</strong> dipaparkan pada LAF peserta.
                 </p>
                 <div class="table-wrap">
                   <table class="data-table" style="background:#fff;">
                     <thead>
                       <tr>
-                        <th>SISPA</th>
-                        <th>Angka</th>
-                        <th>Kecend.</th>
-                        <th>Berstr.</th>
-                        <th>Jumlah</th>
-                        <th>Kategori LAF</th>
+                        <th data-i18n="admin.mThSispa">SISPA</th>
+                        <th data-i18n="admin.mThNumeric">Angka</th>
+                        <th data-i18n="admin.mThTendency">Kecend.</th>
+                        <th data-i18n="admin.mThStructured">Berstr.</th>
+                        <th data-i18n="admin.mThTotal">Jumlah</th>
+                        <th data-i18n="admin.mThCat">Kategori LAF</th>
                       </tr>
                     </thead>
                     <tbody id="matrix-tbody"></tbody>
@@ -235,8 +250,8 @@
 
             <!-- Route Gatekeeper (SD-08) -->
             <div id="route-gatekeeper-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
-              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);">3. Gerbang Pilihan Penggunaan LAF (SD-08 V1.1)</h3>
-              <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 10px;">
+              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);" data-i18n="admin.routeTitle">3. Gerbang Pilihan Penggunaan LAF (SD-08 V1.1)</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 10px;" data-i18n="admin.routeDesc">
                 Pemilihan mesti dibuat dan dikunci sebelum kandungan LAF dipaparkan. Laluan C mengunci LAF sehingga penilaian SD-09 dimuktamadkan.
               </p>
 
@@ -244,24 +259,24 @@
                 <div class="route-options-grid">
                   <label class="route-card" data-route="A">
                     <input type="radio" name="laf-route" value="A" style="margin-right:6px;">
-                    <strong>A — LAF Sahaja</strong>
-                    <p style="margin-top:4px;">Terima LAF tanpa meneruskan proses DSI. Akses SD-09, SD-10 dan SD-11 ditutup bagi rekod ini.</p>
+                    <strong id="route-opt-a-title">A — LAF Sahaja</strong>
+                    <p id="route-opt-a-desc" style="margin-top:4px;">Terima LAF tanpa meneruskan proses DSI. Akses SD-09, SD-10 dan SD-11 ditutup bagi rekod ini.</p>
                   </label>
                   <label class="route-card" data-route="B">
                     <input type="radio" name="laf-route" value="B" style="margin-right:6px;">
-                    <strong>B — LAF &amp; Penilaian Lanjut</strong>
-                    <p style="margin-top:4px;">Lihat LAF terlebih dahulu, kemudian jalankan penilaian SD-09 untuk perbandingan DSI.</p>
+                    <strong id="route-opt-b-title">B — LAF &amp; Penilaian Lanjut</strong>
+                    <p id="route-opt-b-desc" style="margin-top:4px;">Lihat LAF terlebih dahulu, kemudian jalankan penilaian SD-09 untuk perbandingan DSI.</p>
                   </label>
                   <label class="route-card" data-route="C">
                     <input type="radio" name="laf-route" value="C" style="margin-right:6px;">
-                    <strong>C — Penilaian Bebas</strong>
-                    <p style="margin-top:4px;">LAF dikunci dan tidak dipaparkan sehingga penilaian SD-09 dimuktamadkan dan dikunci.</p>
+                    <strong id="route-opt-c-title">C — Penilaian Bebas</strong>
+                    <p id="route-opt-c-desc" style="margin-top:4px;">LAF dikunci dan tidak dipaparkan sehingga penilaian SD-09 dimuktamadkan dan dikunci.</p>
                   </label>
                 </div>
 
                 <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;margin-bottom:12px;cursor:pointer;">
                   <input type="checkbox" id="route-confirm-cb">
-                  <span>Saya memahami dan mengesahkan pilihan saya.</span>
+                  <span id="route-confirm-label">Saya memahami dan mengesahkan pilihan saya.</span>
                 </label>
                 <button type="button" id="btn-confirm-route" class="btn btn-primary btn-sm" disabled>SAHKAN &amp; TERUSKAN</button>
               </div>
@@ -273,13 +288,13 @@
             <div id="sd09-module-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
               <div class="panel-header" style="margin-bottom:10px;">
                 <div>
-                  <h3 style="margin:0 0 4px;font-size:0.98rem;color:var(--navy);">4. Instrumen Penilaian Majikan &amp; Organisasi (IFM-SD-09 V3.1)</h3>
-                  <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">
+                  <h3 style="margin:0 0 4px;font-size:0.98rem;color:var(--navy);" data-i18n="admin.sd09Title">4. Instrumen Penilaian Majikan &amp; Organisasi (IFM-SD-09 V3.1)</h3>
+                  <p style="font-size:0.82rem;color:var(--text-muted);margin:0;" data-i18n="admin.sd09DescHtml" data-i18n-html="true">
                     Team IFM mengisi &amp; mengunci dapatan penilaian organisasi (1–2 kaedah, 10 indikator setiap kaedah). Portal <code>/majikan</code> hanya melihat jawapan &amp; keputusan tanpa identiti pemilik.
                   </p>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;">
-                  <label for="sd09-lang-select" style="font-size:0.82rem;font-weight:600;color:var(--navy);">Bahasa Borang:</label>
+                  <label for="sd09-lang-select" style="font-size:0.82rem;font-weight:600;color:var(--navy);" data-i18n="admin.sd09LangLabel">Bahasa Borang:</label>
                   <select id="sd09-lang-select" style="padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.84rem;">
                     <option value="ms">BM</option>
                     <option value="en">EN</option>
@@ -294,7 +309,7 @@
                 <div class="subgrid-2">
                   <div class="form-field" style="margin-bottom:10px;">
                     <label id="sd09-lbl-org" for="sd09-org">Nama Organisasi (Pilihan)</label>
-                    <input type="text" id="sd09-org" placeholder="Kosongkan jika tiada (disembunyikan pada DSI)">
+                    <input type="text" id="sd09-org" data-i18n-placeholder="admin.sd09OrgPlaceholder" placeholder="Kosongkan jika tiada (disembunyikan pada DSI)">
                   </div>
                   <div class="form-field" style="margin-bottom:10px;">
                     <label id="sd09-lbl-date" for="sd09-date">Tarikh Penilaian (Wajib)</label>
@@ -302,11 +317,11 @@
                   </div>
                   <div class="form-field" style="margin-bottom:0;">
                     <label id="sd09-lbl-eval" for="sd09-evaluator">Nama Penilai (Wajib)</label>
-                    <input type="text" id="sd09-evaluator" placeholder="Contoh: En. Razak bin Othman">
+                    <input type="text" id="sd09-evaluator" data-i18n-placeholder="admin.sd09EvalPlaceholder" placeholder="Contoh: En. Razak bin Othman">
                   </div>
                   <div class="form-field" style="margin-bottom:0;">
                     <label id="sd09-lbl-role" for="sd09-role">Jawatan / Peranan Penilai (Wajib)</label>
-                    <input type="text" id="sd09-role" placeholder="Contoh: Pengurus Sumber Manusia">
+                    <input type="text" id="sd09-role" data-i18n-placeholder="admin.sd09RolePlaceholder" placeholder="Contoh: Pengurus Sumber Manusia">
                   </div>
                 </div>
               </div>
@@ -345,9 +360,9 @@
                 </label>
 
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                  <button type="button" id="btn-save-sd09-draft" class="btn btn-secondary btn-sm">Simpan Draf SD-09</button>
-                  <button type="button" id="btn-complete-sd09-method" class="btn btn-navy btn-sm" style="background:var(--navy);color:#fff;">Lengkapkan Kaedah Ini</button>
-                  <button type="button" id="btn-lock-sd09" class="btn btn-primary btn-sm">Muktamadkan &amp; Kunci Semua SD-09 (LOCK)</button>
+                  <button type="button" id="btn-save-sd09-draft" class="btn btn-secondary btn-sm" data-i18n="admin.sd09BtnSaveDraft">Simpan Draf SD-09</button>
+                  <button type="button" id="btn-complete-sd09-method" class="btn btn-navy btn-sm" style="background:var(--navy);color:#fff;" data-i18n="admin.sd09BtnCompleteMethod">Lengkapkan Kaedah Ini</button>
+                  <button type="button" id="btn-lock-sd09" class="btn btn-primary btn-sm" data-i18n="admin.sd09BtnLockAll">Muktamadkan &amp; Kunci Semua SD-09 (LOCK)</button>
                 </div>
               </div>
 
@@ -359,7 +374,7 @@
                   <input type="checkbox" id="sd09-terminate-agree-cb" style="margin-top:3px;">
                   <span id="sd09-sec-c-agree"></span>
                 </label>
-                <button type="button" id="btn-terminate-sd09" class="btn btn-primary btn-sm" disabled>SAHKAN &amp; KUNCI (1 KAEDAH)</button>
+                <button type="button" id="btn-terminate-sd09" class="btn btn-primary btn-sm" disabled data-i18n="admin.sd09BtnTerminate1">SAHKAN &amp; KUNCI (1 KAEDAH)</button>
               </div>
 
               <div id="sd09-locked-msg" class="alert-box alert-success" style="margin-top:10px;margin-bottom:0;" hidden></div>
@@ -367,18 +382,18 @@
 
             <!-- SD-10 V1.2 Comparison Analysis (Internal Team IFM) -->
             <div id="sd10-matrix-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
-              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);">5. Analisis Perbandingan LAF &amp; Penilaian Organisasi (IFM-SD-10 V1.2 — Dalaman Team IFM)</h3>
+              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);" data-i18n="admin.sd10Title">5. Analisis Perbandingan LAF &amp; Penilaian Organisasi (IFM-SD-10 V1.2 — Dalaman Team IFM)</h3>
               <p id="sd10-status-summary" style="font-size:0.83rem;color:var(--text-muted);margin:0 0 10px;"></p>
               <div class="table-wrap">
                 <table class="data-table" style="background:#fff;">
                   <thead>
                     <tr>
-                      <th>SISPA</th>
-                      <th>LAF (0/1)</th>
-                      <th>Kaedah 1</th>
-                      <th>Kaedah 2</th>
-                      <th>Rumusan SD-10</th>
-                      <th>Had (BD)</th>
+                      <th data-i18n="admin.sd10ThSispa">SISPA</th>
+                      <th data-i18n="admin.sd10ThLaf">LAF (0/1)</th>
+                      <th data-i18n="admin.sd10ThM1">Kaedah 1</th>
+                      <th data-i18n="admin.sd10ThM2">Kaedah 2</th>
+                      <th data-i18n="admin.sd10ThSummary">Rumusan SD-10</th>
+                      <th data-i18n="admin.sd10ThLimit">Had (BD)</th>
                     </tr>
                   </thead>
                   <tbody id="sd10-tbody"></tbody>
@@ -391,26 +406,26 @@
           <div id="laf-viewer-panel" class="panel-card" style="margin-top:20px;" hidden>
             <div class="laf-controls-bar no-print">
               <div>
-                <h2 class="panel-title">Laporan Awal Fungsi (LAF) — Format Rasmi A4 (1 Halaman)</h2>
-                <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-muted);">
+                <h2 class="panel-title" data-i18n="admin.lafPanelTitle">Laporan Awal Fungsi (LAF) — Format Rasmi A4 (1 Halaman)</h2>
+                <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-muted);" data-i18n="admin.lafPanelSub">
                   Mematuhi senarai putih/hitam PDF 08 (tiada tarikh lahir, telefon, e-mel, tick, atau skor mentah).
                 </p>
               </div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <label for="laf-lang-select" style="font-size:0.84rem;font-weight:600;color:var(--navy);">Bahasa LAF:</label>
+                <label for="laf-lang-select" style="font-size:0.84rem;font-weight:600;color:var(--navy);" data-i18n="admin.lafLangLabel">Bahasa LAF:</label>
                 <select id="laf-lang-select" style="padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.86rem;">
                   <option value="ms">Bahasa Melayu (BM)</option>
                   <option value="en">English (EN)</option>
                   <option value="zh-Hans">中文（简体）</option>
                 </select>
-                <button type="button" id="btn-print-laf" class="btn btn-primary btn-sm">Cetak / Simpan PDF (A4)</button>
+                <button type="button" id="btn-print-laf" class="btn btn-primary btn-sm" data-i18n="admin.lafPrintBtn">Cetak / Simpan PDF (A4)</button>
               </div>
             </div>
 
             <div id="laf-blocked-notice" class="alert-box alert-warn no-print" hidden></div>
 
             <article id="laf-sheet" class="laf-sheet" hidden>
-              <div class="laf-mockup-stamp">MOCKUP / SIMULASI</div>
+              <div class="laf-mockup-stamp" id="laf-mockup-stamp">MOCKUP / SIMULASI</div>
 
               <div class="laf-top-brand">
                 <div class="laf-top-brand-left">
@@ -467,26 +482,26 @@
           <div id="dsi-viewer-panel" class="panel-card" style="margin-top:20px;" hidden>
             <div class="laf-controls-bar no-print">
               <div>
-                <h2 class="panel-title">Decision Support Instrument (DSI — IFM-SD-11 V1.1) — Format Rasmi A4</h2>
-                <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-muted);">
+                <h2 class="panel-title" data-i18n="admin.dsiPanelTitle">Decision Support Instrument (DSI — IFM-SD-11 V1.1) — Format Rasmi A4</h2>
+                <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-muted);" data-i18n="admin.dsiPanelSub">
                   Mematuhi peraturan paparan &amp; larangan SD-11 (organisasi disembunyikan jika kosong, tiada fungsi berulang, tiada skor/tick/Petunjuk Angka).
                 </p>
               </div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <label for="dsi-lang-select" style="font-size:0.84rem;font-weight:600;color:var(--navy);">Bahasa DSI:</label>
+                <label for="dsi-lang-select" style="font-size:0.84rem;font-weight:600;color:var(--navy);" data-i18n="admin.dsiLangLabel">Bahasa DSI:</label>
                 <select id="dsi-lang-select" style="padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.86rem;">
                   <option value="ms">Bahasa Melayu (BM)</option>
                   <option value="en">English (EN)</option>
                   <option value="zh-Hans">中文（简体）</option>
                 </select>
-                <button type="button" id="btn-print-dsi" class="btn btn-primary btn-sm">Cetak / Simpan PDF DSI (A4)</button>
+                <button type="button" id="btn-print-dsi" class="btn btn-primary btn-sm" data-i18n="admin.dsiPrintBtn">Cetak / Simpan PDF DSI (A4)</button>
               </div>
             </div>
 
             <div id="dsi-blocked-notice" class="no-print" hidden></div>
 
             <article id="dsi-sheet" class="laf-sheet" hidden>
-              <div class="laf-mockup-stamp">MOCKUP / SIMULASI</div>
+              <div class="laf-mockup-stamp" id="dsi-mockup-stamp">MOCKUP / SIMULASI</div>
 
               <div class="laf-top-brand">
                 <div class="laf-top-brand-left">
@@ -547,115 +562,26 @@
 
       <!-- TAB 2: PANDUAN RUJUKAN TEAM IFM (PDF 07 & 08) -->
       <section id="tab-guide" class="no-print" hidden>
-        <div class="panel-card guide-grid">
-          <div class="guide-block">
-            <h3>1. Aliran Operasi 5 Peringkat (IFM-SD-07 V3.1)</h3>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr><th>Peringkat</th><th>Tindakan Utama</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>1. Pendaftaran</strong></td><td>Selepas persetujuan &amp; Data Asas sah, Team IFM menghantar <strong>ID Peserta &amp; tarikh lahir sahaja</strong> kepada Team Pengasas.</td></tr>
-                  <tr><td><strong>2. Petunjuk Angka</strong></td><td>Team Pengasas memproses tarikh lahir mengikut versi formula, mengunci dapatan (LOCK) dan menghantar hasil terkunci. Tiada akses kepada respons peserta.</td></tr>
-                  <tr><td><strong>3. Respons Peserta</strong></td><td>Team IFM mengumpul 10 respons Kecenderungan (SD-05) &amp; 10 respons Berstruktur (SD-06) secara bebas. Petunjuk Angka disembunyikan sebelum respons dimuktamadkan.</td></tr>
-                  <tr><td><strong>4. Semakan &amp; Buka</strong></td><td>Selepas 20 respons lengkap &amp; sah dikunci serta Petunjuk Angka sah dan terkunci, sistem Team IFM membuka petunjuk untuk perbandingan.</td></tr>
-                  <tr><td><strong>5. Perbandingan &amp; LAF</strong></td><td>Team IFM membandingkan 3 sumber, merumuskan Fungsi Awal &amp; Sokongan, menjana serta mengeluarkan LAF (SD-08) mengikut pilihan laluan A/B/C.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="guide-block">
-            <h3>2. Kamus Kod Dimensi SISPA</h3>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Kod</th><th>Dimensi (BM)</th><th>Dimension (EN)</th><th>维度 (中文)</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>SK</strong></td><td>Struktur &amp; Kestabilan</td><td>Structure &amp; Stability</td><td>结构与稳定性</td></tr>
-                  <tr><td><strong>IK</strong></td><td>Interpersonal &amp; Koordinasi</td><td>Interpersonal &amp; Coordination</td><td>人际互动与协调</td></tr>
-                  <tr><td><strong>SH</strong></td><td>Strategik &amp; Hala Tuju</td><td>Strategy &amp; Direction</td><td>战略与方向</td></tr>
-                  <tr><td><strong>PS</strong></td><td>Pemerhatian Situasi</td><td>Situational Observation</td><td>情境观察</td></tr>
-                  <tr><td><strong>AF</strong></td><td>Adaptif &amp; Fleksibel</td><td>Adaptability &amp; Flexibility</td><td>适应性与灵活性</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="guide-block">
-            <h3>3. Matriks Pemetaan Kecenderungan (SD-05 V6.1) &amp; Berstruktur (SD-06 V2.1)</h3>
-            <p style="font-size:0.86rem;margin:0 0 10px;">
-              <strong>Kecenderungan (10 soalan YA/TIDAK):</strong> 2 jawapan <strong>YA</strong> bagi dimensi sama = <strong>1 tick</strong> (0 atau 1 YA = 0 tick). Sifar tick untuk keseluruhan sumber adalah sah.<br>
-              Q01: SK | Q02: PS | Q03: IK | Q04: AF | Q05: SH | Q06: IK | Q07: SH | Q08: SK | Q09: AF | Q10: PS.
-            </p>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr><th>Soalan Berstruktur</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>S01</td><td>PS</td><td>SH</td><td>SK</td><td>AF</td><td>IK</td></tr>
-                  <tr><td>S02</td><td>IK</td><td>SK</td><td>PS</td><td>SH</td><td>AF</td></tr>
-                  <tr><td>S03</td><td>AF</td><td>PS</td><td>SH</td><td>IK</td><td>SK</td></tr>
-                  <tr><td>S04</td><td>SK</td><td>IK</td><td>AF</td><td>PS</td><td>SH</td></tr>
-                  <tr><td>S05</td><td>SH</td><td>AF</td><td>IK</td><td>SK</td><td>PS</td></tr>
-                  <tr><td>S06</td><td>SK</td><td>PS</td><td>SH</td><td>IK</td><td>AF</td></tr>
-                  <tr><td>S07</td><td>AF</td><td>SH</td><td>IK</td><td>SK</td><td>PS</td></tr>
-                  <tr><td>S08</td><td>IK</td><td>AF</td><td>SK</td><td>PS</td><td>SH</td></tr>
-                  <tr><td>S09</td><td>PS</td><td>SK</td><td>AF</td><td>SH</td><td>IK</td></tr>
-                  <tr><td>S10</td><td>SH</td><td>IK</td><td>PS</td><td>AF</td><td>SK</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p style="font-size:0.84rem;color:var(--text-muted);margin:8px 0 0;">
-              <strong>Kaedah Berstruktur:</strong> 2–10 pilihan bagi sesuatu dimensi = <strong>1 tick</strong> (0 atau 1 = 0 tick). Dengan 10 jawapan sah, sekurang-kurangnya satu dimensi pasti mendapat tick.
-            </p>
-          </div>
-
-          <div class="guide-block">
-            <h3>4. Peraturan Rumusan 3 Sumber, Keadaan A/B/C &amp; Kawalan LOCK (11A)</h3>
-            <ul style="font-size:0.88rem;margin:0;padding-left:20px;line-height:1.7;">
-              <li><strong>Jumlah 2 atau 3 tick:</strong> Dipaparkan sebagai <strong>Fungsi Awal</strong>.</li>
-              <li><strong>Jumlah 1 tick:</strong> Dipaparkan sebagai <strong>Fungsi Sokongan</strong>.</li>
-              <li><strong>Jumlah 0 tick:</strong> Tidak dipaparkan pada LAF.</li>
-              <li><strong>Keadaan A:</strong> Data lengkap &amp; terdapat perpadanan (ada Fungsi Awal).</li>
-              <li><strong>Keadaan B:</strong> Data lengkap &amp; tiada perpadanan (Fungsi Awal: Tidak dikesan; Fungsi Sokongan: semua dimensi 1 tick).</li>
-              <li><strong>Keadaan C (Sekatan Keselamatan):</strong> Kedua-dua set soalan menghasilkan 0 tick — <strong>tiada LAF rasmi dan tiada laluan DSI</strong>.</li>
-              <li><strong>Prosedur Pembetulan 11A:</strong> Jika tarikh lahir dibetulkan, jana rekod transaksi baharu yang dipaut kepada rekod asal. Jangan padam sejarah atau menimpa LAF asal.</li>
-              <li><strong>Senarai Hitam LAF (PDF 08):</strong> Dilarang memaparkan organisasi, tarikh lahir, telefon, e-mel, tick, skor mentah, respons asal, Petunjuk Angka, formula FPD, Bakat, ranking, peratusan, carta radar, atau tafsiran AI bebas.</li>
-            </ul>
-          </div>
-
-          <div class="guide-block">
-            <h3>5. Penilaian Majikan (SD-09 V3.1), Analisis SD-10 V1.2 &amp; DSI (SD-11 V1.1)</h3>
-            <ul style="font-size:0.88rem;margin:0;padding-left:20px;line-height:1.7;">
-              <li><strong>SD-09 V3.1:</strong> Pilih 1 atau 2 daripada 4 kaedah standard (<code>M01</code> Temu Duga, <code>M02</code> Semakan Rekod &amp; Pengalaman, <code>M03</code> Simulasi Tugasan, <code>M04</code> Pemerhatian Lapangan). Setiap kaedah mengandungi 10 indikator (<code>YA</code>, <code>TIDAK</code>, <code>BELUM DAPAT DINILAI / BD</code>).</li>
-              <li><strong>Kiraan Pasangan SD-10:</strong> <code>YA + YA = 1</code>; <code>YA + TIDAK / TIDAK + TIDAK = 0</code>; ada <code>BD = BD</code> (bukan 0). Kaedah tidak diteruskan dikecualikan daripada penyebut.</li>
-              <li><strong>Kategori DSI:</strong> <code>2/2</code> (1 kaedah) atau <code>3/3</code> (2 kaedah) &rarr; <strong>Fungsi Dominan</strong>; <code>2/3</code> (2 kaedah) &rarr; <strong>Fungsi Sokongan</strong>; <code>1</code> (organisasi sahaja) &rarr; <strong>Fungsi yang Boleh Dibangunkan</strong>; <code>1</code> (LAF sahaja) &rarr; rekod dalaman sahaja.</li>
-              <li><strong>Syarat Pengeluaran DSI:</strong> Laluan B atau C, LAF sah, sekurang-kurangnya 1 kaedah lengkap &amp; dikunci, serta <strong>sekurang-kurangnya 1 tick organisasi</strong>. Jika tiada tick organisasi, paparkan <em>DAPATAN DSI TIDAK DAPAT DIKESAN</em> dan jangan keluarkan DSI.</li>
-              <li><strong>Portal <code>/majikan</code>:</strong> Akses baca sahaja yang menyembunyikan semua identiti pemilik dan LAF; hanya memaparkan jawapan SD-09 dan keputusan fungsi.</li>
-            </ul>
-          </div>
-        </div>
+        <div class="panel-card guide-grid" id="guide-grid-container"></div>
       </section>
 
       <!-- TAB 3: AUDIT LOG -->
       <section id="tab-audit" class="no-print" hidden>
         <div class="panel-card">
           <div class="panel-header">
-            <h2 class="panel-title">Log Audit Operasi (Simulasi)</h2>
-            <span style="font-size:0.82rem;color:var(--text-muted);">Merekod penguncian LOCK, pembetulan 11A, pemilihan laluan, import/eksport &amp; akses LAF.</span>
+            <h2 class="panel-title" data-i18n="admin.auditTitle">Log Audit Operasi (Simulasi)</h2>
+            <span style="font-size:0.82rem;color:var(--text-muted);" data-i18n="admin.auditSub">Merekod penguncian LOCK, pembetulan 11A, pemilihan laluan, import/eksport &amp; akses LAF.</span>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Masa (ISO)</th>
-                  <th>Tindakan</th>
-                  <th>ID Rekod</th>
-                  <th>ID Peserta</th>
-                  <th>Pelaku</th>
-                  <th>Butiran</th>
+                  <th data-i18n="admin.auditThTime">Masa (ISO)</th>
+                  <th data-i18n="admin.auditThAction">Tindakan</th>
+                  <th data-i18n="admin.auditThRecId">ID Rekod</th>
+                  <th data-i18n="admin.auditThPartId">ID Peserta</th>
+                  <th data-i18n="admin.auditThActor">Pelaku</th>
+                  <th data-i18n="admin.auditThDetails">Butiran</th>
                 </tr>
               </thead>
               <tbody id="audit-tbody"></tbody>
@@ -670,6 +596,7 @@
   <script src="../js/mock-store.js"></script>
   <script src="../js/laf-i18n.js"></script>
   <script src="../js/dsi-i18n.js"></script>
+  <script src="../js/portal-i18n.js"></script>
   <script src="../js/admin.js"></script>
 </body>
 </html>

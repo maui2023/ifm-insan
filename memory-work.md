@@ -426,3 +426,154 @@ Pelan ini telah dilaksanakan pada 2026-12-05 20:28:37
 
 ---
 
+## 🗓️ Sesi Perbincangan: 2026-12-05 20:58:21
+
+### 💬 Keperluan / Idea Pengguna:
+Pengguna telah memuat naik fail gambar tangkapan skrin / lukisan lakaran frontend untuk semakan atau pembinaan kod.
+
+📁 Laluan Fail Gambar: `/home/maui/github/ifm-insan/.miqa/uploads/screenshot_20261205_205636.jpg`
+
+💬 Arahan / Maklum Balas Pengguna:
+"Alih bahasa gagal tukar kesemuanya. Sila semak semula dan pastikan ia menukar kesemua termasuk cetakkan bila tukar ke English atau Chinese. Baiki"
+
+Tugasan Utama:
+1. Sila kaji dan teliti fail gambar tersebut dengan menggunakan alatan pembacaan fail anda (read_file).
+2. Analisis susun atur visual, elemen UI/UX, reka bentuk, warna, atau kesilapan yang dinyatakan oleh pengguna.
+3. Laksanakan pengubahsuaian kod frontend (HTML/CSS/JS/komponen) di dalam direktori projek ini supaya memenuhi reka bentuk dalam gambar dan arahan pengguna.
+
+### 📐 Analisis & Pelan Kerja AI:
+Berikut ialah analisis berdasarkan tangkapan skrin yang dimuat naik ([screenshot_20261205_205636.jpg](file:///home/maui/github/ifm-insan/.miqa/uploads/screenshot_20261205_205636.jpg)) serta semakan kod sumber semasa bagi portal `/majikan` dan `/admin`.
+
+---
+
+### 1. 💡 Penilaian Seni Bina & Cadangan Penyelesaian
+
+1. **Punca Masalah Alih Bahasa pada Tangkapan Skrin (`/majikan` & Cetakan):**
+   - Pada tangkapan skrin mod cetakan **中文（简体） (`zh-Hans`)**, bahagian kad kategori DSI (`结构与稳定性`, `支持功能`, `使用指南`) dan baris indikator `SD-09` telah bertukar kepada Bahasa Cina, **tetapi** elemen berikut masih kekal dalam Bahasa Melayu kerana ditulis secara statik (*hardcoded*):
+     - Tajuk seksyen `Jawapan Penilaian SD-09 (Baca Sahaja)` dalam [docs/majikan/index.html](file:///home/maui/github/ifm-insan/docs/majikan/index.html#L132).
+     - Pengepala jadual `Kod`, `Indikator (SD-09 V3.1)`, dan `Jawapan` dalam [docs/js/majikan.js](file:///home/maui/github/ifm-insan/docs/js/majikan.js#L225).
+   - Selain itu, keseluruhan teks statik UI dalam [docs/majikan/index.html](file:///home/maui/github/ifm-insan/docs/majikan/index.html) (bar atas, skrin log masuk, jadual senarai anonim, lencana status `DSI Sedia` / `Terhad (BD)`, butang `Lihat Keputusan` / `Cetak Paparan`) juga belum dihubungkan kepada kamus terjemahan (`ms`, `en`, `zh-Hans`).
+   - Pada mod cetakan `/majikan`, `.panel-header` mempunyai kelas `no-print`, menyebabkan muka surat 1 cetakan terus bermula dengan kotak *Fungsi Dominan* tanpa pengepala dokumen cetakan (Kod Rujukan Anonim, Tarikh Penilaian, Laluan Penilaian).
+
+2. **Semakan Penuh Alih Bahasa pada `/admin` (Termasuk Cetakan LAF `SD-08` & DSI `SD-11`):**
+   - Pada templat cetakan A4 LAF ([docs/admin/index.html](file:///home/maui/github/ifm-insan/docs/admin/index.html#L413)) dan DSI ([docs/admin/index.html](file:///home/maui/github/ifm-insan/docs/admin/index.html#L489)), cop `MOCKUP / SIMULASI` masih *hardcoded* dalam Bahasa Melayu walaupun `en` atau `zh-Hans` dipilih.
+   - Mesej sekatan LAF dalam [docs/js/admin.js](file:///home/maui/github/ifm-insan/docs/js/admin.js#L890-L914) serta beberapa label UI sekitar `SD-09`, `SD-10`, `SD-11`, dan panel `/admin` masih *hardcoded* dalam Bahasa Melayu.
+   - Atribut `<html lang="...">` tidak dikemas kini mengikut bahasa aktif, sedangkan ia penting untuk pemaparan fon dan *line-wrapping* cetakan PDF (`ms`, `en`, `zh-CN`).
+
+3. **Cadangan Seni Bina:**
+   - Wujudkan kamus UI berpusat 3 bahasa (`ms`, `en`, `zh-Hans`) dalam [docs/js/dsi-i18n.js](file:///home/maui/github/ifm-insan/docs/js/dsi-i18n.js) (atau modul `portal-i18n.js` bersepadu) merangkumi **semua** teks UI `/majikan`, pengepala jadual `SD-09`, status/lencana, teks skrin log masuk, mesej ralat/toast, serta label cetakan (termasuk cop `MOCKUP / SIMULASI` pada LAF & DSI).
+   - Tambah blok pengepala cetakan khusus (`print-only`) dalam `#majikan-detail-section` supaya cetakan `/majikan` mempunyai tajuk, kod rujukan anonim, organisasi (jika ada), tarikh, dan laluan penilaian dalam bahasa yang dipilih.
+   - Kemas kini `document.documentElement.lang` secara dinamik setiap kali bahasa ditukar.
+
+---
+
+### 2. 📋 Pelan Tindakan Bertahap (Action Plan)
+
+- [ ] **Fasa 1 — Lengkapkan Kamus Terjemahan 3 Bahasa (`ms`, `en`, `zh-Hans`)**
+  - [ ] Tambah kunci terjemahan lengkap untuk portal `/majikan` (skrin log masuk, bar navigasi, penerangan mod baca sahaja, jadual senarai, lencana status, butang, tajuk `Jawapan Penilaian SD-09 (Baca Sahaja)`, pengepala jadual `Kod | Indikator (SD-09 V3.1) | Jawapan`, dan mesej ralat/toast) dalam [dsi-i18n.js](file:///home/maui/github/ifm-insan/docs/js/dsi-i18n.js).
+  - [ ] Tambah terjemahan cop `MOCKUP / SIMULASI` (`MOCKUP / SIMULATION`, `模拟 / 测试版本`), notis sekatan LAF, dan label UI operasi `/admin` dalam [dsi-i18n.js](file:///home/maui/github/ifm-insan/docs/js/dsi-i18n.js) / [laf-i18n.js](file:///home/maui/github/ifm-insan/docs/js/laf-i18n.js).
+
+- [ ] **Fasa 2 — Kemas Kini Alih Bahasa Menyeluruh & Cetakan `/majikan`**
+  - [ ] Tambah atribut `data-i18n` pada semua elemen teks statik dalam [docs/majikan/index.html](file:///home/maui/github/ifm-insan/docs/majikan/index.html) serta blok pengepala dokumen cetakan (`print-only`) di atas `#majikan-decision-box`.
+  - [ ] Kemas kini [docs/js/majikan.js](file:///home/maui/github/ifm-insan/docs/js/majikan.js) supaya fungsi penukaran bahasa menterjemah 100% DOM (skrin log masuk, senarai, butiran, jadual `SD-09`, dan cetakan), menyimpan pilihan bahasa pengguna, dan mengemas kini `<html lang>`.
+
+- [ ] **Fasa 3 — Kemas Kini Alih Bahasa & Cetakan `/admin`**
+  - [ ] Kemas kini [docs/admin/index.html](file:///home/maui/github/ifm-insan/docs/admin/index.html) dan [docs/js/admin.js](file:///home/maui/github/ifm-insan/docs/js/admin.js) supaya menukar `laf-mockup-stamp` dan `dsi-mockup-stamp` mengikut bahasa LAF/DSI yang dipilih.
+  - [ ] Pastikan semua teks sekitar pengisian `SD-09`, perbandingan `SD-10`, notis sekatan LAF/DSI, dan penukar bahasa `/admin` bertukar sepenuhnya ke `English` dan `中文（简体）` termasuk semasa pratonton cetak PDF A4.
+
+- [ ] **Fasa 4 — Pengesahan Visual & Pratonton Cetakan (BM / EN / zh-Hans)**
+  - [ ] Uji pertukaran bahasa antara `ms`, `en`, dan `zh-Hans` di `/majikan` dan `/admin` serta semak pratonton cetakan (`window.print()`) untuk memastikan tiada lagi teks Bahasa Melayu yang tertinggal.
+
+---
+
+### 3. ⚠️ Pertimbangan / Risiko Teknikal
+
+1. **Ketepatan Istilah Rasmi `SD-08`, `SD-09`, `SD-10`, dan `SD-11`:**
+   - Bagi kandungan dokumen rasmi (LAF, SD-09, DSI), istilah sedia ada dalam [laf-i18n.js](file:///home/maui/github/ifm-insan/docs/js/laf-i18n.js) dan [dsi-i18n.js](file:///home/maui/github/ifm-insan/docs/js/dsi-i18n.js) akan dikekalkan selaras dengan Master PDF; hanya teks UI/pengepala jadual yang tertinggal akan diselaraskan mengikut gaya istilah tersebut.
+2. **Keutamaan CSS Cetakan (`@media print`):**
+   - Penambahan pengepala cetakan pada `/majikan` perlu diuji supaya tidak memanjangkan susun atur secara berlebihan atau menjejaskan gaya cetakan A4 LAF & DSI sedia ada dalam [admin.css](file:///home/maui/github/ifm-insan/docs/css/admin.css).
+
+---
+
+### 4. ❓ Soalan Penjelasan
+
+1. Untuk portal `/admin`, adakah anda mahu **penukar bahasa global** ditambah pada bar atas `/admin` (seperti `/majikan`) supaya keseluruhan antara muka `/admin` turut bertukar ke English / Chinese, atau cukup sekadar memastikan borang `SD-09` serta cetakan LAF (`SD-08`) & DSI (`SD-11`) bertukar sepenuhnya? *(Jika tiada perubahan diminta, saya akan menyelaraskan keseluruhan cetakan serta elemen UI utama agar tiada teks bercampur bahasa).*
+
+Apabila anda bersetuju dengan pelan ini dan bersedia untuk pelaksanaan kod, sila klik **'🚀 Laksana (Execute)'** atau taip **`/execute`**.
+
+---
+
+## 🗓️ Sesi Perbincangan: 2026-12-05 21:03:12
+
+### 💬 Keperluan / Idea Pengguna:
+Jawapan: 
+1. Ya wajib tukar
+
+### 📐 Analisis & Pelan Kerja AI:
+Baik, keputusan telah disahkan — **penukaran bahasa global wajib disokong sepenuhnya** di kedua-dua portal **`/majikan`** dan **`/admin`** (termasuk skrin log masuk, keseluruhan antara muka operasi, serta semua paparan cetakan).
+
+Berikut ialah pelan seni bina dan tindakan yang dimuktamadkan sebelum pelaksanaan kod:
+
+---
+
+### 1. 💡 Penilaian Seni Bina & Cadangan Penyelesaian
+
+1. **Penyatuan Kamus Terjemahan 3 Bahasa (`ms`, `en`, `zh-Hans`):**
+   - Menambah kamus UI menyeluruh (atau modul `portal-i18n.js` / peluasan dalam [dsi-i18n.js](file:///home/maui/github/ifm-insan/docs/js/dsi-i18n.js) dan [laf-i18n.js](file:///home/maui/github/ifm-insan/docs/js/laf-i18n.js)) yang merangkumi semua teks statik & dinamik bagi `/majikan` dan `/admin`.
+   - Mengemas kini `document.documentElement.lang` secara automatik (`ms`, `en`, `zh-CN`) setiap kali bahasa ditukar supaya fon dan pemecahan baris cetakan PDF berfungsi tepat.
+
+2. **Penukaran Bahasa Global di `/admin` (`admin-lang-select`):**
+   - Menambah pemilih bahasa global (`Bahasa Melayu (BM)` / `English (EN)` / `中文（简体）`) pada skrin log masuk dan bar atas `.admin-toolbar` dalam [docs/admin/index.html](file:///home/maui/github/ifm-insan/docs/admin/index.html#L64-L72), serta menyelaraskan pemilih bahasa dokumen (`SD-09`, `LAF SD-08`, `DSI SD-11`) supaya mengikut bahasa global secara lalai (namun masih boleh dilaras jika perlu).
+   - Menterjemah 100% elemen statik DOM melalui `data-i18n` serta semua teks dinamik dalam [admin.js](file:///home/maui/github/ifm-insan/docs/js/admin.js) (jadual rekod peserta, tab `Operasi`, `SD-09`, `SD-10`, `LAF`, `DSI`, mesej toast, notis sekatan Laluan C, dan cop `MOCKUP / SIMULASI` pada cetakan LAF & DSI).
+
+3. **Penukaran Bahasa & Cetakan Lengkap di `/majikan`:**
+   - Menghubungkan keseluruhan teks statik dalam [docs/majikan/index.html](file:///home/maui/github/ifm-insan/docs/majikan/index.html) (riben amaran, skrin log masuk, bar navigasi, kotak info baca sahaja, tajuk `Jawapan Penilaian SD-09 (Baca Sahaja)`) dan jadual dinamik dalam [majikan.js](file:///home/maui/github/ifm-insan/docs/js/majikan.js) (`Kod`, `Indikator (SD-09 V3.1)`, `Jawapan`, lencana status, dan mesej toast) kepada kamus 3 bahasa.
+   - Menambah pengepala dokumen khusus mod cetakan (`print-only`) dalam `#majikan-detail-section` supaya hasil cetakan `/majikan` memaparkan tajuk rasmi, kod rujukan anonim, organisasi (jika ada), tarikh, dan laluan penilaian dalam bahasa aktif.
+
+---
+
+### 2. 📋 Pelan Tindakan Bertahap (Action Plan)
+
+- [ ] **Fasa 1 — Kamus Terjemahan 3 Bahasa Bersepadu (`ms`, `en`, `zh-Hans`)**
+  - [ ] Lengkapkan kunci terjemahan untuk semua teks UI, label jadual, lencana status, notis sekatan, mesej toast/ralat, dan cop cetakan (`MOCKUP / SIMULASI`) bagi `/majikan` dan `/admin` dalam [dsi-i18n.js](file:///home/maui/github/ifm-insan/docs/js/dsi-i18n.js) (atau modul bersama `portal-i18n.js`) serta [laf-i18n.js](file:///home/maui/github/ifm-insan/docs/js/laf-i18n.js).
+
+- [ ] **Fasa 2 — Alih Bahasa Penuh & Pengepala Cetakan `/majikan`**
+  - [ ] Tambah atribut `data-i18n` pada semua teks statik dalam [docs/majikan/index.html](file:///home/maui/github/ifm-insan/docs/majikan/index.html) serta tambah blok pengepala cetakan (`print-only`) di atas `#majikan-decision-box`.
+  - [ ] Kemas kini [majikan.js](file:///home/maui/github/ifm-insan/docs/js/majikan.js) supaya penukaran bahasa menterjemah 100% DOM (skrin log masuk, jadual senarai, butiran, jadual `SD-09`, dan cetakan), menyimpan pilihan bahasa (`localStorage`), dan mengemas kini `<html lang>`.
+
+- [ ] **Fasa 3 — Penukar Bahasa Global & Alih Bahasa Penuh `/admin`**
+  - [ ] Tambah pemilih bahasa global pada skrin log masuk dan `.admin-toolbar` serta atribut `data-i18n` pada semua teks statik dalam [docs/admin/index.html](file:///home/maui/github/ifm-insan/docs/admin/index.html).
+  - [ ] Kemas kini [admin.js](file:///home/maui/github/ifm-insan/docs/js/admin.js) supaya semua jadual, borang, modal, mesej toast, notis sekatan LAF, `SD-09`, `SD-10`, dan templat cetakan A4 LAF (`SD-08`) & DSI (`SD-11`) (termasuk `laf-mockup-stamp` dan `dsi-mockup-stamp`) bertukar sepenuhnya ke `BM`, `EN`, dan `zh-Hans`.
+
+- [ ] **Fasa 4 — Pengesahan Silang Bahasa & Pratonton Cetakan**
+  - [ ] Semak kesemua paparan skrin dan cetakan (`window.print()`) pada `/majikan` dan `/admin` dalam ketiga-tiga bahasa (`ms`, `en`, `zh-Hans`) untuk memastikan tiada teks Bahasa Melayu yang tertinggal apabila bertukar ke English atau Chinese.
+
+---
+
+### 3. ⚠️ Pertimbangan / Risiko Teknikal
+
+1. **Konsistensi Istilah Rasmi PDF:**
+   - Istilah rasmi sedia ada bagi `SD-08` ([laf-i18n.js](file:///home/maui/github/ifm-insan/docs/js/laf-i18n.js)), `SD-09`, `SD-10`, dan `SD-11` ([dsi-i18n.js](file:///home/maui/github/ifm-insan/docs/js/dsi-i18n.js)) akan dikekalkan tanpa mengubah maksud dokumen rasmi; hanya teks UI operasi dan pengepala jadual yang belum diterjemah akan diselaraskan.
+2. **Susun Atur Cetakan A4 (`@media print`):**
+   - Penambahan pengepala cetakan pada `/majikan` dan perubahan panjang teks apabila bertukar ke Bahasa Inggeris atau Bahasa Cina akan disemak dalam [admin.css](file:///home/maui/github/ifm-insan/docs/css/admin.css) supaya tidak memecahkan susun atur muka surat cetakan LAF dan DSI.
+
+---
+
+### 4. ❓ Soalan Penjelasan
+
+Semua keperluan kini lengkap dan jelas. Tiada soalan tambahan diperlukan sebelum pelaksanaan.
+
+Apabila anda bersedia untuk saya mula melaksanakan perubahan kod mengikut pelan di atas, sila klik **'🚀 Laksana (Execute)'** atau taip **`/execute`**.
+
+---
+
+## 🗓️ Sesi Perbincangan: 2026-12-05 21:09:05
+
+### 💬 Keperluan / Idea Pengguna:
+/execute
+
+### 📐 Analisis & Pelan Kerja AI:
+Pelan ini telah dilaksanakan pada 2026-12-05 21:09:05
+
+---
+

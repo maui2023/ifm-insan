@@ -207,11 +207,11 @@
   function lockNumericIndicators(recordId, ticks, formulaVersion, actor) {
     var records = getRecords();
     var idx = findRecordIndex(records, recordId);
-    if (idx === -1) return { ok: false, error: 'Rekod tidak ditemui.' };
+    if (idx === -1) return { ok: false, errorCode: 'RECORD_NOT_FOUND', error: 'Rekod tidak ditemui.' };
 
     var record = records[idx];
     if (record.numericIndicators && record.numericIndicators.locked) {
-      return { ok: false, error: 'Petunjuk Angka sudah dikunci (LOCK). Gunakan aliran 11A untuk pembetulan.' };
+      return { ok: false, errorCode: 'NUMERIC_ALREADY_LOCKED', error: 'Petunjuk Angka sudah dikunci (LOCK). Gunakan aliran 11A untuk pembetulan.' };
     }
 
     var ts = nowIso();
@@ -250,11 +250,11 @@
   function reprocessBirthDate11A(recordId, newDob, newTicks, formulaVersion, reason, actor) {
     var records = getRecords();
     var idx = findRecordIndex(records, recordId);
-    if (idx === -1) return { ok: false, error: 'Rekod asal tidak ditemui.' };
+    if (idx === -1) return { ok: false, errorCode: 'ORIGIN_RECORD_NOT_FOUND', error: 'Rekod asal tidak ditemui.' };
 
     var orig = records[idx];
     if (!newDob || !/^\d{4}-\d{2}-\d{2}$/.test(newDob)) {
-      return { ok: false, error: 'Format tarikh lahir tidak sah (YYYY-MM-DD).' };
+      return { ok: false, errorCode: 'INVALID_DOB_FORMAT', error: 'Format tarikh lahir tidak sah (YYYY-MM-DD).' };
     }
 
     var ts = nowIso();
@@ -317,16 +317,18 @@
    */
   function confirmRoute(recordId, route, actor) {
     if (['A', 'B', 'C'].indexOf(route) === -1) {
-      return { ok: false, error: 'Laluan tidak sah.' };
+      return { ok: false, errorCode: 'INVALID_ROUTE', error: 'Laluan tidak sah.' };
     }
     var records = getRecords();
     var idx = findRecordIndex(records, recordId);
-    if (idx === -1) return { ok: false, error: 'Rekod tidak ditemui.' };
+    if (idx === -1) return { ok: false, errorCode: 'RECORD_NOT_FOUND', error: 'Rekod tidak ditemui.' };
 
     var record = records[idx];
     if (record.routeSelection && record.routeSelection.confirmed) {
       return {
         ok: false,
+        errorCode: 'ROUTE_ALREADY_LOCKED',
+        errorVars: { route: record.routeSelection.route },
         error: 'Pilihan laluan sudah dikunci (' + record.routeSelection.route + ') dan tidak boleh ditukar bagi rekod asal.'
       };
     }
@@ -386,11 +388,11 @@
   function saveSD09(recordId, sd09Data, optionsOrLock, actor) {
     var records = getRecords();
     var idx = findRecordIndex(records, recordId);
-    if (idx === -1) return { ok: false, error: 'Rekod tidak ditemui.' };
+    if (idx === -1) return { ok: false, errorCode: 'RECORD_NOT_FOUND', error: 'Rekod tidak ditemui.' };
 
     var record = records[idx];
     if (record.sd09 && record.sd09.locked) {
-      return { ok: false, error: 'Penilaian SD-09 sudah dimuktamadkan dan dikunci.' };
+      return { ok: false, errorCode: 'SD09_ALREADY_LOCKED', error: 'Penilaian SD-09 sudah dimuktamadkan dan dikunci.' };
     }
 
     var opts = typeof optionsOrLock === 'object' && optionsOrLock !== null
@@ -402,17 +404,17 @@
 
     if (action !== 'SAVE_DRAFT') {
       if (!nextSd09.evaluatorName || !nextSd09.evaluatorRole || !nextSd09.assessmentDate) {
-        return { ok: false, error: 'Nama Penilai, Jawatan / Peranan Penilai, dan Tarikh Penilaian wajib diisi.' };
+        return { ok: false, errorCode: 'SD09_HEADER_REQUIRED', error: 'Nama Penilai, Jawatan / Peranan Penilai, dan Tarikh Penilaian wajib diisi.' };
       }
       if (nextSd09.selectedMethods.length < 1 || nextSd09.selectedMethods.length > 2) {
-        return { ok: false, error: 'Sila pilih minimum 1 dan maksimum 2 kaedah penilaian (SD-09 V3.1).' };
+        return { ok: false, errorCode: 'SD09_METHODS_COUNT', error: 'Sila pilih minimum 1 dan maksimum 2 kaedah penilaian (SD-09 V3.1).' };
       }
     }
 
     if (action === 'COMPLETE_METHOD') {
       var mCode = opts.methodCode;
       if (!mCode || nextSd09.selectedMethods.indexOf(mCode) === -1) {
-        return { ok: false, error: 'Kaedah penilaian tidak sah.' };
+        return { ok: false, errorCode: 'SD09_INVALID_METHOD', error: 'Kaedah penilaian tidak sah.' };
       }
       var mObj = nextSd09.methodResponses[mCode] || {};
       var ans = Array.isArray(mObj.answers) ? mObj.answers : [];
@@ -420,10 +422,10 @@
         return v === 'YES' || v === 'NO' || v === 'BD';
       });
       if (!allAnswered) {
-        return { ok: false, error: 'Semua 10 indikator wajib dijawab sebelum melengkapkan kaedah ini.' };
+        return { ok: false, errorCode: 'SD09_ALL_10_REQUIRED', error: 'Semua 10 indikator wajib dijawab sebelum melengkapkan kaedah ini.' };
       }
       if (!mObj.confirmed) {
-        return { ok: false, error: 'Sila tandakan pengesahan penilai bagi kaedah ini.' };
+        return { ok: false, errorCode: 'SD09_CONFIRM_REQUIRED', error: 'Sila tandakan pengesahan penilai bagi kaedah ini.' };
       }
       nextSd09.methodResponses[mCode] = {
         status: 'COMPLETED',
@@ -443,16 +445,16 @@
       }
     } else if (action === 'TERMINATE_ONE_METHOD') {
       if (nextSd09.selectedMethods.length !== 2) {
-        return { ok: false, error: 'Penamatan satu kaedah hanya terpakai apabila 2 kaedah dipilih.' };
+        return { ok: false, errorCode: 'SD09_TERM_ONLY_2', error: 'Penamatan satu kaedah hanya terpakai apabila 2 kaedah dipilih.' };
       }
       var completedCodes = nextSd09.selectedMethods.filter(function (c) {
         return nextSd09.methodResponses[c] && nextSd09.methodResponses[c].status === 'COMPLETED';
       });
       if (completedCodes.length !== 1) {
-        return { ok: false, error: 'Sila lengkapkan tepat 1 kaedah sebelum menamatkan kaedah kedua.' };
+        return { ok: false, errorCode: 'SD09_TERM_NEED_1_DONE', error: 'Sila lengkapkan tepat 1 kaedah sebelum menamatkan kaedah kedua.' };
       }
       if (!opts.agreed) {
-        return { ok: false, error: 'Persetujuan eksplisit penamatan mesti ditanda (SD-09 Seksyen C).' };
+        return { ok: false, errorCode: 'SD09_TERM_CONSENT_REQUIRED', error: 'Persetujuan eksplisit penamatan mesti ditanda (SD-09 Seksyen C).' };
       }
       var excluded = nextSd09.selectedMethods.filter(function (c) { return c !== completedCodes[0]; })[0];
       nextSd09.methodResponses[excluded] = {
@@ -476,7 +478,7 @@
         return !r || r.status !== 'NOT_CONTINUED';
       });
       if (continued.length < 1) {
-        return { ok: false, error: 'Sekurang-kurangnya satu kaedah mesti dilengkapkan.' };
+        return { ok: false, errorCode: 'SD09_NEED_1_COMPLETED', error: 'Sekurang-kurangnya satu kaedah mesti dilengkapkan.' };
       }
       for (var i = 0; i < continued.length; i++) {
         var cCode = continued[i];
@@ -486,7 +488,7 @@
           return v === 'YES' || v === 'NO' || v === 'BD';
         });
         if (!valid || !rObj.confirmed) {
-          return { ok: false, error: 'Kaedah ' + cCode + ' belum lengkap atau belum disahkan.' };
+          return { ok: false, errorCode: 'SD09_METHOD_NOT_READY', errorVars: { method: cCode }, error: 'Kaedah ' + cCode + ' belum lengkap atau belum disahkan.' };
         }
         rObj.status = 'COMPLETED';
         if (!rObj.completedAt) rObj.completedAt = ts;
@@ -643,7 +645,7 @@
 
   function importJsonData(payload, actor) {
     if (!payload || typeof payload !== 'object') {
-      return { ok: false, error: 'Format JSON tidak sah.' };
+      return { ok: false, errorCode: 'JSON_INVALID_FORMAT', error: 'Format JSON tidak sah.' };
     }
 
     var records = getRecords();
@@ -660,7 +662,7 @@
     } else if (payload.recordId && payload.participant) {
       incoming = [payload];
     } else {
-      return { ok: false, error: 'Struktur JSON tidak mengandungi rekod IFM yang sah.' };
+      return { ok: false, errorCode: 'JSON_NO_VALID_RECORDS', error: 'Struktur JSON tidak mengandungi rekod IFM yang sah.' };
     }
 
     var added = 0;

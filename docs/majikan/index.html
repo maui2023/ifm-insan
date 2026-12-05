@@ -12,21 +12,30 @@
 </head>
 <body class="admin-body">
 
-  <div class="mockup-ribbon no-print">
+  <div class="mockup-ribbon no-print" data-i18n="majikan.ribbon">
     MOD MOCKUP / SIMULASI SAHAJA — Portal Baca Sahaja Majikan (Tanpa Identiti Pemilik). Data dibaca daripada cache pelayar (localStorage).
   </div>
 
   <!-- LOGIN STAGE -->
   <section id="majikan-login-stage" class="login-wrap no-print">
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:12px;">
+      <label for="majikan-login-lang-select" style="font-size:0.8rem;font-weight:600;color:var(--navy);" data-i18n="common.langLabel">Bahasa:</label>
+      <select id="majikan-login-lang-select" style="padding:4px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.82rem;">
+        <option value="ms">Bahasa Melayu (BM)</option>
+        <option value="en">English (EN)</option>
+        <option value="zh-Hans">中文（简体）</option>
+      </select>
+    </div>
+
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
       <img src="../assets/logo-ifm.jpg" alt="Logo IFM" style="height:42px;width:auto;">
       <div>
-        <h1 style="margin:0;">Portal Majikan IFM</h1>
-        <p style="margin:0;font-size:0.82rem;">Mod Mockup • Paparan Baca Sahaja (Tanpa Identiti Pemilik)</p>
+        <h1 style="margin:0;" data-i18n="majikan.loginTitle">Portal Majikan IFM</h1>
+        <p style="margin:0;font-size:0.82rem;" data-i18n="majikan.loginSub">Mod Mockup • Paparan Baca Sahaja (Tanpa Identiti Pemilik)</p>
       </div>
     </div>
 
-    <div class="alert-box alert-info">
+    <div class="alert-box alert-info" data-i18n="majikan.loginDefaultHtml" data-i18n-html="true">
       Kelayakan lalai mockup: Nama Pengguna <strong>majikan</strong> / Kata Laluan <strong>123456</strong>
     </div>
 
@@ -34,14 +43,14 @@
 
     <form id="majikan-login-form">
       <div class="form-field">
-        <label for="majikan-username">Nama Pengguna</label>
+        <label for="majikan-username" data-i18n="common.usernameLabel">Nama Pengguna</label>
         <input type="text" id="majikan-username" autocomplete="username" value="majikan" required>
       </div>
       <div class="form-field">
-        <label for="majikan-password">Kata Laluan</label>
+        <label for="majikan-password" data-i18n="common.passwordLabel">Kata Laluan</label>
         <input type="password" id="majikan-password" autocomplete="current-password" value="123456" required>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Log Masuk Portal Majikan</button>
+      <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="majikan.loginBtn">Log Masuk Portal Majikan</button>
     </form>
   </section>
 
@@ -52,22 +61,22 @@
         <div class="admin-brand">
           <img src="../assets/logo-ifm.jpg" alt="Logo IFM">
           <div>
-            <p class="admin-brand-title">Portal Majikan &amp; Organisasi IFM (Baca Sahaja)</p>
-            <p class="admin-brand-sub">Paparan Keputusan DSI &amp; Jawapan SD-09 Tanpa Identiti Pemilik</p>
+            <p class="admin-brand-title" data-i18n="majikan.brandTitle">Portal Majikan &amp; Organisasi IFM (Baca Sahaja)</p>
+            <p class="admin-brand-sub" data-i18n="majikan.brandSub">Paparan Keputusan DSI &amp; Jawapan SD-09 Tanpa Identiti Pemilik</p>
           </div>
         </div>
 
         <div class="admin-toolbar">
-          <label for="majikan-lang-select" style="font-size:0.82rem;font-weight:600;color:var(--navy);">Bahasa:</label>
+          <label for="majikan-lang-select" style="font-size:0.82rem;font-weight:600;color:var(--navy);" data-i18n="common.langLabel">Bahasa:</label>
           <select id="majikan-lang-select" style="padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.84rem;">
             <option value="ms">Bahasa Melayu (BM)</option>
             <option value="en">English (EN)</option>
             <option value="zh-Hans">中文（简体）</option>
           </select>
-          <button type="button" id="btn-majikan-upload-json" class="btn btn-secondary btn-sm">Upload JSON</button>
+          <button type="button" id="btn-majikan-upload-json" class="btn btn-secondary btn-sm" data-i18n="common.uploadJson">Upload JSON</button>
           <input type="file" id="input-majikan-upload-json" accept=".json,application/json" hidden>
-          <button type="button" id="btn-majikan-refresh" class="btn btn-secondary btn-sm">Muat Semula</button>
-          <button type="button" id="btn-majikan-logout" class="btn btn-secondary btn-sm">Log Keluar</button>
+          <button type="button" id="btn-majikan-refresh" class="btn btn-secondary btn-sm" data-i18n="common.refresh">Muat Semula</button>
+          <button type="button" id="btn-majikan-logout" class="btn btn-secondary btn-sm" data-i18n="common.logout">Log Keluar</button>
         </div>
       </div>
     </header>
@@ -75,7 +84,7 @@
     <main class="admin-main">
       <div id="majikan-toast" class="alert-box alert-success no-print" hidden></div>
 
-      <div class="alert-box alert-info no-print" style="margin-bottom:16px;">
+      <div class="alert-box alert-info no-print" style="margin-bottom:16px;" data-i18n="majikan.infoBoxHtml" data-i18n-html="true">
         <strong>Mod Baca Sahaja &amp; Penyahidentitian Pemilik:</strong>
         Portal ini hanya memaparkan jawapan penilaian <strong>SD-09</strong> yang telah dikunci dan rumusan keputusan <strong>DSI</strong>.
         Semua maklumat peribadi pemilik (nama, ID peserta, tarikh lahir, telefon, e-mel) serta dapatan dalaman (Petunjuk Angka &amp; LAF) disembunyikan sepenuhnya.
@@ -84,11 +93,11 @@
       <!-- LIST PANEL -->
       <section class="panel-card no-print">
         <div class="panel-header">
-          <h2 class="panel-title">Senarai Keputusan Penilaian (Anonim)</h2>
+          <h2 class="panel-title" data-i18n="majikan.listTitle">Senarai Keputusan Penilaian (Anonim)</h2>
           <span style="font-size:0.82rem;color:var(--text-muted);" id="majikan-count-label">0 rekod tersedia</span>
         </div>
 
-        <div id="majikan-empty-box" class="alert-box alert-warn" hidden>
+        <div id="majikan-empty-box" class="alert-box alert-warn" hidden data-i18n="majikan.emptyBoxHtml" data-i18n-html="true">
           Tiada rekod penilaian <strong>SD-09</strong> yang telah dimuktamadkan dan dikunci dalam cache pelayar ini.
           Jika penilaian disediakan pada pelayar lain, sila gunakan butang <strong>Upload JSON</strong> di atas untuk memuat naik fail eksport JSON.
         </div>
@@ -97,12 +106,12 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Kod Rujukan (Anonim)</th>
-                <th>Organisasi</th>
-                <th>Tarikh Penilaian</th>
-                <th>Kaedah Penilaian</th>
-                <th>Status Keputusan DSI</th>
-                <th>Tindakan</th>
+                <th data-i18n="majikan.thAnonCode">Kod Rujukan (Anonim)</th>
+                <th data-i18n="majikan.thOrg">Organisasi</th>
+                <th data-i18n="majikan.thDate">Tarikh Penilaian</th>
+                <th data-i18n="majikan.thMethod">Kaedah Penilaian</th>
+                <th data-i18n="majikan.thDsiStatus">Status Keputusan DSI</th>
+                <th data-i18n="majikan.thAction">Tindakan</th>
               </tr>
             </thead>
             <tbody id="majikan-tbody"></tbody>
@@ -115,13 +124,28 @@
         <div class="panel-card">
           <div class="panel-header no-print">
             <div>
-              <h2 class="panel-title" id="majikan-detail-title">Butiran Penilaian Anonim</h2>
+              <h2 class="panel-title" id="majikan-detail-title" data-i18n="majikan.detailTitleDefault">Butiran Penilaian Anonim</h2>
               <p id="majikan-detail-sub" style="margin:2px 0 0;font-size:0.84rem;color:var(--text-muted);"></p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" id="btn-majikan-print" class="btn btn-primary btn-sm">Cetak Paparan</button>
-              <button type="button" id="btn-majikan-close" class="btn btn-secondary btn-sm">Tutup</button>
+              <button type="button" id="btn-majikan-print" class="btn btn-primary btn-sm" data-i18n="common.printView">Cetak Paparan</button>
+              <button type="button" id="btn-majikan-close" class="btn btn-secondary btn-sm" data-i18n="common.close">Tutup</button>
             </div>
+          </div>
+
+          <!-- PRINT-ONLY DOCUMENT HEADER -->
+          <div id="majikan-print-header" class="print-only-header">
+            <div class="print-only-header-top">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="../assets/logo-ifm.jpg" alt="Logo IFM" style="height:32px;width:auto;">
+                <div>
+                  <p class="laf-framework-name" style="margin:0;">INSAN FUNCTIONAL MAPPING</p>
+                  <p class="laf-framework-sub" style="margin:0;" id="majikan-print-title">PAPARAN KEPUTUSAN DSI &amp; JAWAPAN PENILAIAN SD-09 (ANONIM)</p>
+                </div>
+              </div>
+              <span class="majikan-print-stamp" id="majikan-print-stamp">MOCKUP / SIMULASI</span>
+            </div>
+            <div class="laf-meta-row" id="majikan-print-meta" style="margin-top:8px;"></div>
           </div>
 
           <!-- DECISION SUMMARY -->
@@ -129,7 +153,7 @@
 
           <!-- SD-09 ANSWERS (READ-ONLY) -->
           <div>
-            <h3 style="margin:0 0 10px;font-size:1rem;color:var(--navy);">Jawapan Penilaian SD-09 (Baca Sahaja)</h3>
+            <h3 style="margin:0 0 10px;font-size:1rem;color:var(--navy);" data-i18n="majikan.answersHeading">Jawapan Penilaian SD-09 (Baca Sahaja)</h3>
             <div id="majikan-answers-container"></div>
           </div>
         </div>
@@ -141,6 +165,7 @@
   <script src="../js/mock-store.js"></script>
   <script src="../js/laf-i18n.js"></script>
   <script src="../js/dsi-i18n.js"></script>
+  <script src="../js/portal-i18n.js"></script>
   <script src="../js/majikan.js"></script>
 </body>
 </html>

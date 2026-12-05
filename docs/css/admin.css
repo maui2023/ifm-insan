@@ -580,6 +580,21 @@
   margin: 10mm;
 }
 
+.print-only-header {
+  display: none;
+}
+
+.majikan-print-stamp {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
 @media print {
   body.admin-body {
     background: #ffffff !important;
@@ -596,6 +611,20 @@
   #record-operations-panel,
   .laf-controls-bar {
     display: none !important;
+  }
+
+  .print-only-header {
+    display: block !important;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .print-only-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
 
   .admin-main {

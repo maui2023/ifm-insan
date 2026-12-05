@@ -2,10 +2,16 @@
   'use strict';
 
   var AUTH_SESSION_KEY = 'ifm_majikan_mock_auth';
+  var LANG_STORAGE_KEY = 'ifm_majikan_lang';
   var DEFAULT_USER = 'majikan';
   var DEFAULT_PASS = '123456';
 
   var selectedAnonCode = null;
+  var currentLang = window.IFM_PORTAL_I18N.getSavedLang(LANG_STORAGE_KEY, 'ms');
+
+  function t(key, vars) {
+    return window.IFM_PORTAL_I18N.t(currentLang, key, vars);
+  }
 
   function isLoggedIn() {
     try {
@@ -47,17 +53,36 @@
     }, 4500);
   }
 
-  function getLang() {
-    var sel = document.getElementById('majikan-lang-select');
-    return (sel && sel.value) ? sel.value : 'ms';
+  function syncLanguageSelectors(lang) {
+    var loginSel = document.getElementById('majikan-login-lang-select');
+    var portalSel = document.getElementById('majikan-lang-select');
+    if (loginSel) loginSel.value = lang;
+    if (portalSel) portalSel.value = lang;
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang || 'ms';
+    window.IFM_PORTAL_I18N.saveLang(LANG_STORAGE_KEY, currentLang);
+    window.IFM_PORTAL_I18N.applyHtmlLang(currentLang);
+    document.title = t('majikan.pageTitle');
+    syncLanguageSelectors(currentLang);
+    window.IFM_PORTAL_I18N.translateDom(currentLang, document);
+
+    var errEl = document.getElementById('majikan-login-error');
+    if (errEl && !errEl.hidden) {
+      errEl.textContent = t('majikan.loginError');
+    }
+
+    if (isLoggedIn()) {
+      renderPortal();
+    }
   }
 
   function renderPortal() {
     var list = window.IFM_MOCK_STORE.getAnonymizedRecordsForEmployer();
-    var lang = getLang();
-    var sd09Dict = (window.IFM_DSI_I18N[lang] || window.IFM_DSI_I18N.ms).sd09;
+    var sd09Dict = (window.IFM_DSI_I18N[currentLang] || window.IFM_DSI_I18N.ms).sd09;
 
-    document.getElementById('majikan-count-label').textContent = list.length + ' rekod tersedia';
+    document.getElementById('majikan-count-label').textContent = t('majikan.countLabel', { n: list.length });
 
     var emptyBox = document.getElementById('majikan-empty-box');
     var tableWrap = document.getElementById('majikan-table-wrap');
@@ -84,8 +109,9 @@
       }).join(', ');
 
       var statusBadge = item.dsiSummary.eligible
-        ? '<span class="badge badge-ready">DSI Sedia</span>' + (item.dsiSummary.hasBD ? ' <span class="badge badge-pending">Terhad (BD)</span>' : '')
-        : '<span class="badge badge-danger">DSI Tidak Dapat Dikesan</span>';
+        ? '<span class="badge badge-ready">' + escapeHtml(t('majikan.badgeDsiReady')) + '</span>' +
+          (item.dsiSummary.hasBD ? ' <span class="badge badge-pending">' + escapeHtml(t('majikan.badgeLimitedBd')) + '</span>' : '')
+        : '<span class="badge badge-danger">' + escapeHtml(t('majikan.badgeDsiNotDetected')) + '</span>';
 
       html += '<tr>' +
         '<td><strong>' + escapeHtml(item.anonCode) + '</strong></td>' +
@@ -93,7 +119,7 @@
         '<td>' + escapeHtml(item.sd09.assessmentDate || '—') + '</td>' +
         '<td>' + escapeHtml(methodNames) + '</td>' +
         '<td>' + statusBadge + '</td>' +
-        '<td><button type="button" class="btn btn-primary btn-sm btn-view-anon" data-anon="' + escapeHtml(item.anonCode) + '">Lihat Keputusan</button></td>' +
+        '<td><button type="button" class="btn btn-primary btn-sm btn-view-anon" data-anon="' + escapeHtml(item.anonCode) + '">' + escapeHtml(t('majikan.btnViewDecision')) + '</button></td>' +
         '</tr>';
     }
     tbody.innerHTML = html;
@@ -148,17 +174,24 @@
     }
 
     section.hidden = false;
-    var lang = getLang();
-    var lafDict = window.IFM_LAF_I18N[lang] || window.IFM_LAF_I18N.ms;
-    var bundle = window.IFM_DSI_I18N[lang] || window.IFM_DSI_I18N.ms;
+    var lafDict = window.IFM_LAF_I18N[currentLang] || window.IFM_LAF_I18N.ms;
+    var bundle = window.IFM_DSI_I18N[currentLang] || window.IFM_DSI_I18N.ms;
     var sd09Dict = bundle.sd09;
     var dsiDict = bundle.dsi;
 
-    document.getElementById('majikan-detail-title').textContent = item.anonCode + ' — Keputusan & Jawapan (Tanpa Identiti Pemilik)';
-    document.getElementById('majikan-detail-sub').textContent =
+    var subText =
       (item.sd09.organisationName ? (dsiDict.orgNameLabel + ': ' + item.sd09.organisationName + ' | ') : '') +
       sd09Dict.assessmentDate + ': ' + (item.sd09.assessmentDate || '-') +
       ' | ' + (item.route === 'C' ? dsiDict.pathwayC : dsiDict.pathwayB);
+
+    document.getElementById('majikan-detail-title').textContent = t('majikan.detailTitleFmt', { code: item.anonCode });
+    document.getElementById('majikan-detail-sub').textContent = subText;
+
+    // Print-only header
+    document.getElementById('majikan-print-title').textContent = t('majikan.printHeaderTitle');
+    document.getElementById('majikan-print-stamp').textContent = t('common.mockupStamp');
+    document.getElementById('majikan-print-meta').textContent =
+      t('majikan.printRefLabel') + ': ' + item.anonCode + '  |  ' + subText;
 
     // Decision Box
     var decBox = document.getElementById('majikan-decision-box');
@@ -196,6 +229,10 @@
       BD: '<span class="badge badge-pending">' + escapeHtml(sd09Dict.optBd) + '</span>'
     };
 
+    var thCode = escapeHtml(t('majikan.ansThCode'));
+    var thIndicator = escapeHtml(t('majikan.ansThIndicator'));
+    var thAnswer = escapeHtml(t('majikan.ansThAnswer'));
+
     for (var m = 0; m < item.sd09.selectedMethods.length; m++) {
       var mCode = item.sd09.selectedMethods[m];
       var mr = item.sd09.methodResponses[mCode] || {};
@@ -222,7 +259,7 @@
 
       ansHtml += '<div style="margin-bottom:16px;">' +
         '<h4 style="margin:0 0 8px;color:var(--navy);font-size:0.94rem;">' + escapeHtml(mTitle) + '</h4>' +
-        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Kod</th><th>Indikator (SD-09 V3.1)</th><th>Jawapan</th></tr></thead><tbody>' +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>' + thCode + '</th><th>' + thIndicator + '</th><th>' + thAnswer + '</th></tr></thead><tbody>' +
         rows +
         '</tbody></table></div>' +
         '</div>';
@@ -254,7 +291,7 @@
         setLoggedIn(true);
         syncAuthView();
       } else {
-        errEl.textContent = 'Nama pengguna atau kata laluan salah. (Lalai mockup: majikan / 123456)';
+        errEl.textContent = t('majikan.loginError');
         errEl.hidden = false;
       }
     });
@@ -265,7 +302,14 @@
       syncAuthView();
     });
 
-    document.getElementById('majikan-lang-select').addEventListener('change', renderPortal);
+    document.getElementById('majikan-login-lang-select').addEventListener('change', function () {
+      applyLanguage(this.value);
+    });
+
+    document.getElementById('majikan-lang-select').addEventListener('change', function () {
+      applyLanguage(this.value);
+    });
+
     document.getElementById('btn-majikan-refresh').addEventListener('click', renderPortal);
     document.getElementById('btn-majikan-close').addEventListener('click', function () {
       selectedAnonCode = null;
@@ -289,18 +333,19 @@
           var parsed = JSON.parse(String(reader.result || ''));
           var res = window.IFM_MOCK_STORE.importJsonData(parsed, 'majikan_import');
           if (res.ok) {
-            showToast('Import JSON berjaya (' + res.added + ' baharu, ' + res.updated + ' dikemas kini).');
+            showToast(t('common.importSuccess', { added: res.added, updated: res.updated }));
             renderPortal();
           } else {
-            showToast(res.error || 'Format JSON tidak sah.', 'error');
+            showToast(window.IFM_PORTAL_I18N.translateError(currentLang, res, 'common.importInvalidFormat'), 'error');
           }
         } catch (err) {
-          showToast('Fail JSON rosak atau tidak sah.', 'error');
+          showToast(t('common.importCorrupt'), 'error');
         }
       };
       reader.readAsText(file);
     });
 
+    applyLanguage(currentLang);
     syncAuthView();
   });
 })();
