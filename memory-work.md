@@ -222,3 +222,77 @@ Pelan ini telah dilaksanakan pada 2026-12-05 17:23:08
 
 ---
 
+## 🗓️ Sesi Perbincangan: 2026-12-05 17:39:50
+
+### 💬 Keperluan / Idea Pengguna:
+Semak file dalam ni termasuk pdf dan mari bina pages terusnya
+
+### 📐 Analisis & Pelan Kerja AI:
+Semakan ke atas fail projek sedia ada termasuk dokumen spesifikasi rasmi [IFM-SD-02_Penerangan_IFM_V1.2.pdf](file:///home/maui/github/ifm-insan/docs/assets/IFM-SD-02_Penerangan_IFM_V1.2.pdf) telah selesai.
+
+Didapati fail [index.html](file:///home/maui/github/ifm-insan/docs/index.html) (Muka 01) dan [logo-ifm.jpg](file:///home/maui/github/ifm-insan/docs/assets/logo-ifm.jpg) sudah tersedia, namun [penerangan.html](file:///home/maui/github/ifm-insan/docs/penerangan.html), [i18n.js](file:///home/maui/github/ifm-insan/docs/js/i18n.js), dan [app.js](file:///home/maui/github/ifm-insan/docs/js/app.js) **perlu diselaraskan semula** kerana masih menggunakan kandungan draf lama dan belum memenuhi spesifikasi `IFM-SD-02 Versi 1.2`.
+
+---
+
+### 1. 💡 Penilaian Seni Bina & Cadangan Penyelesaian
+
+Berdasarkan penelitian terhadap **IFM-SD-02 (Versi 1.2)** (Halaman 01–04), berikut ialah seni bina yang dicadangkan untuk `docs/`:
+
+* **Penyelarasan Muka 02 (`docs/penerangan.html`) Mengikut PDF:**
+  * **Kandungan Tepat Tanpa Pindaan (Halaman 01–03):** Menggantikan teks HR generik dengan teks rasmi 3 bahasa (`ms`, `en`, `zh-Hans`) daripada PDF:
+    * Kotak identiti: **INSAN FUNCTIONAL MAPPING (IFM)** dan *Applied & Empirical Human Function Framework* (kekal dalam Bahasa Inggeris).
+    * 4 perenggan penerangan rasmi IFM.
+    * Prinsip & motto teras (*DIPERHATI • DIUJI • DIULANG* / *Kita Tidak Menilai, Kita Memahami.* dan padanan EN/ZH).
+  * **Seksyen Notis Privasi & Kawalan Persetujuan:**
+    * Garisan pemisah *Champagne Gold* (`#B89B5E`).
+    * Ringkasan **Notis Privasi** serta pautan **Baca Notis Privasi Penuh** dalam bahasa aktif (boleh dibuka sebagai halaman khusus `docs/notis-privasi.html` atau dialog aksesibel dengan penanda versi `v1.2`).
+    * Kotak semak (*checkbox*) persetujuan **tidak ditanda secara lalai**.
+  * **Navigasi & Kawalan Butang:**
+    * Butang **KEMBALI / BACK / 返回** → kembali ke `index.html`.
+    * Butang **TERUSKAN / CONTINUE / 继续** → **dikunci (`disabled`) secara lalai** sehingga persetujuan ditanda, dan **dikunci semula** sekiranya tanda dibatalkan.
+    * Menuju ke Muka 03 (cth. `pendaftaran.html?lang=...` atau halaman pemegang tempat Muka 03 yang menyemak status persetujuan bagi menghalang pintasan terus Muka 02).
+
+* **Pematuhan Identiti & Reka Bentuk:**
+  * Kekal **Light-Only** (tiada *dark mode*), latar putih (`#FFFFFF`), Navy (`#132B54`), Champagne Gold (`#B89B5E`), mesra mudah alih (*mobile-first*), dan bebas elemen *AI slop*.
+  * Tiada paparan `SISPA`, `Bakat`, `Sdn. Bhd.`, formula `FPD`, pemarkahan, atau kaedah rumusan.
+
+---
+
+### 2. 📋 Pelan Tindakan Bertahap (Action Plan)
+
+- [ ] Kemas kini `docs/js/i18n.js` dengan teks rasmi **IFM-SD-02 Versi 1.2** (Halaman 01–03) tanpa pindaan untuk `ms`, `en`, dan `zh-Hans`, termasuk label privasi, motto, dan butang navigasi.
+- [ ] Bina semula struktur `docs/penerangan.html` (Muka 02) supaya menepati susun atur `IFM-SD-02`: logo rasmi, kotak tajuk IFM, 4 perenggan penerangan, motto, garisan *champagne gold*, ringkasan Notis Privasi, pautan Notis Privasi Penuh, kotak semak persetujuan, serta butang `KEMBALI` dan `TERUSKAN`.
+- [ ] Sediakan `docs/notis-privasi.html` (paparan Notis Privasi Penuh 3 bahasa dengan penanda draf/versi 1.2 sebelum dimuktamadkan pemilik data sebenar) serta halaman pengesahan laluan Muka 03 (`docs/mula.html` atau `docs/pendaftaran.html` — mengikut pengesahan anda) untuk menguji sekatan pintasan (*anti-bypass*).
+- [ ] Kemas kini `docs/js/app.js` untuk mengurus logik kunci/buka butang `TERUSKAN`, penyimpanan rekod persetujuan sementara (`version: 1.2`, `timestamp`, `lang`, `consented`) dalam `sessionStorage`, dan pengekalan bahasa aktif merentas halaman.
+- [ ] Kemas kini `docs/css/style.css` bagi menggayakan kad tajuk IFM, seksyen Notis Privasi, keadaan `disabled` butang `TERUSKAN`, dan susun atur dua butang responsif pada telefon pintar dan komputer.
+- [ ] Lakukan ujian penerimaan penuh mengikut Bahagian 04 PDF: 3 bahasa & aksara Cina Ringkas, paparan telefon & komputer, pautan notis penuh, kotak semak kosong/ditanda/dibatalkan, percubaan memintas Muka 02, dan pengekalan bahasa aktif.
+
+---
+
+### 3. ⚠️ Pertimbangan / Risiko Teknikal
+
+* **Semakan Persetujuan pada Pelayan vs. GitHub Pages (`docs/`):** PDF mengarahkan *"Semak persetujuan pada pelayan, bukan hanya antara muka. Simpan rekod versi notis, masa dan persetujuan secara terkawal."* Memandangkan `docs/` ialah hos statik (GitHub Pages), logik klien akan menyediakan struktur payload rekod persetujuan (`versi 1.2`, `timestamp`, `lang`) secara terkawal dan bersedia disambungkan kepada API pelayan sebenar apabila backend Muka 03 dibangunkan.
+* **Kebergantungan Notis Privasi Penuh:** Seperti dinyatakan pada Bahagian 05 PDF, butiran pemilik/pengawal data sebenar, saluran hubungan, tempoh simpanan, dan hak pengguna perlu dimuktamadkan sebelum pelancaran data sebenar (buat masa ini disediakan draf/struktur simulasi yang jelas).
+
+---
+
+### 4. ❓ Soalan Penjelasan
+
+Sebelum pelaksanaan kod dimulakan, sila sahkan dua perkara ringkas ini:
+1. **Destinasi Butang `TERUSKAN` (Muka 03):** Adakah anda mahu saya sediakan halaman pemegang tempat (*placeholder*) Muka 03 (contohnya `docs/mula.html` atau `docs/pendaftaran.html`) sekadar untuk mengesahkan aliran bahasa aktif dan ujian halangan pintasan Muka 02 (*anti-bypass*), atau cukup sekadar Muka 01, Muka 02, dan Notis Privasi Penuh buat masa ini?
+2. **Pautan `Baca Notis Privasi Penuh`:** Adakah anda lebih suka ia dibuka sebagai halaman berasingan (`docs/notis-privasi.html`) atau tetingkap modal (*pop-up*) pada Muka 02?
+
+Apabila anda bersedia untuk saya melaksanakan perubahan pada folder `docs/`, sila klik **'🚀 Laksana (Execute)'** atau taip `/execute`.
+
+---
+
+## 🗓️ Sesi Perbincangan: 2026-12-05 17:42:27
+
+### 💬 Keperluan / Idea Pengguna:
+/execute
+
+### 📐 Analisis & Pelan Kerja AI:
+Pelan ini telah dilaksanakan pada 2026-12-05 17:42:27
+
+---
+

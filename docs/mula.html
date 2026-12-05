@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>IFM — Insan Functional Mapping | Mula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="content-page" data-page="start">
+  <header class="site-header">
+    <div class="overview-container header-inner">
+      <a href="index.html" class="brand-link" aria-label="IFM — Insan Functional Mapping">
+        <img
+          src="assets/logo-ifm.jpg"
+          alt="IFM — Insan Functional Mapping"
+          class="header-logo"
+          width="704"
+          height="386"
+        >
+        <span class="brand-name">INSAN FUNCTIONAL MAPPING</span>
+      </a>
+
+      <div class="lang-switcher" role="group" aria-label="Pilihan Bahasa / Language / 语言">
+        <button type="button" class="lang-switch-btn" data-lang="ms" aria-pressed="true" lang="ms">
+          BM
+        </button>
+        <button type="button" class="lang-switch-btn" data-lang="en" aria-pressed="false" lang="en">
+          EN
+        </button>
+        <button type="button" class="lang-switch-btn" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">
+          中文
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="overview-main">
+    <div class="overview-container">
+      <p class="eyebrow" data-i18n="startEyebrow">MUKA 03 &bull; PENGESAHAN LALUAN</p>
+      <h1 class="hero-title" data-i18n="startTitle">Persetujuan Privasi Disahkan</h1>
+      <p class="hero-lead" data-i18n="startLead">
+        Anda telah memberikan persetujuan terhadap Notis Privasi (Versi 1.2) dan bersedia untuk meneruskan ke peringkat pelaksanaan IFM seterusnya.
+      </p>
+      <p class="hero-body" data-i18n="startNote">
+        Paparan ini mengesahkan bahawa bahasa aktif anda dikekalkan dan akses ke Muka 03 hanya dibenarkan selepas persetujuan diberikan di Muka 02.
+      </p>
+
+      <section class="record-card" aria-labelledby="record-heading">
+        <h2 id="record-heading" class="record-card-title" data-i18n="startRecordHeading">
+          Rekod Persetujuan Sesi
+        </h2>
+        <dl class="record-list">
+          <dt data-i18n="startRecordVersionLabel">Versi Notis</dt>
+          <dd id="record-version">1.2</dd>
+
+          <dt data-i18n="startRecordLangLabel">Bahasa Aktif</dt>
+          <dd id="record-lang">ms</dd>
+
+          <dt data-i18n="startRecordTimeLabel">Masa Persetujuan</dt>
+          <dd id="record-timestamp">—</dd>
+
+          <dt data-i18n="startRecordStatusLabel">Status</dt>
+          <dd data-i18n="startRecordStatusValue">Disahkan (Simulasi Klien)</dd>
+        </dl>
+      </section>
+
+      <nav class="action-bar" aria-label="Navigasi Muka 03">
+        <a href="penerangan.html" id="start-back-overview" class="btn btn-secondary" data-i18n="startBackToOverview">
+          Kembali ke Muka 02
+        </a>
+        <a href="index.html" class="btn btn-secondary" data-i18n="startBackToLang">
+          Tukar Bahasa (Muka 01)
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="overview-container">
+      <p class="footer-meta" data-i18n="footerMeta">INSAN FUNCTIONAL MAPPING | Versi 1.2</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
