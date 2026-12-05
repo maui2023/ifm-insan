@@ -1223,3 +1223,94 @@ select:focus-visible {
   line-height: 1.5;
   color: var(--text-muted);
 }
+
+/* ==========================================================================
+   Muka 06: Soalan Konteks Berstruktur & Pemasa 25 Saat (IFM-SD-06)
+   ========================================================================== */
+
+.context-instruction {
+  margin: 0 0 18px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.context-situation {
+  margin: 0 0 12px;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.context-prompt {
+  margin: 0 0 22px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text-heading);
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.choice-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  background-color: var(--bg-page);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.96875rem;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--text-heading);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice-option:hover {
+  border-color: var(--navy);
+  background-color: #f1f5f9;
+}
+
+.choice-key {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--navy);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.choice-label {
+  flex: 1;
+  padding-top: 2px;
+}
+
+.choice-option.is-selected {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.choice-option.is-selected .choice-key {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--navy);
+}

@@ -6,12 +6,15 @@
   var STORAGE_PARTICIPANT_KEY = 'ifm_participant';
   var STORAGE_GUIDE_KEY = 'ifm_guide_confirmed';
   var STORAGE_QUESTIONS_KEY = 'ifm_q_state';
+  var STORAGE_CONTEXT_KEY = 'ifm_c_state';
 
   var NOTICE_VERSION = '1.2';
   var INSTRUMENT_VERSION = '6.1';
+  var CONTEXT_VERSION = '2.1';
   var DEFAULT_LANG = 'ms';
   var SUPPORTED_LANGS = ['ms', 'en', 'zh-Hans'];
-  var QUESTION_DURATION_MS = 25000;
+  var QUESTION_DURATION_MS = 15000;
+  var CONTEXT_DURATION_MS = 25000;
 
   function normalizeLang(lang) {
     if (!lang) return null;
@@ -143,6 +146,7 @@
       window.sessionStorage.removeItem(STORAGE_PARTICIPANT_KEY);
       window.sessionStorage.removeItem(STORAGE_GUIDE_KEY);
       window.sessionStorage.removeItem(STORAGE_QUESTIONS_KEY);
+      window.sessionStorage.removeItem(STORAGE_CONTEXT_KEY);
     } catch (e) {
       // Abaikan jika sessionStorage disekat
     }
@@ -189,6 +193,8 @@
       document.title = dict.guidePageTitle;
     } else if (pageType === 'questions' && dict.questionsPageTitle) {
       document.title = dict.questionsPageTitle;
+    } else if (pageType === 'context' && dict.contextPageTitle) {
+      document.title = dict.contextPageTitle;
     } else if (dict.pageTitle) {
       document.title = dict.pageTitle;
     }
@@ -556,11 +562,11 @@
   }
 
   /* ========================================================================
-     Muka 05: Soalan Kecenderungan — Pemasa Tetap 25 Saat (IFM-SD-05 V6.1)
+     Muka 05 & 06: Enjin Pemasa Tetap Bersama (IFM-SD-05 V6.1 & IFM-SD-06 V2.1)
      ======================================================================== */
-  function loadQuestionState(participantId) {
+  function loadTimedState(storageKey, participantId) {
     try {
-      var raw = window.sessionStorage.getItem(STORAGE_QUESTIONS_KEY);
+      var raw = window.sessionStorage.getItem(storageKey);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
       if (parsed && parsed.participantId === participantId && Array.isArray(parsed.responses)) {
@@ -572,15 +578,28 @@
     }
   }
 
-  function saveQuestionState(state) {
+  function saveTimedState(storageKey, state) {
     try {
-      window.sessionStorage.setItem(STORAGE_QUESTIONS_KEY, JSON.stringify(state));
+      window.sessionStorage.setItem(storageKey, JSON.stringify(state));
     } catch (e) {
       // Abaikan jika sessionStorage disekat
     }
   }
 
-  function initQuestionsPage() {
+  function countResponseStats(responses) {
+    var answered = 0;
+    var skipped = 0;
+    for (var i = 0; i < responses.length; i++) {
+      if (responses[i].status === 'answered') {
+        answered += 1;
+      } else {
+        skipped += 1;
+      }
+    }
+    return { answered: answered, skipped: skipped };
+  }
+
+  function runTimedInstrument(cfg) {
     var initialLang = resolveInitialLang();
     if (!getConsentRecord()) {
       window.location.replace('penerangan.html?lang=' + encodeURIComponent(initialLang));
@@ -595,41 +614,43 @@
       window.location.replace('panduan.html?lang=' + encodeURIComponent(initialLang));
       return;
     }
+    if (cfg.requirePart1Completed) {
+      var part1State = loadTimedState(STORAGE_QUESTIONS_KEY, participant.participantId);
+      if (!part1State || !part1State.completed) {
+        window.location.replace('soalan.html?lang=' + encodeURIComponent(initialLang));
+        return;
+      }
+    }
 
-    var questionStage = document.getElementById('question-stage');
-    var completeStage = document.getElementById('question-complete-stage');
-    var progressEl = document.getElementById('question-progress');
-    var numberEl = document.getElementById('question-number-label');
-    var textEl = document.getElementById('question-text');
-    var hintEl = document.getElementById('question-hint');
+    var stageEl = document.getElementById(cfg.stageId);
+    var completeEl = document.getElementById(cfg.completeId);
+    var progressEl = document.getElementById(cfg.progressId);
+    var numberEl = document.getElementById(cfg.numberId);
     var timerValueEl = document.getElementById('timer-value');
     var timerFillEl = document.getElementById('timer-fill');
     var timerBarEl = document.getElementById('timer-progressbar');
-    var btnYes = document.getElementById('choice-yes');
-    var btnNo = document.getElementById('choice-no');
-    var restartBtn = document.getElementById('btn-restart-session');
 
-    var items = getDict(initialLang).qItems || [];
+    var items = getDict(initialLang)[cfg.itemsKey] || [];
     var totalQuestions = items.length;
 
-    var state = loadQuestionState(participant.participantId);
+    var state = loadTimedState(cfg.storageKey, participant.participantId);
     if (!state) {
       state = {
         participantId: participant.participantId,
-        instrumentVersion: INSTRUMENT_VERSION,
+        instrumentVersion: cfg.instrumentVersion,
         currentIndex: 0,
-        deadline: Date.now() + QUESTION_DURATION_MS,
+        deadline: Date.now() + cfg.durationMs,
         currentChoice: null,
         responses: [],
         completed: false
       };
-      saveQuestionState(state);
+      saveTimedState(cfg.storageKey, state);
     }
 
     var timerIntervalId = null;
 
     function finalizeCurrentQuestion() {
-      var activeItems = getDict(getActiveLang()).qItems || items;
+      var activeItems = getDict(getActiveLang())[cfg.itemsKey] || items;
       var qObj = activeItems[state.currentIndex];
       var qId = qObj ? qObj.id : ('Q' + String(state.currentIndex + 1).padStart(2, '0'));
       var chosen = state.currentChoice;
@@ -648,9 +669,9 @@
         state.completed = true;
         state.deadline = null;
       } else {
-        state.deadline = Date.now() + QUESTION_DURATION_MS;
+        state.deadline = Date.now() + cfg.durationMs;
       }
-      saveQuestionState(state);
+      saveTimedState(cfg.storageKey, state);
     }
 
     function reconcileElapsedTime() {
@@ -661,60 +682,34 @@
       }
     }
 
-    function renderChoiceButtons() {
-      var dict = getDict(getActiveLang());
-      var isYes = state.currentChoice === 'YES';
-      var isNo = state.currentChoice === 'NO';
+    function renderView() {
+      var lang = getActiveLang();
+      var dict = getDict(lang);
 
-      btnYes.classList.toggle('is-selected', isYes);
-      btnYes.setAttribute('aria-pressed', isYes ? 'true' : 'false');
-
-      btnNo.classList.toggle('is-selected', isNo);
-      btnNo.setAttribute('aria-pressed', isNo ? 'true' : 'false');
-
-      hintEl.textContent = state.currentChoice ? dict.qSelectedHint : dict.qUnselectedHint;
-    }
-
-    function renderQuestionView() {
       if (state.completed) {
         if (timerIntervalId) {
           window.clearInterval(timerIntervalId);
           timerIntervalId = null;
         }
-        questionStage.hidden = true;
-        completeStage.hidden = false;
-
-        var answered = 0;
-        var skipped = 0;
-        for (var i = 0; i < state.responses.length; i++) {
-          if (state.responses[i].status === 'answered') {
-            answered += 1;
-          } else {
-            skipped += 1;
-          }
-        }
-
-        document.getElementById('done-participant-id').textContent = participant.participantId;
-        document.getElementById('done-answered-count').textContent = answered + ' / ' + totalQuestions;
-        document.getElementById('done-skipped-count').textContent = skipped + ' / ' + totalQuestions;
+        stageEl.hidden = true;
+        completeEl.hidden = false;
+        var stats = countResponseStats(state.responses);
+        cfg.onComplete(participant, stats, totalQuestions, lang);
         return;
       }
 
-      questionStage.hidden = false;
-      completeStage.hidden = true;
+      stageEl.hidden = false;
+      completeEl.hidden = true;
 
-      var lang = getActiveLang();
-      var dict = getDict(lang);
-      var qList = dict.qItems || items;
+      var qList = dict[cfg.itemsKey] || items;
       var qItem = qList[state.currentIndex];
       var numFormatted = String(state.currentIndex + 1).padStart(2, '0');
       var totalFormatted = String(totalQuestions).padStart(2, '0');
 
       progressEl.textContent = numFormatted + ' / ' + totalFormatted;
       numberEl.textContent = numFormatted;
-      textEl.textContent = qItem ? qItem.text : '';
 
-      renderChoiceButtons();
+      cfg.renderItem(qItem, dict, state.currentChoice);
       updateTimerDisplay();
     }
 
@@ -724,12 +719,12 @@
       var remainingMs = Math.max(0, state.deadline - Date.now());
       if (remainingMs <= 0) {
         finalizeCurrentQuestion();
-        renderQuestionView();
+        renderView();
         return;
       }
 
       var secondsLeft = Math.ceil(remainingMs / 1000);
-      var pct = Math.max(0, Math.min(100, (remainingMs / QUESTION_DURATION_MS) * 100));
+      var pct = Math.max(0, Math.min(100, (remainingMs / cfg.durationMs) * 100));
       var dict = getDict(getActiveLang());
 
       timerValueEl.textContent = secondsLeft + ' ' + dict.qTimerUnit;
@@ -741,41 +736,27 @@
       timerFillEl.classList.toggle('is-urgent', isUrgent);
     }
 
-    var getActiveLang = bindLanguageSwitcher('questions', function () {
-      renderQuestionView();
+    var getActiveLang = bindLanguageSwitcher(cfg.pageType, function () {
+      renderView();
     });
 
     function selectAnswer(choice) {
       if (state.completed) return;
       if (state.deadline - Date.now() <= 0) {
         finalizeCurrentQuestion();
-        renderQuestionView();
+        renderView();
         return;
       }
       state.currentChoice = choice;
-      saveQuestionState(state);
-      renderChoiceButtons();
+      saveTimedState(cfg.storageKey, state);
+      var qList = getDict(getActiveLang())[cfg.itemsKey] || items;
+      cfg.renderItem(qList[state.currentIndex], getDict(getActiveLang()), state.currentChoice);
     }
 
-    btnYes.addEventListener('click', function () {
-      selectAnswer('YES');
-    });
-
-    btnNo.addEventListener('click', function () {
-      selectAnswer('NO');
-    });
-
-    if (restartBtn) {
-      restartBtn.addEventListener('click', function () {
-        var lang = getActiveLang();
-        clearAllSessionFlow();
-        saveLang(lang);
-        window.location.href = 'index.html';
-      });
-    }
+    cfg.bindChoices(selectAnswer);
 
     reconcileElapsedTime();
-    renderQuestionView();
+    renderView();
 
     if (!state.completed) {
       timerIntervalId = window.setInterval(updateTimerDisplay, 200);
@@ -784,7 +765,121 @@
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden && !state.completed) {
         reconcileElapsedTime();
-        renderQuestionView();
+        renderView();
+      }
+    });
+  }
+
+  function initQuestionsPage() {
+    var textEl = document.getElementById('question-text');
+    var hintEl = document.getElementById('question-hint');
+    var btnYes = document.getElementById('choice-yes');
+    var btnNo = document.getElementById('choice-no');
+    var nextPart2Btn = document.getElementById('btn-next-part2');
+
+    runTimedInstrument({
+      pageType: 'questions',
+      storageKey: STORAGE_QUESTIONS_KEY,
+      instrumentVersion: INSTRUMENT_VERSION,
+      durationMs: QUESTION_DURATION_MS,
+      itemsKey: 'qItems',
+      stageId: 'question-stage',
+      completeId: 'question-complete-stage',
+      progressId: 'question-progress',
+      numberId: 'question-number-label',
+      requirePart1Completed: false,
+      renderItem: function (qItem, dict, currentChoice) {
+        textEl.textContent = qItem ? qItem.text : '';
+        var isYes = currentChoice === 'YES';
+        var isNo = currentChoice === 'NO';
+        btnYes.classList.toggle('is-selected', isYes);
+        btnYes.setAttribute('aria-pressed', isYes ? 'true' : 'false');
+        btnNo.classList.toggle('is-selected', isNo);
+        btnNo.setAttribute('aria-pressed', isNo ? 'true' : 'false');
+        hintEl.textContent = currentChoice ? dict.qSelectedHint : dict.qUnselectedHint;
+      },
+      bindChoices: function (selectAnswer) {
+        btnYes.addEventListener('click', function () {
+          selectAnswer('YES');
+        });
+        btnNo.addEventListener('click', function () {
+          selectAnswer('NO');
+        });
+      },
+      onComplete: function (participant, stats, totalQuestions, lang) {
+        document.getElementById('done-participant-id').textContent = participant.participantId;
+        document.getElementById('done-answered-count').textContent = stats.answered + ' / ' + totalQuestions;
+        document.getElementById('done-skipped-count').textContent = stats.skipped + ' / ' + totalQuestions;
+        if (nextPart2Btn) {
+          nextPart2Btn.setAttribute('href', 'konteks.html?lang=' + encodeURIComponent(lang));
+        }
+      }
+    });
+  }
+
+  function initContextPage() {
+    var situationEl = document.getElementById('context-situation');
+    var promptEl = document.getElementById('context-prompt');
+    var hintEl = document.getElementById('context-hint');
+    var choiceBtns = document.querySelectorAll('.choice-option[data-choice]');
+    var restartBtn = document.getElementById('btn-restart-session');
+    var optionKeys = ['A', 'B', 'C', 'D', 'E'];
+
+    if (restartBtn) {
+      restartBtn.addEventListener('click', function () {
+        var lang = document.documentElement.lang || resolveInitialLang();
+        clearAllSessionFlow();
+        saveLang(lang);
+        window.location.href = 'index.html';
+      });
+    }
+
+    runTimedInstrument({
+      pageType: 'context',
+      storageKey: STORAGE_CONTEXT_KEY,
+      instrumentVersion: CONTEXT_VERSION,
+      durationMs: CONTEXT_DURATION_MS,
+      itemsKey: 'cItems',
+      stageId: 'context-stage',
+      completeId: 'context-complete-stage',
+      progressId: 'context-progress',
+      numberId: 'context-number-label',
+      requirePart1Completed: true,
+      renderItem: function (cItem, dict, currentChoice) {
+        situationEl.textContent = cItem ? cItem.situation : '';
+        promptEl.textContent = cItem ? cItem.prompt : '';
+
+        for (var i = 0; i < optionKeys.length; i++) {
+          var key = optionKeys[i];
+          var labelEl = document.getElementById('choice-label-' + key);
+          if (labelEl && cItem && cItem.options) {
+            labelEl.textContent = cItem.options[key] || '';
+          }
+        }
+
+        for (var j = 0; j < choiceBtns.length; j++) {
+          var btn = choiceBtns[j];
+          var isSelected = btn.getAttribute('data-choice') === currentChoice;
+          btn.classList.toggle('is-selected', isSelected);
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        }
+
+        hintEl.textContent = currentChoice ? dict.cSelectedHint : dict.cUnselectedHint;
+      },
+      bindChoices: function (selectAnswer) {
+        for (var i = 0; i < choiceBtns.length; i++) {
+          choiceBtns[i].addEventListener('click', function () {
+            selectAnswer(this.getAttribute('data-choice'));
+          });
+        }
+      },
+      onComplete: function (participant, stats, totalQuestions) {
+        var part1State = loadTimedState(STORAGE_QUESTIONS_KEY, participant.participantId);
+        var part1Stats = part1State ? countResponseStats(part1State.responses) : { answered: 0 };
+        document.getElementById('done-participant-id').textContent = participant.participantId;
+        document.getElementById('done-part1-answered').textContent = part1Stats.answered + ' / ' + totalQuestions;
+        document.getElementById('done-answered-count').textContent = stats.answered + ' / ' + totalQuestions;
+        document.getElementById('done-skipped-count').textContent = stats.skipped + ' / ' + totalQuestions;
       }
     });
   }
@@ -803,6 +898,8 @@
       initGuidePage();
     } else if (page === 'questions') {
       initQuestionsPage();
+    } else if (page === 'context') {
+      initContextPage();
     }
   });
 })();

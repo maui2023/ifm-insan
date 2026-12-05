@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>IFM — Insan Functional Mapping | Soalan Konteks Berstruktur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="content-page" data-page="context">
+  <header class="site-header">
+    <div class="overview-container header-inner">
+      <a href="index.html" class="brand-link" aria-label="IFM — Insan Functional Mapping">
+        <img
+          src="assets/logo-ifm.jpg"
+          alt="IFM — Insan Functional Mapping"
+          class="header-logo"
+          width="704"
+          height="386"
+        >
+        <span class="brand-name">INSAN FUNCTIONAL MAPPING</span>
+      </a>
+
+      <div class="lang-switcher" role="group" aria-label="Pilihan Bahasa / Language / 语言">
+        <button type="button" class="lang-switch-btn" data-lang="ms" aria-pressed="true" lang="ms">
+          BM
+        </button>
+        <button type="button" class="lang-switch-btn" data-lang="en" aria-pressed="false" lang="en">
+          EN
+        </button>
+        <button type="button" class="lang-switch-btn" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">
+          中文
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="overview-main">
+    <div class="overview-container">
+      <section id="context-stage" aria-live="polite">
+        <div class="question-meta-header">
+          <div>
+            <p class="eyebrow" data-i18n="cEyebrow">MUKA 06 &bull; BAHAGIAN 2</p>
+            <h1 class="question-page-title" data-i18n="cTitle">SOALAN KONTEKS BERSTRUKTUR</h1>
+            <p class="question-page-subtitle" data-i18n="cSubtitle">10 soalan &bull; A–E &bull; Instrumen ujian rintis</p>
+          </div>
+          <div class="question-progress-badge" id="context-progress">01 / 10</div>
+        </div>
+
+        <div class="timer-block" aria-label="Pemasa Soalan">
+          <div class="timer-row">
+            <span class="timer-label" data-i18n="qTimerLabel">Baki Masa</span>
+            <span class="timer-value" id="timer-value">25 <span data-i18n="qTimerUnit">saat</span></span>
+          </div>
+          <div class="timer-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="25" id="timer-progressbar">
+            <div class="timer-fill" id="timer-fill"></div>
+          </div>
+        </div>
+
+        <p class="context-instruction" data-i18n="cInstruction">
+          Pilih satu jawapan yang paling menggambarkan pendekatan atau tindakan anda dalam situasi yang diberikan.
+        </p>
+
+        <article class="question-card">
+          <p class="question-number" id="context-number-label">01</p>
+          <p class="context-situation" id="context-situation"></p>
+          <p class="context-prompt" id="context-prompt"></p>
+
+          <div class="choice-list" role="group" aria-label="Pilihan Jawapan A hingga E">
+            <button type="button" class="choice-option" data-choice="A" aria-pressed="false">
+              <span class="choice-key">A</span>
+              <span class="choice-label" id="choice-label-A"></span>
+            </button>
+            <button type="button" class="choice-option" data-choice="B" aria-pressed="false">
+              <span class="choice-key">B</span>
+              <span class="choice-label" id="choice-label-B"></span>
+            </button>
+            <button type="button" class="choice-option" data-choice="C" aria-pressed="false">
+              <span class="choice-key">C</span>
+              <span class="choice-label" id="choice-label-C"></span>
+            </button>
+            <button type="button" class="choice-option" data-choice="D" aria-pressed="false">
+              <span class="choice-key">D</span>
+              <span class="choice-label" id="choice-label-D"></span>
+            </button>
+            <button type="button" class="choice-option" data-choice="E" aria-pressed="false">
+              <span class="choice-key">E</span>
+              <span class="choice-label" id="choice-label-E"></span>
+            </button>
+          </div>
+
+          <p class="question-hint" id="context-hint" data-i18n="cUnselectedHint">
+            Sila pilih satu jawapan (A–E) dalam tempoh 25 saat. Soalan tanpa jawapan akan dilangkau automatik apabila masa tamat.
+          </p>
+        </article>
+      </section>
+
+      <section id="context-complete-stage" hidden>
+        <p class="eyebrow" data-i18n="cDoneEyebrow">BAHAGIAN 2 SELESAI</p>
+        <h1 class="hero-title" data-i18n="cDoneTitle">Semua Soalan Konteks Berstruktur Telah Selesai</h1>
+        <p class="hero-lead" data-i18n="cDoneLead">
+          Terima kasih. Semua 10 item bagi Bahagian 2 (Soalan Konteks Berstruktur) telah diproses mengikut had masa 25 saat setiap soalan.
+        </p>
+
+        <section class="record-card" aria-labelledby="done-context-summary-heading">
+          <h2 id="done-context-summary-heading" class="record-card-title" data-i18n="cTitle">
+            SOALAN KONTEKS BERSTRUKTUR
+          </h2>
+          <dl class="record-list">
+            <dt data-i18n="qDoneParticipantIdLabel">ID Peserta</dt>
+            <dd id="done-participant-id">—</dd>
+
+            <dt data-i18n="cDonePart1Label">Bahagian 1 (Kecenderungan)</dt>
+            <dd id="done-part1-answered">0 / 10</dd>
+
+            <dt data-i18n="cDonePart2Label">Bahagian 2 (Konteks Berstruktur)</dt>
+            <dd id="done-answered-count">0 / 10</dd>
+
+            <dt data-i18n="qDoneSkippedLabel">Dilangkau (Tamat Masa)</dt>
+            <dd id="done-skipped-count">0 / 10</dd>
+          </dl>
+        </section>
+
+        <nav class="action-bar" aria-label="Navigasi Selesai">
+          <button type="button" id="btn-restart-session" class="btn btn-primary" data-i18n="qDoneRestartBtn">
+            Mula Sesi Baharu (Muka 01)
+          </button>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="overview-container">
+      <p class="footer-meta" data-i18n="footerMeta">INSAN FUNCTIONAL MAPPING | Versi 1.2</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

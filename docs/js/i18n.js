@@ -1,7 +1,7 @@
 /**
  * Kamus terjemahan 3 bahasa bagi IFM — Insan Functional Mapping
  * Selaras dengan spesifikasi rasmi IFM-SD-02 (V1.2), IFM-SD-03 (V1.2),
- * IFM-SD-04 (V1.1), dan IFM-SD-05 (V6.1)
+ * IFM-SD-04 (V1.1), IFM-SD-05 (V6.1), dan IFM-SD-06 (V2.1)
  * Bahasa lalai (default): Bahasa Melayu ('ms')
  * Bahasa disokong: 'ms', 'en', 'zh-Hans'
  */
@@ -12,6 +12,7 @@ window.IFM_I18N = {
     startPageTitle: 'IFM — Insan Functional Mapping | Pendaftaran Individu',
     guidePageTitle: 'IFM — Insan Functional Mapping | Panduan Menjawab',
     questionsPageTitle: 'IFM — Insan Functional Mapping | Soalan Kecenderungan',
+    contextPageTitle: 'IFM — Insan Functional Mapping | Soalan Konteks Berstruktur',
 
     // Kotak identiti rasmi (kekal dalam English mengikut arahan 01)
     identityTitle: 'INSAN FUNCTIONAL MAPPING (IFM)',
@@ -98,7 +99,7 @@ window.IFM_I18N = {
     guidePart2Desc: 'Pilih satu jawapan yang paling menggambarkan pendekatan atau tindakan anda dalam situasi yang diberikan.',
     guidePart2Options: 'A / B / C / D / E',
     guideTimerNotice:
-      'Had Masa Soalan: Setiap soalan mempunyai tempoh 25 saat. Anda boleh menukar jawapan dalam tempoh tersebut sebelum sistem beralih secara automatik ke soalan seterusnya. Jika tiada jawapan dipilih apabila masa tamat, soalan akan dilangkau secara automatik.',
+      'Had Masa Soalan: Bahagian 1 (Soalan Kecenderungan) mempunyai tempoh 15 saat setiap soalan, manakala Bahagian 2 (Soalan Konteks Berstruktur) mempunyai tempoh 25 saat setiap soalan. Anda boleh menukar jawapan dalam tempoh tersebut sebelum sistem beralih secara automatik ke soalan seterusnya. Jika tiada jawapan dipilih apabila masa tamat, soalan akan dilangkau secara automatik.',
     guideMandatoryNote: 'Semua soalan wajib dijawab.',
     guideConfirmLabel: 'Saya telah membaca dan memahami panduan menjawab.',
     guideBtnStart: 'MULA MENJAWAB',
@@ -112,14 +113,15 @@ window.IFM_I18N = {
     qTimerUnit: 'saat',
     qOptYes: 'YA',
     qOptNo: 'TIDAK',
-    qSelectedHint: 'Pilihan semasa direkodkan. Anda masih boleh menukar jawapan sehingga masa 25 saat tamat.',
-    qUnselectedHint: 'Sila pilih satu jawapan dalam tempoh 25 saat. Soalan tanpa jawapan akan dilangkau automatik apabila masa tamat.',
+    qSelectedHint: 'Pilihan semasa direkodkan. Anda masih boleh menukar jawapan sehingga masa 15 saat tamat.',
+    qUnselectedHint: 'Sila pilih satu jawapan dalam tempoh 15 saat. Soalan tanpa jawapan akan dilangkau automatik apabila masa tamat.',
     qDoneEyebrow: 'BAHAGIAN 1 SELESAI',
     qDoneTitle: 'Semua Soalan Kecenderungan Telah Selesai',
-    qDoneLead: 'Terima kasih. Semua 10 item bagi Bahagian 1 (Soalan Kecenderungan) telah diproses mengikut had masa 25 saat setiap soalan.',
+    qDoneLead: 'Terima kasih. Semua 10 item bagi Bahagian 1 (Soalan Kecenderungan) telah diproses mengikut had masa 15 saat setiap soalan. Sila teruskan ke Bahagian 2 (Soalan Konteks Berstruktur).',
     qDoneParticipantIdLabel: 'ID Peserta',
     qDoneAnsweredLabel: 'Dijawab',
     qDoneSkippedLabel: 'Dilangkau (Tamat Masa)',
+    qDoneNextBtn: 'TERUSKAN KE BAHAGIAN 2 (MUKA 06)',
     qDoneRestartBtn: 'Mula Sesi Baharu (Muka 01)',
     qItems: [
       { id: 'Q01', text: 'Saya lebih selesa apabila langkah pelaksanaan sesuatu tugasan ditetapkan sebelum saya bermula.' },
@@ -132,6 +134,141 @@ window.IFM_I18N = {
       { id: 'Q08', text: 'Apabila sesuatu kaedah telah menunjukkan keberkesanannya, saya lebih memilih untuk mengekalkan kaedah tersebut.' },
       { id: 'Q09', text: 'Walaupun sudah mempunyai cara yang biasa digunakan, saya lebih memilih untuk meneroka pendekatan lain bagi melaksanakan sesuatu tugasan.' },
       { id: 'Q10', text: 'Semasa melaksanakan sesuatu tugasan, saya tetap memberi perhatian kepada perubahan keadaan di sekeliling.' }
+    ],
+
+    // Muka 06: Soalan Konteks Berstruktur (IFM-SD-06 V2.1) — Pemasa Tetap 25 Saat
+    cEyebrow: 'MUKA 06 \u2022 BAHAGIAN 2',
+    cTitle: 'SOALAN KONTEKS BERSTRUKTUR',
+    cSubtitle: '10 soalan \u2022 A\u2013E \u2022 Instrumen ujian rintis',
+    cInstruction: 'Pilih satu jawapan yang paling menggambarkan pendekatan atau tindakan anda dalam situasi yang diberikan.',
+    cSelectedHint: 'Pilihan semasa direkodkan. Anda masih boleh menukar jawapan sehingga masa 25 saat tamat.',
+    cUnselectedHint: 'Sila pilih satu jawapan (A\u2013E) dalam tempoh 25 saat. Soalan tanpa jawapan akan dilangkau automatik apabila masa tamat.',
+    cDoneEyebrow: 'BAHAGIAN 2 SELESAI',
+    cDoneTitle: 'Semua Soalan Konteks Berstruktur Telah Selesai',
+    cDoneLead: 'Terima kasih. Semua 10 item bagi Bahagian 2 (Soalan Konteks Berstruktur) telah diproses mengikut had masa 25 saat setiap soalan.',
+    cDonePart1Label: 'Bahagian 1 (Kecenderungan)',
+    cDonePart2Label: 'Bahagian 2 (Konteks Berstruktur)',
+    cItems: [
+      {
+        id: 'Q01',
+        situation: 'Anda diberikan satu tugasan baharu. Hasil yang diperlukan telah dinyatakan, tetapi cara pelaksanaannya belum ditetapkan.',
+        prompt: 'Apakah tindakan awal yang lebih anda pilih?',
+        options: {
+          A: 'Meneliti keadaan dan maklumat yang masih diperlukan.',
+          B: 'Mengenal pasti hasil yang perlu diberikan keutamaan.',
+          C: 'Menyusun langkah pelaksanaan tugasan.',
+          D: 'Memulakan bahagian yang boleh dilakukan sambil menyesuaikan kaedah.',
+          E: 'Berbincang dengan pihak berkaitan untuk menyelaraskan tindakan.'
+        }
+      },
+      {
+        id: 'Q02',
+        situation: 'Anda perlu membuat keputusan mengenai sesuatu urusan walaupun maklumat yang tersedia belum lengkap.',
+        prompt: 'Apakah pendekatan yang lebih anda pilih?',
+        options: {
+          A: 'Mendapatkan pandangan daripada pihak berkaitan.',
+          B: 'Menggunakan maklumat yang tersedia untuk menyusun langkah tindakan.',
+          C: 'Meneliti maklumat yang belum jelas dan kemungkinan kesannya.',
+          D: 'Menentukan keutamaan berdasarkan hasil yang ingin dicapai.',
+          E: 'Memilih tindakan sementara yang boleh disesuaikan kemudian.'
+        }
+      },
+      {
+        id: 'Q03',
+        situation: 'Anda menyertai satu kumpulan baharu. Tugasan telah ditetapkan tetapi peranan setiap ahli belum ditentukan.',
+        prompt: 'Apakah tindakan yang lebih anda pilih?',
+        options: {
+          A: 'Memulakan bahagian yang boleh dilakukan dan menyesuaikan peranan kemudian.',
+          B: 'Memerhatikan pendekatan setiap ahli sebelum menentukan peranan saya.',
+          C: 'Menentukan peranan berdasarkan matlamat utama kumpulan.',
+          D: 'Berbincang dengan ahli untuk menyelaraskan tanggungjawab bersama.',
+          E: 'Mencadangkan pembahagian tugas yang teratur.'
+        }
+      },
+      {
+        id: 'Q04',
+        situation: 'Anda diberikan satu tanggungjawab dan bebas menentukan cara pelaksanaannya.',
+        prompt: 'Apakah pendekatan yang lebih anda pilih?',
+        options: {
+          A: 'Menetapkan langkah kerja yang boleh diikuti secara konsisten.',
+          B: 'Bertukar pandangan dengan pihak berkaitan mengenai cara pelaksanaan.',
+          C: 'Meneroka beberapa pendekatan sebelum menyesuaikan cara pelaksanaan.',
+          D: 'Meneliti keadaan dan sumber yang tersedia sebelum memilih kaedah.',
+          E: 'Menentukan kaedah berdasarkan hasil utama yang ingin dicapai.'
+        }
+      },
+      {
+        id: 'Q05',
+        situation: 'Anda berpeluang menyertai satu aktiviti yang belum pernah anda lakukan.',
+        prompt: 'Apakah pendekatan awal yang lebih anda pilih?',
+        options: {
+          A: 'Menentukan perkara yang ingin saya capai melalui pengalaman tersebut.',
+          B: 'Mengenali aktiviti tersebut dengan mencuba sendiri.',
+          C: 'Berinteraksi dengan individu yang mempunyai pengalaman dalam aktiviti tersebut.',
+          D: 'Menyusun persediaan berdasarkan keperluan aktiviti.',
+          E: 'Memerhatikan cara aktiviti tersebut dijalankan.'
+        }
+      },
+      {
+        id: 'Q06',
+        situation: 'Anda sedang melaksanakan sesuatu tugasan apabila dimaklumkan bahawa tempoh untuk menyiapkannya telah dipendekkan.',
+        prompt: 'Apakah tindakan yang lebih anda pilih?',
+        options: {
+          A: 'Menyusun semula jadual dan urutan pelaksanaan.',
+          B: 'Meneliti bahagian tugasan yang mungkin terjejas.',
+          C: 'Memberikan keutamaan kepada hasil yang paling penting.',
+          D: 'Menyelaraskan tanggungjawab dengan pihak yang terlibat.',
+          E: 'Menyesuaikan kaedah pelaksanaan dengan masa yang tersedia.'
+        }
+      },
+      {
+        id: 'Q07',
+        situation: 'Anda telah memulakan sesuatu tugasan. Ketika pelaksanaan sedang berjalan, sebahagian arahan asal berubah.',
+        prompt: 'Apakah tindakan awal yang lebih anda pilih?',
+        options: {
+          A: 'Menyesuaikan cara pelaksanaan mengikut keadaan baharu.',
+          B: 'Menentukan semula keutamaan tugasan.',
+          C: 'Mendapatkan penjelasan bersama pihak yang terlibat.',
+          D: 'Mengemas kini susunan langkah kerja berdasarkan arahan baharu.',
+          E: 'Meneliti kesan perubahan terhadap tugasan semasa.'
+        }
+      },
+      {
+        id: 'Q08',
+        situation: 'Semasa menjalankan sesuatu aktiviti, salah satu sumber yang diperlukan tidak dapat digunakan.',
+        prompt: 'Apakah tindakan awal yang lebih anda pilih?',
+        options: {
+          A: 'Menyelaraskan tindakan dengan pihak yang terlibat.',
+          B: 'Mencuba sumber atau kaedah alternatif.',
+          C: 'Menyusun semula langkah pelaksanaan berdasarkan sumber yang tersedia.',
+          D: 'Meneliti punca gangguan dan kesannya terhadap aktiviti.',
+          E: 'Menentukan bahagian aktiviti yang perlu diberikan keutamaan.'
+        }
+      },
+      {
+        id: 'Q09',
+        situation: 'Anda telah melaksanakan sesuatu tugasan, tetapi hasilnya berbeza daripada apa yang dijangkakan.',
+        prompt: 'Apakah pendekatan yang lebih anda pilih?',
+        options: {
+          A: 'Meneliti faktor yang menyebabkan perbezaan hasil.',
+          B: 'Menyemak semula langkah pelaksanaan yang telah digunakan.',
+          C: 'Mencuba pendekatan lain untuk memperbaiki hasil.',
+          D: 'Menentukan bahagian hasil yang perlu diberikan keutamaan.',
+          E: 'Bertukar pandangan dengan pihak berkaitan mengenai tindakan susulan.'
+        }
+      },
+      {
+        id: 'Q10',
+        situation: 'Dalam satu perbincangan berkumpulan, beberapa ahli mempunyai cadangan yang berbeza mengenai cara melaksanakan sesuatu tugasan.',
+        prompt: 'Apakah pendekatan yang lebih anda pilih?',
+        options: {
+          A: 'Menentukan cadangan yang paling menepati matlamat kumpulan.',
+          B: 'Membantu ahli mencari titik persetujuan.',
+          C: 'Meneliti setiap cadangan berdasarkan keadaan sebenar.',
+          D: 'Meneroka kemungkinan menggabungkan pendekatan yang berbeza.',
+          E: 'Mencadangkan susunan langkah kerja yang jelas untuk dipertimbangkan bersama.'
+        }
+      }
     ]
   },
 
@@ -141,6 +278,7 @@ window.IFM_I18N = {
     startPageTitle: 'IFM — Insan Functional Mapping | Individual Registration',
     guidePageTitle: 'IFM — Insan Functional Mapping | Answering Guidelines',
     questionsPageTitle: 'IFM — Insan Functional Mapping | Tendency Questions',
+    contextPageTitle: 'IFM — Insan Functional Mapping | Structured Contextual Questions',
 
     identityTitle: 'INSAN FUNCTIONAL MAPPING (IFM)',
     identitySubtitle: 'Applied & Empirical Human Function Framework',
@@ -222,7 +360,7 @@ window.IFM_I18N = {
     guidePart2Desc: 'Select one answer that best reflects your approach or action in the given situation.',
     guidePart2Options: 'A / B / C / D / E',
     guideTimerNotice:
-      'Question Time Limit: Each question has a fixed 25-second window. You may change your answer within this window before the system automatically advances to the next question. Unanswered questions will be skipped automatically when time expires.',
+      'Question Time Limit: Part 1 (Tendency Questions) has a fixed 15-second window per question, while Part 2 (Structured Contextual Questions) has a fixed 25-second window per question. You may change your answer within the window before the system automatically advances to the next question. Unanswered questions will be skipped automatically when time expires.',
     guideMandatoryNote: 'All questions must be answered.',
     guideConfirmLabel: 'I have read and understood the answering guidelines.',
     guideBtnStart: 'START ANSWERING',
@@ -236,14 +374,15 @@ window.IFM_I18N = {
     qTimerUnit: 's',
     qOptYes: 'YES',
     qOptNo: 'NO',
-    qSelectedHint: 'Current selection recorded. You may change your answer until the 25-second timer ends.',
-    qUnselectedHint: 'Select one answer within 25 seconds. Unanswered questions will be skipped automatically when time expires.',
+    qSelectedHint: 'Current selection recorded. You may change your answer until the 15-second timer ends.',
+    qUnselectedHint: 'Select one answer within 15 seconds. Unanswered questions will be skipped automatically when time expires.',
     qDoneEyebrow: 'PART 1 COMPLETED',
     qDoneTitle: 'All Tendency Questions Completed',
-    qDoneLead: 'Thank you. All 10 items in Part 1 (Tendency Questions) have been processed within the 25-second per-question window.',
+    qDoneLead: 'Thank you. All 10 items in Part 1 (Tendency Questions) have been processed within the 15-second per-question window. Please continue to Part 2 (Structured Contextual Questions).',
     qDoneParticipantIdLabel: 'Participant ID',
     qDoneAnsweredLabel: 'Answered',
     qDoneSkippedLabel: 'Skipped (Timed Out)',
+    qDoneNextBtn: 'CONTINUE TO PART 2 (PAGE 06)',
     qDoneRestartBtn: 'Start New Session (Page 01)',
     qItems: [
       { id: 'Q01', text: 'I feel more comfortable when the steps for carrying out a task are established before I begin.' },
@@ -256,6 +395,141 @@ window.IFM_I18N = {
       { id: 'Q08', text: 'When a method has shown its effectiveness, I prefer to continue using that method.' },
       { id: 'Q09', text: 'Even when I already have a familiar method, I prefer to explore alternative approaches to carrying out a task.' },
       { id: 'Q10', text: 'While carrying out a task, I continue to pay attention to changes in the surrounding situation.' }
+    ],
+
+    // Page 06: Structured Contextual Questions (IFM-SD-06 V2.1) — Fixed 25-Second Timer
+    cEyebrow: 'PAGE 06 \u2022 PART 2',
+    cTitle: 'STRUCTURED CONTEXTUAL QUESTIONS',
+    cSubtitle: '10 questions \u2022 A\u2013E \u2022 Pilot test instrument',
+    cInstruction: 'Select one answer that best reflects your approach or action in the given situation.',
+    cSelectedHint: 'Current selection recorded. You may change your answer until the 25-second timer ends.',
+    cUnselectedHint: 'Select one answer (A\u2013E) within 25 seconds. Unanswered questions will be skipped automatically when time expires.',
+    cDoneEyebrow: 'PART 2 COMPLETED',
+    cDoneTitle: 'All Structured Contextual Questions Completed',
+    cDoneLead: 'Thank you. All 10 items in Part 2 (Structured Contextual Questions) have been processed within the 25-second per-question window.',
+    cDonePart1Label: 'Part 1 (Tendency)',
+    cDonePart2Label: 'Part 2 (Structured Context)',
+    cItems: [
+      {
+        id: 'Q01',
+        situation: 'You are given a new task. The required outcome has been stated, but the method of carrying it out has not been established.',
+        prompt: 'What initial action would you prefer to take?',
+        options: {
+          A: 'Examine the situation and identify the information still needed.',
+          B: 'Identify the outcomes that should be prioritised.',
+          C: 'Organise the steps for carrying out the task.',
+          D: 'Begin with the parts that can be done while adapting the method along the way.',
+          E: 'Discuss with the relevant people to coordinate actions.'
+        }
+      },
+      {
+        id: 'Q02',
+        situation: 'You need to make a decision about a matter even though the available information is incomplete.',
+        prompt: 'Which approach would you prefer?',
+        options: {
+          A: 'Seek the views of the relevant people.',
+          B: 'Use the available information to organise the steps for taking action.',
+          C: 'Examine the information that remains unclear and its possible implications.',
+          D: 'Determine priorities based on the desired outcome.',
+          E: 'Choose a temporary course of action that can be adjusted later.'
+        }
+      },
+      {
+        id: 'Q03',
+        situation: 'You join a new group. The task has been established, but the roles of individual members have not yet been determined.',
+        prompt: 'What action would you prefer to take?',
+        options: {
+          A: 'Begin with the parts that can be done and adjust my role later.',
+          B: "Observe each member's approach before determining my own role.",
+          C: "Determine roles based on the group's main objective.",
+          D: 'Discuss with members to coordinate shared responsibilities.',
+          E: 'Propose an organised distribution of tasks.'
+        }
+      },
+      {
+        id: 'Q04',
+        situation: 'You are given a responsibility and are free to decide how to carry it out.',
+        prompt: 'Which approach would you prefer?',
+        options: {
+          A: 'Establish a sequence of steps that can be followed consistently.',
+          B: 'Exchange views with the relevant people on how to carry it out.',
+          C: 'Explore several approaches before adapting the method of implementation.',
+          D: 'Examine the situation and available resources before choosing a method.',
+          E: 'Determine the method based on the main outcome to be achieved.'
+        }
+      },
+      {
+        id: 'Q05',
+        situation: 'You have an opportunity to participate in an activity that you have never tried before.',
+        prompt: 'Which initial approach would you prefer?',
+        options: {
+          A: 'Determine what I want to achieve through the experience.',
+          B: 'Learn about the activity by trying it myself.',
+          C: 'Interact with people who have experience in the activity.',
+          D: 'Organise my preparations according to the requirements of the activity.',
+          E: 'Observe how the activity is carried out.'
+        }
+      },
+      {
+        id: 'Q06',
+        situation: 'You are carrying out a task when you are informed that the time available to complete it has been shortened.',
+        prompt: 'What action would you prefer to take?',
+        options: {
+          A: 'Reorganise the schedule and sequence of work.',
+          B: 'Examine which parts of the task may be affected.',
+          C: 'Prioritise the most important outcomes.',
+          D: 'Coordinate responsibilities with the people involved.',
+          E: 'Adapt the method of implementation to the available time.'
+        }
+      },
+      {
+        id: 'Q07',
+        situation: 'You have started carrying out a task. While the task is in progress, some of the original instructions change.',
+        prompt: 'What initial action would you prefer to take?',
+        options: {
+          A: 'Adapt the way the task is carried out to the new circumstances.',
+          B: 'Reassess the priorities of the task.',
+          C: 'Seek clarification together with the people involved.',
+          D: 'Update the sequence of work based on the new instructions.',
+          E: 'Examine the impact of the changes on the task in progress.'
+        }
+      },
+      {
+        id: 'Q08',
+        situation: 'While carrying out an activity, one of the required resources becomes unavailable.',
+        prompt: 'What initial action would you prefer to take?',
+        options: {
+          A: 'Coordinate actions with the people involved.',
+          B: 'Try an alternative resource or method.',
+          C: 'Reorganise the steps based on the available resources.',
+          D: 'Examine the cause of the disruption and its impact on the activity.',
+          E: 'Determine which parts of the activity should be prioritised.'
+        }
+      },
+      {
+        id: 'Q09',
+        situation: 'You have carried out a task, but the outcome differs from what was expected.',
+        prompt: 'Which approach would you prefer?',
+        options: {
+          A: 'Examine the factors that contributed to the difference in outcome.',
+          B: 'Review the sequence of steps that was followed.',
+          C: 'Try another approach to improve the outcome.',
+          D: 'Determine which aspects of the outcome should be prioritised.',
+          E: 'Exchange views with the relevant people on the next course of action.'
+        }
+      },
+      {
+        id: 'Q10',
+        situation: 'During a group discussion, several members have different suggestions on how to carry out a task.',
+        prompt: 'Which approach would you prefer?',
+        options: {
+          A: "Identify the suggestion that best aligns with the group's objective.",
+          B: 'Help members find common ground.',
+          C: 'Examine each suggestion in relation to the actual situation.',
+          D: 'Explore the possibility of combining different approaches.',
+          E: 'Propose a clear sequence of work steps for the group to consider together.'
+        }
+      }
     ]
   },
 
@@ -265,6 +539,7 @@ window.IFM_I18N = {
     startPageTitle: 'IFM — Insan Functional Mapping | 个人登记',
     guidePageTitle: 'IFM — Insan Functional Mapping | 答题指南',
     questionsPageTitle: 'IFM — Insan Functional Mapping | 倾向性问题',
+    contextPageTitle: 'IFM — Insan Functional Mapping | 结构化情境问题',
 
     identityTitle: 'INSAN FUNCTIONAL MAPPING (IFM)',
     identitySubtitle: 'Applied & Empirical Human Function Framework',
@@ -344,7 +619,7 @@ window.IFM_I18N = {
     guidePart2Desc: '在所给情境中，请选择最符合您做法或行动的一项答案。',
     guidePart2Options: 'A / B / C / D / E',
     guideTimerNotice:
-      '答题限时：每道题目限时 25 秒。在倒计时结束前，您可以随时更改答案；25 秒结束后系统将自动进入下一题。若超时未作答，该题将自动跳过。',
+      '答题限时：第一部分（倾向性问题）每道题目限时 15 秒，第二部分（结构化情境问题）每道题目限时 25 秒。在倒计时结束前，您可以随时更改答案；倒计时结束后系统将自动进入下一题。若超时未作答，该题将自动跳过。',
     guideMandatoryNote: '所有题目均须作答。',
     guideConfirmLabel: '我已阅读并理解以上答题指南。',
     guideBtnStart: '开始答题',
@@ -358,14 +633,15 @@ window.IFM_I18N = {
     qTimerUnit: '秒',
     qOptYes: '是',
     qOptNo: '否',
-    qSelectedHint: '已记录当前选择。在 25 秒倒计时结束前，您仍可更改答案。',
-    qUnselectedHint: '请在 25 秒内选择一项答案。若超时未作答，系统将自动跳过并进入下一题。',
+    qSelectedHint: '已记录当前选择。在 15 秒倒计时结束前，您仍可更改答案。',
+    qUnselectedHint: '请在 15 秒内选择一项答案。若超时未作答，系统将自动跳过并进入下一题。',
     qDoneEyebrow: '第一部分已完成',
     qDoneTitle: '倾向性问题已全部完成',
-    qDoneLead: '感谢您的作答。第一部分（倾向性问题）共 10 道题目已按每题 25 秒限时完成处理。',
+    qDoneLead: '感谢您的作答。第一部分（倾向性问题）共 10 道题目已按每题 15 秒限时完成处理。请继续第二部分（结构化情境问题）。',
     qDoneParticipantIdLabel: '参与者编号',
     qDoneAnsweredLabel: '已作答',
     qDoneSkippedLabel: '已跳过（超时）',
+    qDoneNextBtn: '继续第二部分（第 06 页）',
     qDoneRestartBtn: '开始新会话（第 01 页）',
     qItems: [
       { id: 'Q01', text: '在开始一项任务之前，如果执行步骤已经明确，我会感到更自在。' },
@@ -378,6 +654,141 @@ window.IFM_I18N = {
       { id: 'Q08', text: '当一种方法已经显示出成效时，我更愿意继续使用该方法。' },
       { id: 'Q09', text: '即使已经有自己熟悉的方法，我仍更愿意探索完成任务的其他方法。' },
       { id: 'Q10', text: '在执行任务的过程中，我仍会关注周围情况的变化。' }
+    ],
+
+    // 第 06 页：结构化情境问题 (IFM-SD-06 V2.1) — 25 秒限时
+    cEyebrow: '第 06 页 \u2022 第二部分',
+    cTitle: '结构化情境问题',
+    cSubtitle: '10 道题目 \u2022 A\u2013E \u2022 试测题目',
+    cInstruction: '在所给情境中，请选择最符合您做法或行动的一项答案。',
+    cSelectedHint: '已记录当前选择。在 25 秒倒计时结束前，您仍可更改答案。',
+    cUnselectedHint: '请在 25 秒内选择一项答案（A\u2013E）。若超时未作答，系统将自动跳过并进入下一题。',
+    cDoneEyebrow: '第二部分已完成',
+    cDoneTitle: '结构化情境问题已全部完成',
+    cDoneLead: '感谢您的作答。第二部分（结构化情境问题）共 10 道题目已按每题 25 秒限时完成处理。',
+    cDonePart1Label: '第一部分（倾向性问题）',
+    cDonePart2Label: '第二部分（结构化情境问题）',
+    cItems: [
+      {
+        id: 'Q01',
+        situation: '您接到一项新任务。需要达成的结果已经明确，但具体执行方式尚未确定。',
+        prompt: '您更愿意先采取哪一种行动？',
+        options: {
+          A: '了解当前情况，并确认还需要哪些信息。',
+          B: '明确哪些结果需要优先达成。',
+          C: '安排完成任务的执行步骤。',
+          D: '先着手可以进行的部分，同时调整执行方式。',
+          E: '与相关人员讨论，以协调行动。'
+        }
+      },
+      {
+        id: 'Q02',
+        situation: '尽管现有信息尚不完整，您仍需要就某件事情作出决定。',
+        prompt: '您更愿意采用哪一种方式？',
+        options: {
+          A: '听取相关人员的意见。',
+          B: '利用现有信息安排具体行动步骤。',
+          C: '分析尚不明确的信息及其可能产生的影响。',
+          D: '根据希望达成的结果确定优先事项。',
+          E: '选择一种之后可以调整的临时行动方案。'
+        }
+      },
+      {
+        id: 'Q03',
+        situation: '您加入了一个新团队。任务已经明确，但各成员的角色尚未确定。',
+        prompt: '您更愿意采取哪一种行动？',
+        options: {
+          A: '先着手可以进行的部分，之后再调整自己的角色。',
+          B: '先观察各成员的做事方式，再确定自己的角色。',
+          C: '根据团队的主要目标确定各自的角色。',
+          D: '与成员讨论，协调共同承担的责任。',
+          E: '提出有条理的任务分工方案。'
+        }
+      },
+      {
+        id: 'Q04',
+        situation: '您被赋予一项责任，并且可以自由决定具体执行方式。',
+        prompt: '您更愿意采用哪一种方式？',
+        options: {
+          A: '制定一套可以持续遵循的执行步骤。',
+          B: '与相关人员交流有关执行方式的意见。',
+          C: '探索几种不同的做法，再调整具体执行方式。',
+          D: '先了解实际情况和可用资源，再选择执行方式。',
+          E: '根据需要达成的主要结果确定执行方式。'
+        }
+      },
+      {
+        id: 'Q05',
+        situation: '您有机会参加一项自己从未尝试过的活动。',
+        prompt: '您更愿意先采用哪一种方式？',
+        options: {
+          A: '明确自己希望通过这次经历达成什么目标。',
+          B: '通过亲自尝试来了解这项活动。',
+          C: '与具有相关活动经验的人交流。',
+          D: '根据活动要求安排准备事项。',
+          E: '观察这项活动是如何进行的。'
+        }
+      },
+      {
+        id: 'Q06',
+        situation: '您正在执行一项任务，此时得知完成任务的时间被缩短了。',
+        prompt: '您更愿意采取哪一种行动？',
+        options: {
+          A: '重新安排时间和执行顺序。',
+          B: '分析任务中哪些部分可能受到影响。',
+          C: '优先完成最重要的成果。',
+          D: '与相关人员协调各自的责任。',
+          E: '根据剩余时间调整执行方式。'
+        }
+      },
+      {
+        id: 'Q07',
+        situation: '您已经开始执行一项任务。在执行过程中，部分原有指示发生了变化。',
+        prompt: '您更愿意先采取哪一种行动？',
+        options: {
+          A: '根据新的情况调整执行方式。',
+          B: '重新确定任务的优先事项。',
+          C: '与相关人员一起了解并确认新的指示。',
+          D: '根据新的指示更新执行步骤。',
+          E: '分析这些变化对当前任务的影响。'
+        }
+      },
+      {
+        id: 'Q08',
+        situation: '在开展一项活动的过程中，其中一项所需资源突然无法使用。',
+        prompt: '您更愿意先采取哪一种行动？',
+        options: {
+          A: '与相关人员协调行动。',
+          B: '尝试使用其他资源或方法。',
+          C: '根据现有资源重新安排执行步骤。',
+          D: '分析中断的原因及其对活动的影响。',
+          E: '确定活动中哪些部分需要优先进行。'
+        }
+      },
+      {
+        id: 'Q09',
+        situation: '您已经完成一项任务，但实际结果与预期有所不同。',
+        prompt: '您更愿意采用哪一种方式？',
+        options: {
+          A: '分析造成结果差异的因素。',
+          B: '重新检查之前采用的执行步骤。',
+          C: '尝试其他做法，以改善结果。',
+          D: '确定结果中哪些方面需要优先处理。',
+          E: '与相关人员交流有关后续行动的意见。'
+        }
+      },
+      {
+        id: 'Q10',
+        situation: '在一次团队讨论中，几位成员对如何执行某项任务提出了不同的建议。',
+        prompt: '您更愿意采用哪一种方式？',
+        options: {
+          A: '确定最符合团队目标的建议。',
+          B: '帮助成员寻找共同认可的意见。',
+          C: '根据实际情况分析每一项建议。',
+          D: '探索整合不同做法的可能性。',
+          E: '提出清晰的执行步骤，供团队共同考虑。'
+        }
+      }
     ]
   }
 };
