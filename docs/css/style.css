@@ -58,7 +58,8 @@ a {
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
@@ -878,5 +879,347 @@ input:focus-visible {
 .footer-meta {
   margin: 0;
   font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Muka 03: Data Asas / Pendaftaran Individu (IFM-SD-03)
+   ========================================================================== */
+
+.ifm-form {
+  margin-top: 24px;
+}
+
+.form-field {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.form-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text-heading);
+  transition: border-color 0.15s ease;
+}
+
+.form-input::placeholder {
+  color: #94a3b8;
+}
+
+.form-input:hover {
+  border-color: var(--navy);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 2px rgba(184, 155, 94, 0.35);
+}
+
+.dob-grid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dob-input {
+  width: 68px;
+  text-align: center;
+  padding: 10px 6px;
+}
+
+.dob-input--year {
+  width: 96px;
+}
+
+.dob-sep {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.phone-group {
+  display: flex;
+  gap: 10px;
+}
+
+.phone-code-select {
+  flex: 0 0 96px;
+  width: 96px;
+  padding: 10px 8px;
+  background-color: var(--bg-surface);
+  font-weight: 600;
+}
+
+.phone-number-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--crimson);
+}
+
+.required-note {
+  margin: 4px 0 24px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Muka 04: Panduan Menjawab (IFM-SD-04)
+   ========================================================================== */
+
+.guide-rules {
+  margin: 20px 0 24px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-rules li {
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.guide-parts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 600px) {
+  .guide-parts {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+.guide-part-card {
+  padding: 16px 18px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--navy);
+  border-radius: var(--radius);
+}
+
+.guide-part-title {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--navy);
+}
+
+.guide-part-desc {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.guide-part-options {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+
+.timer-notice {
+  border-left-color: var(--crimson);
+}
+
+.mandatory-note {
+  margin: 0 0 18px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Muka 05: Soalan Kecenderungan & Pemasa 25 Saat (IFM-SD-05)
+   ========================================================================== */
+
+.question-meta-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.question-page-title {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+}
+
+.question-page-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.question-progress-badge {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+}
+
+.timer-block {
+  margin-bottom: 20px;
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.timer-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.timer-value {
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+}
+
+.timer-value.is-urgent {
+  color: var(--crimson);
+}
+
+.timer-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--navy);
+  transition: width 0.2s linear, background-color 0.2s ease;
+}
+
+.timer-fill.is-urgent {
+  background-color: var(--crimson);
+}
+
+.question-card {
+  padding: 24px 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 600px) {
+  .question-card {
+    padding: 32px 28px;
+  }
+}
+
+.question-number {
+  margin: 0 0 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.question-text {
+  margin: 0 0 24px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--text-heading);
+}
+
+.choice-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 480px) {
+  .choice-group {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+.choice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px;
+  background-color: var(--bg-page);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice-btn:hover {
+  border-color: var(--navy);
+  background-color: #f1f5f9;
+}
+
+.choice-btn.is-selected {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.question-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--text-muted);
 }

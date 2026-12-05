@@ -3,9 +3,15 @@
 
   var STORAGE_LANG_KEY = 'ifm_lang';
   var STORAGE_CONSENT_KEY = 'ifm_privacy_consent';
+  var STORAGE_PARTICIPANT_KEY = 'ifm_participant';
+  var STORAGE_GUIDE_KEY = 'ifm_guide_confirmed';
+  var STORAGE_QUESTIONS_KEY = 'ifm_q_state';
+
   var NOTICE_VERSION = '1.2';
+  var INSTRUMENT_VERSION = '6.1';
   var DEFAULT_LANG = 'ms';
   var SUPPORTED_LANGS = ['ms', 'en', 'zh-Hans'];
+  var QUESTION_DURATION_MS = 25000;
 
   function normalizeLang(lang) {
     if (!lang) return null;
@@ -40,6 +46,10 @@
 
   function resolveInitialLang() {
     return getQueryLang() || getSavedLang() || DEFAULT_LANG;
+  }
+
+  function getDict(lang) {
+    return (window.IFM_I18N && window.IFM_I18N[lang]) || (window.IFM_I18N && window.IFM_I18N[DEFAULT_LANG]) || {};
   }
 
   function getConsentRecord() {
@@ -85,6 +95,59 @@
     }
   }
 
+  function getParticipantRecord() {
+    try {
+      var raw = window.sessionStorage.getItem(STORAGE_PARTICIPANT_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.participantId && parsed.fullName && parsed.dob && parsed.phone) {
+        return parsed;
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveParticipantRecord(record) {
+    try {
+      window.sessionStorage.setItem(STORAGE_PARTICIPANT_KEY, JSON.stringify(record));
+    } catch (e) {
+      // Abaikan jika sessionStorage disekat
+    }
+  }
+
+  function getGuideConfirmed() {
+    try {
+      return window.sessionStorage.getItem(STORAGE_GUIDE_KEY) === 'true';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setGuideConfirmed(value) {
+    try {
+      if (value) {
+        window.sessionStorage.setItem(STORAGE_GUIDE_KEY, 'true');
+      } else {
+        window.sessionStorage.removeItem(STORAGE_GUIDE_KEY);
+      }
+    } catch (e) {
+      // Abaikan jika sessionStorage disekat
+    }
+  }
+
+  function clearAllSessionFlow() {
+    try {
+      window.sessionStorage.removeItem(STORAGE_CONSENT_KEY);
+      window.sessionStorage.removeItem(STORAGE_PARTICIPANT_KEY);
+      window.sessionStorage.removeItem(STORAGE_GUIDE_KEY);
+      window.sessionStorage.removeItem(STORAGE_QUESTIONS_KEY);
+    } catch (e) {
+      // Abaikan jika sessionStorage disekat
+    }
+  }
+
   function syncUrlLang(lang) {
     try {
       var url = new URL(window.location.href);
@@ -101,7 +164,8 @@
       { id: 'full-privacy-link', base: 'notis-privasi.html' },
       { id: 'privacy-back-link', base: 'penerangan.html' },
       { id: 'privacy-back-btn', base: 'penerangan.html' },
-      { id: 'start-back-overview', base: 'penerangan.html' }
+      { id: 'start-back-overview', base: 'penerangan.html' },
+      { id: 'guide-back-reg', base: 'mula.html' }
     ];
 
     for (var i = 0; i < links.length; i++) {
@@ -113,8 +177,7 @@
   }
 
   function applyTranslations(lang, pageType) {
-    var dict = window.IFM_I18N && window.IFM_I18N[lang];
-    if (!dict) return;
+    var dict = getDict(lang);
 
     document.documentElement.lang = lang;
 
@@ -122,6 +185,10 @@
       document.title = dict.privacyPageTitle;
     } else if (pageType === 'start' && dict.startPageTitle) {
       document.title = dict.startPageTitle;
+    } else if (pageType === 'guide' && dict.guidePageTitle) {
+      document.title = dict.guidePageTitle;
+    } else if (pageType === 'questions' && dict.questionsPageTitle) {
+      document.title = dict.questionsPageTitle;
     } else if (dict.pageTitle) {
       document.title = dict.pageTitle;
     }
@@ -131,6 +198,14 @@
       var key = nodes[i].getAttribute('data-i18n');
       if (Object.prototype.hasOwnProperty.call(dict, key)) {
         nodes[i].textContent = dict[key];
+      }
+    }
+
+    var placeholderNodes = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var p = 0; p < placeholderNodes.length; p++) {
+      var pKey = placeholderNodes[p].getAttribute('data-i18n-placeholder');
+      if (Object.prototype.hasOwnProperty.call(dict, pKey)) {
+        placeholderNodes[p].setAttribute('placeholder', dict[pKey]);
       }
     }
 
@@ -167,18 +242,24 @@
     };
   }
 
+  /* ========================================================================
+     Muka 01: Halaman Utama (IFM-SD-01)
+     ======================================================================== */
   function initLandingPage() {
     var buttons = document.querySelectorAll('.btn-lang[data-lang]');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener('click', function () {
         var chosen = normalizeLang(this.getAttribute('data-lang')) || DEFAULT_LANG;
+        clearAllSessionFlow();
         saveLang(chosen);
-        clearConsentRecord();
         window.location.href = 'penerangan.html?lang=' + encodeURIComponent(chosen);
       });
     }
   }
 
+  /* ========================================================================
+     Muka 02: Penerangan & Persetujuan Privasi (IFM-SD-02 V1.2)
+     ======================================================================== */
   function initContentPage() {
     var getActiveLang = bindLanguageSwitcher('content');
     var checkbox = document.getElementById('consent-checkbox');
@@ -224,34 +305,486 @@
     bindLanguageSwitcher('privacy');
   }
 
+  /* ========================================================================
+     Muka 03: Data Asas / Pendaftaran Individu (IFM-SD-03 V1.2)
+     ======================================================================== */
+  function generateParticipantId() {
+    var now = new Date();
+    var yyyy = String(now.getFullYear());
+    var mm = String(now.getMonth() + 1).padStart(2, '0');
+    var dd = String(now.getDate()).padStart(2, '0');
+    var rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+    return 'IFM-' + yyyy + mm + dd + '-' + rand;
+  }
+
+  function isValidCalendarDate(dayStr, monthStr, yearStr) {
+    if (!/^\d{1,2}$/.test(dayStr) || !/^\d{1,2}$/.test(monthStr) || !/^\d{4}$/.test(yearStr)) {
+      return false;
+    }
+    var day = parseInt(dayStr, 10);
+    var month = parseInt(monthStr, 10);
+    var year = parseInt(yearStr, 10);
+
+    if (year < 1900 || month < 1 || month > 12 || day < 1 || day > 31) {
+      return false;
+    }
+
+    var candidate = new Date(year, month - 1, day);
+    if (
+      candidate.getFullYear() !== year ||
+      candidate.getMonth() !== month - 1 ||
+      candidate.getDate() !== day
+    ) {
+      return false;
+    }
+
+    var today = new Date();
+    today.setHours(23, 59, 59, 999);
+    return candidate.getTime() <= today.getTime();
+  }
+
+  function isValidPhone(numberStr) {
+    var digits = numberStr.replace(/[\s\-().]/g, '');
+    return /^\d{7,15}$/.test(digits);
+  }
+
+  function isValidEmail(emailStr) {
+    if (!emailStr) return true;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailStr);
+  }
+
   function initStartPage() {
     var initialLang = resolveInitialLang();
-    var record = getConsentRecord();
-
-    if (!record) {
+    if (!getConsentRecord()) {
       window.location.replace('penerangan.html?lang=' + encodeURIComponent(initialLang));
       return;
     }
 
-    var recordVersionEl = document.getElementById('record-version');
-    var recordLangEl = document.getElementById('record-lang');
-    var recordTimeEl = document.getElementById('record-timestamp');
+    var form = document.getElementById('registration-form');
+    var nameInput = document.getElementById('reg-name');
+    var dobDayInput = document.getElementById('reg-dob-day');
+    var dobMonthInput = document.getElementById('reg-dob-month');
+    var dobYearInput = document.getElementById('reg-dob-year');
+    var phoneCodeSelect = document.getElementById('reg-phone-code');
+    var phoneInput = document.getElementById('reg-phone');
+    var emailInput = document.getElementById('reg-email');
+    var continueBtn = document.getElementById('btn-reg-continue');
 
-    function renderRecord(lang) {
-      if (recordVersionEl) recordVersionEl.textContent = record.noticeVersion;
-      if (recordLangEl) recordLangEl.textContent = lang;
-      if (recordTimeEl) recordTimeEl.textContent = record.timestamp;
+    var errName = document.getElementById('err-name');
+    var errDob = document.getElementById('err-dob');
+    var errPhone = document.getElementById('err-phone');
+    var errEmail = document.getElementById('err-email');
+
+    var touched = { name: false, dob: false, phone: false, email: false };
+
+    var existing = getParticipantRecord();
+    if (existing) {
+      nameInput.value = existing.fullName || '';
+      if (existing.dobParts) {
+        dobDayInput.value = existing.dobParts.day || '';
+        dobMonthInput.value = existing.dobParts.month || '';
+        dobYearInput.value = existing.dobParts.year || '';
+      }
+      if (existing.phoneCode) phoneCodeSelect.value = existing.phoneCode;
+      phoneInput.value = existing.phoneLocal || '';
+      emailInput.value = existing.email || '';
     }
 
-    bindLanguageSwitcher('start', function (nextLang) {
-      renderRecord(nextLang);
+    function setError(el, show, msg) {
+      if (!el) return;
+      if (show && msg) {
+        el.textContent = msg;
+        el.hidden = false;
+      } else {
+        el.textContent = '';
+        el.hidden = true;
+      }
+    }
+
+    function validateAll(forceShowErrors) {
+      var dict = getDict(getActiveLang());
+      var consentOk = Boolean(getConsentRecord());
+
+      var nameVal = nameInput.value.trim();
+      var nameOk = nameVal.length > 0;
+
+      var dayVal = dobDayInput.value.trim();
+      var monthVal = dobMonthInput.value.trim();
+      var yearVal = dobYearInput.value.trim();
+      var dobOk = isValidCalendarDate(dayVal, monthVal, yearVal);
+
+      var phoneVal = phoneInput.value.trim();
+      var phoneOk = isValidPhone(phoneVal);
+
+      var emailVal = emailInput.value.trim();
+      var emailOk = isValidEmail(emailVal);
+
+      setError(errName, (forceShowErrors || touched.name) && !nameOk, dict.regErrName);
+      setError(errDob, (forceShowErrors || touched.dob) && !dobOk, dict.regErrDob);
+      setError(errPhone, (forceShowErrors || touched.phone) && !phoneOk, dict.regErrPhone);
+      setError(errEmail, (forceShowErrors || touched.email) && !emailOk, dict.regErrEmail);
+
+      var allValid = consentOk && nameOk && dobOk && phoneOk && emailOk;
+      continueBtn.disabled = !allValid;
+      return allValid;
+    }
+
+    var getActiveLang = bindLanguageSwitcher('start', function () {
+      validateAll(false);
     });
 
-    renderRecord(initialLang);
+    nameInput.addEventListener('input', function () {
+      touched.name = true;
+      validateAll(false);
+    });
+
+    [dobDayInput, dobMonthInput, dobYearInput].forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '');
+        touched.dob = true;
+        validateAll(false);
+      });
+    });
+
+    phoneInput.addEventListener('input', function () {
+      touched.phone = true;
+      validateAll(false);
+    });
+
+    emailInput.addEventListener('input', function () {
+      touched.email = true;
+      validateAll(false);
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!getConsentRecord()) {
+        window.location.replace('penerangan.html?lang=' + encodeURIComponent(getActiveLang()));
+        return;
+      }
+      if (!validateAll(true)) {
+        return;
+      }
+
+      var dayPadded = dobDayInput.value.trim().padStart(2, '0');
+      var monthPadded = dobMonthInput.value.trim().padStart(2, '0');
+      var yearVal = dobYearInput.value.trim();
+      var prev = getParticipantRecord();
+      var participantId = (prev && prev.participantId) ? prev.participantId : generateParticipantId();
+
+      saveParticipantRecord({
+        participantId: participantId,
+        fullName: nameInput.value.trim(),
+        dob: yearVal + '-' + monthPadded + '-' + dayPadded,
+        dobParts: { day: dayPadded, month: monthPadded, year: yearVal },
+        phoneCode: phoneCodeSelect.value,
+        phoneLocal: phoneInput.value.trim(),
+        phone: phoneCodeSelect.value + phoneInput.value.trim().replace(/[\s\-().]/g, ''),
+        email: emailInput.value.trim() || '',
+        updatedAt: new Date().toISOString()
+      });
+
+      window.location.href = 'panduan.html?lang=' + encodeURIComponent(getActiveLang());
+    });
+
+    validateAll(false);
 
     window.addEventListener('pageshow', function () {
       if (!getConsentRecord()) {
         window.location.replace('penerangan.html?lang=' + encodeURIComponent(resolveInitialLang()));
+      } else {
+        validateAll(false);
+      }
+    });
+  }
+
+  /* ========================================================================
+     Muka 04: Panduan Menjawab (IFM-SD-04 V1.1)
+     ======================================================================== */
+  function initGuidePage() {
+    var initialLang = resolveInitialLang();
+    if (!getConsentRecord()) {
+      window.location.replace('penerangan.html?lang=' + encodeURIComponent(initialLang));
+      return;
+    }
+    if (!getParticipantRecord()) {
+      window.location.replace('mula.html?lang=' + encodeURIComponent(initialLang));
+      return;
+    }
+
+    var getActiveLang = bindLanguageSwitcher('guide');
+    var checkbox = document.getElementById('guide-confirm-checkbox');
+    var startBtn = document.getElementById('btn-guide-start');
+
+    if (!checkbox || !startBtn) return;
+
+    function resetGuideState() {
+      checkbox.checked = false;
+      startBtn.disabled = true;
+      setGuideConfirmed(false);
+    }
+
+    resetGuideState();
+
+    window.addEventListener('pageshow', function (event) {
+      if (!getConsentRecord()) {
+        window.location.replace('penerangan.html?lang=' + encodeURIComponent(resolveInitialLang()));
+        return;
+      }
+      if (!getParticipantRecord()) {
+        window.location.replace('mula.html?lang=' + encodeURIComponent(resolveInitialLang()));
+        return;
+      }
+      if (event.persisted) {
+        resetGuideState();
+      }
+    });
+
+    checkbox.addEventListener('change', function () {
+      startBtn.disabled = !checkbox.checked;
+    });
+
+    startBtn.addEventListener('click', function () {
+      if (!checkbox.checked) {
+        startBtn.disabled = true;
+        return;
+      }
+      setGuideConfirmed(true);
+      var lang = getActiveLang();
+      window.location.href = 'soalan.html?lang=' + encodeURIComponent(lang);
+    });
+  }
+
+  /* ========================================================================
+     Muka 05: Soalan Kecenderungan — Pemasa Tetap 25 Saat (IFM-SD-05 V6.1)
+     ======================================================================== */
+  function loadQuestionState(participantId) {
+    try {
+      var raw = window.sessionStorage.getItem(STORAGE_QUESTIONS_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.participantId === participantId && Array.isArray(parsed.responses)) {
+        return parsed;
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveQuestionState(state) {
+    try {
+      window.sessionStorage.setItem(STORAGE_QUESTIONS_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Abaikan jika sessionStorage disekat
+    }
+  }
+
+  function initQuestionsPage() {
+    var initialLang = resolveInitialLang();
+    if (!getConsentRecord()) {
+      window.location.replace('penerangan.html?lang=' + encodeURIComponent(initialLang));
+      return;
+    }
+    var participant = getParticipantRecord();
+    if (!participant) {
+      window.location.replace('mula.html?lang=' + encodeURIComponent(initialLang));
+      return;
+    }
+    if (!getGuideConfirmed()) {
+      window.location.replace('panduan.html?lang=' + encodeURIComponent(initialLang));
+      return;
+    }
+
+    var questionStage = document.getElementById('question-stage');
+    var completeStage = document.getElementById('question-complete-stage');
+    var progressEl = document.getElementById('question-progress');
+    var numberEl = document.getElementById('question-number-label');
+    var textEl = document.getElementById('question-text');
+    var hintEl = document.getElementById('question-hint');
+    var timerValueEl = document.getElementById('timer-value');
+    var timerFillEl = document.getElementById('timer-fill');
+    var timerBarEl = document.getElementById('timer-progressbar');
+    var btnYes = document.getElementById('choice-yes');
+    var btnNo = document.getElementById('choice-no');
+    var restartBtn = document.getElementById('btn-restart-session');
+
+    var items = getDict(initialLang).qItems || [];
+    var totalQuestions = items.length;
+
+    var state = loadQuestionState(participant.participantId);
+    if (!state) {
+      state = {
+        participantId: participant.participantId,
+        instrumentVersion: INSTRUMENT_VERSION,
+        currentIndex: 0,
+        deadline: Date.now() + QUESTION_DURATION_MS,
+        currentChoice: null,
+        responses: [],
+        completed: false
+      };
+      saveQuestionState(state);
+    }
+
+    var timerIntervalId = null;
+
+    function finalizeCurrentQuestion() {
+      var activeItems = getDict(getActiveLang()).qItems || items;
+      var qObj = activeItems[state.currentIndex];
+      var qId = qObj ? qObj.id : ('Q' + String(state.currentIndex + 1).padStart(2, '0'));
+      var chosen = state.currentChoice;
+
+      state.responses.push({
+        questionId: qId,
+        answer: chosen,
+        status: chosen ? 'answered' : 'skipped',
+        recordedAt: new Date().toISOString()
+      });
+
+      state.currentIndex += 1;
+      state.currentChoice = null;
+
+      if (state.currentIndex >= totalQuestions) {
+        state.completed = true;
+        state.deadline = null;
+      } else {
+        state.deadline = Date.now() + QUESTION_DURATION_MS;
+      }
+      saveQuestionState(state);
+    }
+
+    function reconcileElapsedTime() {
+      if (state.completed) return;
+      var remaining = state.deadline - Date.now();
+      if (remaining <= 0) {
+        finalizeCurrentQuestion();
+      }
+    }
+
+    function renderChoiceButtons() {
+      var dict = getDict(getActiveLang());
+      var isYes = state.currentChoice === 'YES';
+      var isNo = state.currentChoice === 'NO';
+
+      btnYes.classList.toggle('is-selected', isYes);
+      btnYes.setAttribute('aria-pressed', isYes ? 'true' : 'false');
+
+      btnNo.classList.toggle('is-selected', isNo);
+      btnNo.setAttribute('aria-pressed', isNo ? 'true' : 'false');
+
+      hintEl.textContent = state.currentChoice ? dict.qSelectedHint : dict.qUnselectedHint;
+    }
+
+    function renderQuestionView() {
+      if (state.completed) {
+        if (timerIntervalId) {
+          window.clearInterval(timerIntervalId);
+          timerIntervalId = null;
+        }
+        questionStage.hidden = true;
+        completeStage.hidden = false;
+
+        var answered = 0;
+        var skipped = 0;
+        for (var i = 0; i < state.responses.length; i++) {
+          if (state.responses[i].status === 'answered') {
+            answered += 1;
+          } else {
+            skipped += 1;
+          }
+        }
+
+        document.getElementById('done-participant-id').textContent = participant.participantId;
+        document.getElementById('done-answered-count').textContent = answered + ' / ' + totalQuestions;
+        document.getElementById('done-skipped-count').textContent = skipped + ' / ' + totalQuestions;
+        return;
+      }
+
+      questionStage.hidden = false;
+      completeStage.hidden = true;
+
+      var lang = getActiveLang();
+      var dict = getDict(lang);
+      var qList = dict.qItems || items;
+      var qItem = qList[state.currentIndex];
+      var numFormatted = String(state.currentIndex + 1).padStart(2, '0');
+      var totalFormatted = String(totalQuestions).padStart(2, '0');
+
+      progressEl.textContent = numFormatted + ' / ' + totalFormatted;
+      numberEl.textContent = numFormatted;
+      textEl.textContent = qItem ? qItem.text : '';
+
+      renderChoiceButtons();
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      if (state.completed) return;
+
+      var remainingMs = Math.max(0, state.deadline - Date.now());
+      if (remainingMs <= 0) {
+        finalizeCurrentQuestion();
+        renderQuestionView();
+        return;
+      }
+
+      var secondsLeft = Math.ceil(remainingMs / 1000);
+      var pct = Math.max(0, Math.min(100, (remainingMs / QUESTION_DURATION_MS) * 100));
+      var dict = getDict(getActiveLang());
+
+      timerValueEl.textContent = secondsLeft + ' ' + dict.qTimerUnit;
+      timerFillEl.style.width = pct.toFixed(1) + '%';
+      timerBarEl.setAttribute('aria-valuenow', String(secondsLeft));
+
+      var isUrgent = secondsLeft <= 5;
+      timerValueEl.classList.toggle('is-urgent', isUrgent);
+      timerFillEl.classList.toggle('is-urgent', isUrgent);
+    }
+
+    var getActiveLang = bindLanguageSwitcher('questions', function () {
+      renderQuestionView();
+    });
+
+    function selectAnswer(choice) {
+      if (state.completed) return;
+      if (state.deadline - Date.now() <= 0) {
+        finalizeCurrentQuestion();
+        renderQuestionView();
+        return;
+      }
+      state.currentChoice = choice;
+      saveQuestionState(state);
+      renderChoiceButtons();
+    }
+
+    btnYes.addEventListener('click', function () {
+      selectAnswer('YES');
+    });
+
+    btnNo.addEventListener('click', function () {
+      selectAnswer('NO');
+    });
+
+    if (restartBtn) {
+      restartBtn.addEventListener('click', function () {
+        var lang = getActiveLang();
+        clearAllSessionFlow();
+        saveLang(lang);
+        window.location.href = 'index.html';
+      });
+    }
+
+    reconcileElapsedTime();
+    renderQuestionView();
+
+    if (!state.completed) {
+      timerIntervalId = window.setInterval(updateTimerDisplay, 200);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !state.completed) {
+        reconcileElapsedTime();
+        renderQuestionView();
       }
     });
   }
@@ -266,6 +799,10 @@
       initPrivacyPage();
     } else if (page === 'start') {
       initStartPage();
+    } else if (page === 'guide') {
+      initGuidePage();
+    } else if (page === 'questions') {
+      initQuestionsPage();
     }
   });
 })();

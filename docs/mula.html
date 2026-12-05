@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <title>IFM — Insan Functional Mapping | Mula</title>
+  <title>IFM — Insan Functional Mapping | Pendaftaran Individu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,42 +40,129 @@
 
   <main class="overview-main">
     <div class="overview-container">
-      <p class="eyebrow" data-i18n="startEyebrow">MUKA 03 &bull; PENGESAHAN LALUAN</p>
-      <h1 class="hero-title" data-i18n="startTitle">Persetujuan Privasi Disahkan</h1>
-      <p class="hero-lead" data-i18n="startLead">
-        Anda telah memberikan persetujuan terhadap Notis Privasi (Versi 1.2) dan bersedia untuk meneruskan ke peringkat pelaksanaan IFM seterusnya.
-      </p>
-      <p class="hero-body" data-i18n="startNote">
-        Paparan ini mengesahkan bahawa bahasa aktif anda dikekalkan dan akses ke Muka 03 hanya dibenarkan selepas persetujuan diberikan di Muka 02.
+      <p class="eyebrow" data-i18n="regEyebrow">MUKA 03 &bull; DATA ASAS</p>
+      <h1 class="hero-title" data-i18n="regTitle">PENDAFTARAN INDIVIDU</h1>
+      <p class="hero-lead" data-i18n="regSubtitle">
+        Sila pastikan maklumat yang diberikan adalah tepat.
       </p>
 
-      <section class="record-card" aria-labelledby="record-heading">
-        <h2 id="record-heading" class="record-card-title" data-i18n="startRecordHeading">
-          Rekod Persetujuan Sesi
-        </h2>
-        <dl class="record-list">
-          <dt data-i18n="startRecordVersionLabel">Versi Notis</dt>
-          <dd id="record-version">1.2</dd>
+      <form id="registration-form" class="ifm-form" novalidate>
+        <div class="form-field">
+          <label for="reg-name" class="form-label" data-i18n="regNameLabel">Nama Penuh *</label>
+          <input
+            type="text"
+            id="reg-name"
+            name="fullName"
+            class="form-input"
+            autocomplete="name"
+            required
+            data-i18n-placeholder="regNamePlaceholder"
+            placeholder="Masukkan nama penuh anda"
+          >
+          <p id="err-name" class="field-error" role="alert" hidden></p>
+        </div>
 
-          <dt data-i18n="startRecordLangLabel">Bahasa Aktif</dt>
-          <dd id="record-lang">ms</dd>
+        <div class="form-field">
+          <span id="dob-group-label" class="form-label" data-i18n="regDobLabel">Tarikh Lahir *</span>
+          <div class="dob-grid" role="group" aria-labelledby="dob-group-label">
+            <input
+              type="text"
+              id="reg-dob-day"
+              name="dobDay"
+              class="form-input dob-input"
+              inputmode="numeric"
+              maxlength="2"
+              autocomplete="bday-day"
+              aria-label="Day / Hari"
+              data-i18n-placeholder="regDobDayPlaceholder"
+              placeholder="DD"
+              required
+            >
+            <span class="dob-sep" aria-hidden="true">/</span>
+            <input
+              type="text"
+              id="reg-dob-month"
+              name="dobMonth"
+              class="form-input dob-input"
+              inputmode="numeric"
+              maxlength="2"
+              autocomplete="bday-month"
+              aria-label="Month / Bulan"
+              data-i18n-placeholder="regDobMonthPlaceholder"
+              placeholder="MM"
+              required
+            >
+            <span class="dob-sep" aria-hidden="true">/</span>
+            <input
+              type="text"
+              id="reg-dob-year"
+              name="dobYear"
+              class="form-input dob-input dob-input--year"
+              inputmode="numeric"
+              maxlength="4"
+              autocomplete="bday-year"
+              aria-label="Year / Tahun"
+              data-i18n-placeholder="regDobYearPlaceholder"
+              placeholder="YYYY"
+              required
+            >
+          </div>
+          <p id="err-dob" class="field-error" role="alert" hidden></p>
+        </div>
 
-          <dt data-i18n="startRecordTimeLabel">Masa Persetujuan</dt>
-          <dd id="record-timestamp">—</dd>
+        <div class="form-field">
+          <label for="reg-phone" class="form-label" data-i18n="regPhoneLabel">Nombor Telefon *</label>
+          <div class="phone-group">
+            <select id="reg-phone-code" name="phoneCode" class="form-input phone-code-select" aria-label="Country Code">
+              <option value="+60" selected>+60</option>
+              <option value="+65">+65</option>
+              <option value="+62">+62</option>
+              <option value="+673">+673</option>
+              <option value="+66">+66</option>
+              <option value="+86">+86</option>
+              <option value="+44">+44</option>
+              <option value="+1">+1</option>
+            </select>
+            <input
+              type="tel"
+              id="reg-phone"
+              name="phoneNumber"
+              class="form-input phone-number-input"
+              inputmode="tel"
+              autocomplete="tel-national"
+              required
+              data-i18n-placeholder="regPhonePlaceholder"
+              placeholder="12 345 6789"
+            >
+          </div>
+          <p id="err-phone" class="field-error" role="alert" hidden></p>
+        </div>
 
-          <dt data-i18n="startRecordStatusLabel">Status</dt>
-          <dd data-i18n="startRecordStatusValue">Disahkan (Simulasi Klien)</dd>
-        </dl>
-      </section>
+        <div class="form-field">
+          <label for="reg-email" class="form-label" data-i18n="regEmailLabel">Alamat E-mel (Pilihan)</label>
+          <input
+            type="email"
+            id="reg-email"
+            name="email"
+            class="form-input"
+            autocomplete="email"
+            data-i18n-placeholder="regEmailPlaceholder"
+            placeholder="nama@contoh.com"
+          >
+          <p id="err-email" class="field-error" role="alert" hidden></p>
+        </div>
 
-      <nav class="action-bar" aria-label="Navigasi Muka 03">
-        <a href="penerangan.html" id="start-back-overview" class="btn btn-secondary" data-i18n="startBackToOverview">
-          Kembali ke Muka 02
-        </a>
-        <a href="index.html" class="btn btn-secondary" data-i18n="startBackToLang">
-          Tukar Bahasa (Muka 01)
-        </a>
-      </nav>
+        <p class="required-note" data-i18n="regRequiredNote">* Maklumat Wajib</p>
+
+        <nav class="action-bar" aria-label="Navigasi Muka 03">
+          <a href="penerangan.html" id="start-back-overview" class="btn btn-secondary" data-i18n="btnBack">
+            KEMBALI
+          </a>
+          <button type="submit" id="btn-reg-continue" class="btn btn-primary" disabled data-i18n="btnContinue">
+            TERUSKAN
+          </button>
+        </nav>
+      </form>
     </div>
   </main>
 

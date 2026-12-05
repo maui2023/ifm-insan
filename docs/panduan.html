@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>IFM — Insan Functional Mapping | Panduan Menjawab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="content-page" data-page="guide">
+  <header class="site-header">
+    <div class="overview-container header-inner">
+      <a href="index.html" class="brand-link" aria-label="IFM — Insan Functional Mapping">
+        <img
+          src="assets/logo-ifm.jpg"
+          alt="IFM — Insan Functional Mapping"
+          class="header-logo"
+          width="704"
+          height="386"
+        >
+        <span class="brand-name">INSAN FUNCTIONAL MAPPING</span>
+      </a>
+
+      <div class="lang-switcher" role="group" aria-label="Pilihan Bahasa / Language / 语言">
+        <button type="button" class="lang-switch-btn" data-lang="ms" aria-pressed="true" lang="ms">
+          BM
+        </button>
+        <button type="button" class="lang-switch-btn" data-lang="en" aria-pressed="false" lang="en">
+          EN
+        </button>
+        <button type="button" class="lang-switch-btn" data-lang="zh-Hans" aria-pressed="false" lang="zh-Hans">
+          中文
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="overview-main">
+    <div class="overview-container">
+      <p class="eyebrow" data-i18n="guideEyebrow">MUKA 04 &bull; PANDUAN MENJAWAB</p>
+      <h1 class="hero-title" data-i18n="guideTitle">PANDUAN MENJAWAB</h1>
+      <p class="hero-lead" data-i18n="guideLead">
+        Sila baca setiap soalan dengan teliti.
+      </p>
+
+      <ul class="guide-rules">
+        <li data-i18n="guideRule1">
+          Jawab berdasarkan diri anda yang sebenar, bukan berdasarkan apa yang anda ingin menjadi.
+        </li>
+        <li data-i18n="guideRule2">
+          Jawab berdasarkan kecenderungan, pengalaman dan tindakan anda dalam kehidupan sebenar.
+        </li>
+        <li data-i18n="guideRule3">
+          Tiada jawapan betul atau salah.
+        </li>
+        <li data-i18n="guideRule4">
+          Jawab secara jujur dan tanpa bantuan orang lain.
+        </li>
+      </ul>
+
+      <div class="guide-parts">
+        <section class="guide-part-card" aria-labelledby="part1-title">
+          <h2 id="part1-title" class="guide-part-title" data-i18n="guidePart1Title">
+            BAHAGIAN 1 — SOALAN KECENDERUNGAN
+          </h2>
+          <p class="guide-part-desc" data-i18n="guidePart1Desc">
+            Pilih satu jawapan bagi setiap soalan.
+          </p>
+          <p class="guide-part-options" data-i18n="guidePart1Options">
+            YA / TIDAK
+          </p>
+        </section>
+
+        <section class="guide-part-card" aria-labelledby="part2-title">
+          <h2 id="part2-title" class="guide-part-title" data-i18n="guidePart2Title">
+            BAHAGIAN 2 — SOALAN KONTEKS
+          </h2>
+          <p class="guide-part-desc" data-i18n="guidePart2Desc">
+            Pilih satu jawapan yang paling menggambarkan pendekatan atau tindakan anda dalam situasi yang diberikan.
+          </p>
+          <p class="guide-part-options" data-i18n="guidePart2Options">
+            A / B / C / D / E
+          </p>
+        </section>
+      </div>
+
+      <div class="draft-banner timer-notice" data-i18n="guideTimerNotice">
+        Had Masa Soalan: Setiap soalan mempunyai tempoh 25 saat. Anda boleh menukar jawapan dalam tempoh tersebut sebelum sistem beralih secara automatik ke soalan seterusnya. Jika tiada jawapan dipilih apabila masa tamat, soalan akan dilangkau secara automatik.
+      </div>
+
+      <p class="mandatory-note" data-i18n="guideMandatoryNote">
+        Semua soalan wajib dijawab.
+      </p>
+
+      <section class="privacy-section" aria-label="Pengesahan Panduan">
+        <label class="consent-label" for="guide-confirm-checkbox">
+          <input
+            type="checkbox"
+            id="guide-confirm-checkbox"
+            class="consent-checkbox"
+            autocomplete="off"
+          >
+          <span class="consent-text" data-i18n="guideConfirmLabel">
+            Saya telah membaca dan memahami panduan menjawab.
+          </span>
+        </label>
+      </section>
+
+      <nav class="action-bar" aria-label="Navigasi Muka 04">
+        <a href="mula.html" id="guide-back-reg" class="btn btn-secondary" data-i18n="btnBack">
+          KEMBALI
+        </a>
+        <button type="button" id="btn-guide-start" class="btn btn-primary" disabled data-i18n="guideBtnStart">
+          MULA MENJAWAB
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="overview-container">
+      <p class="footer-meta" data-i18n="footerMeta">INSAN FUNCTIONAL MAPPING | Versi 1.2</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
