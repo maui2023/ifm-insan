@@ -124,8 +124,18 @@
           </dl>
         </section>
 
+        <p class="question-hint" id="done-mockup-note" data-i18n="cDoneMockupNote">
+          Rekod telah disimpan dalam cache pelayar (localStorage). Anda juga boleh memuat turun fail JSON untuk dimuat naik ke /admin.
+        </p>
+
         <nav class="action-bar" aria-label="Navigasi Selesai">
-          <button type="button" id="btn-restart-session" class="btn btn-primary" data-i18n="qDoneRestartBtn">
+          <button type="button" id="btn-download-json" class="btn btn-primary" data-i18n="cDoneDownloadJsonBtn">
+            Muat Turun Rekod JSON (Mockup)
+          </button>
+          <a href="admin/index.html" class="btn btn-secondary" data-i18n="cDoneAdminLink">
+            Buka Dashboard Admin (/admin)
+          </a>
+          <button type="button" id="btn-restart-session" class="btn btn-secondary" data-i18n="qDoneRestartBtn">
             Mula Sesi Baharu (Muka 01)
           </button>
         </nav>
@@ -140,6 +150,7 @@
   </footer>
 
   <script src="js/i18n.js"></script>
+  <script src="js/mock-store.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

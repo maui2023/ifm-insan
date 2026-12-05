@@ -873,13 +873,43 @@
           });
         }
       },
-      onComplete: function (participant, stats, totalQuestions) {
+      onComplete: function (participant, stats, totalQuestions, lang) {
         var part1State = loadTimedState(STORAGE_QUESTIONS_KEY, participant.participantId);
+        var part2State = loadTimedState(STORAGE_CONTEXT_KEY, participant.participantId);
         var part1Stats = part1State ? countResponseStats(part1State.responses) : { answered: 0 };
         document.getElementById('done-participant-id').textContent = participant.participantId;
         document.getElementById('done-part1-answered').textContent = part1Stats.answered + ' / ' + totalQuestions;
         document.getElementById('done-answered-count').textContent = stats.answered + ' / ' + totalQuestions;
         document.getElementById('done-skipped-count').textContent = stats.skipped + ' / ' + totalQuestions;
+
+        var savedRecord = null;
+        if (window.IFM_MOCK_STORE) {
+          savedRecord = window.IFM_MOCK_STORE.saveFromParticipantFlow(
+            participant,
+            getConsentRecord(),
+            part1State ? part1State.responses : [],
+            part2State ? part2State.responses : [],
+            lang
+          );
+        }
+
+        var downloadBtn = document.getElementById('btn-download-json');
+        if (downloadBtn) {
+          downloadBtn.onclick = function () {
+            if (!window.IFM_MOCK_STORE || !savedRecord) return;
+            var payload = window.IFM_MOCK_STORE.exportRecordJson(savedRecord.recordId);
+            if (!payload) return;
+            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = (participant.participantId || 'IFM') + '_record.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          };
+        }
       }
     });
   }

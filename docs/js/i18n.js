@@ -123,6 +123,9 @@ window.IFM_I18N = {
     qDoneSkippedLabel: 'Dilangkau (Tamat Masa)',
     qDoneNextBtn: 'TERUSKAN KE BAHAGIAN 2 (MUKA 06)',
     qDoneRestartBtn: 'Mula Sesi Baharu (Muka 01)',
+    cDoneDownloadJsonBtn: 'Muat Turun Rekod JSON (Mockup)',
+    cDoneAdminLink: 'Buka Dashboard Admin (/admin)',
+    cDoneMockupNote: 'Rekod telah disimpan dalam cache pelayar (localStorage). Anda juga boleh memuat turun fail JSON untuk dimuat naik ke /admin.',
     qItems: [
       { id: 'Q01', text: 'Saya lebih selesa apabila langkah pelaksanaan sesuatu tugasan ditetapkan sebelum saya bermula.' },
       { id: 'Q02', text: 'Apabila berada dalam persekitaran baharu, saya lebih memilih untuk memerhatikan keadaan sebelum melibatkan diri.' },
@@ -384,6 +387,9 @@ window.IFM_I18N = {
     qDoneSkippedLabel: 'Skipped (Timed Out)',
     qDoneNextBtn: 'CONTINUE TO PART 2 (PAGE 06)',
     qDoneRestartBtn: 'Start New Session (Page 01)',
+    cDoneDownloadJsonBtn: 'Download Record JSON (Mockup)',
+    cDoneAdminLink: 'Open Admin Dashboard (/admin)',
+    cDoneMockupNote: 'Record saved to browser cache (localStorage). You may also download the JSON file to upload at /admin.',
     qItems: [
       { id: 'Q01', text: 'I feel more comfortable when the steps for carrying out a task are established before I begin.' },
       { id: 'Q02', text: 'When I am in a new environment, I prefer to observe the situation before getting involved.' },
@@ -643,6 +649,9 @@ window.IFM_I18N = {
     qDoneSkippedLabel: '已跳过（超时）',
     qDoneNextBtn: '继续第二部分（第 06 页）',
     qDoneRestartBtn: '开始新会话（第 01 页）',
+    cDoneDownloadJsonBtn: '下载记录 JSON（模拟）',
+    cDoneAdminLink: '打开管理仪表板 (/admin)',
+    cDoneMockupNote: '记录已保存至浏览器缓存（localStorage）。您也可下载 JSON 文件并上传至 /admin。',
     qItems: [
       { id: 'Q01', text: '在开始一项任务之前，如果执行步骤已经明确，我会感到更自在。' },
       { id: 'Q02', text: '当我处于一个新环境时，我更愿意先观察情况，再参与其中。' },

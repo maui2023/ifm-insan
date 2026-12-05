@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IFM Admin Dashboard (Mod Mockup) — Insan Functional Mapping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="mockup-ribbon no-print">
+    MOD MOCKUP / SIMULASI SAHAJA — Data disimpan dalam cache pelayar (localStorage). Tiada pelayan atau pangkalan data sebenar.
+  </div>
+
+  <!-- LOGIN STAGE -->
+  <section id="admin-login-stage" class="login-wrap no-print">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+      <img src="../assets/logo-ifm.jpg" alt="Logo IFM" style="height:42px;width:auto;">
+      <div>
+        <h1 style="margin:0;">Dashboard Admin IFM</h1>
+        <p style="margin:0;font-size:0.82rem;">Mod Mockup • Team IFM &amp; Pengurusan</p>
+      </div>
+    </div>
+
+    <div class="alert-box alert-info">
+      Kelayakan lalai mockup: Nama Pengguna <strong>admin</strong> / Kata Laluan <strong>admin</strong>
+    </div>
+
+    <div id="login-error" class="alert-box alert-error" hidden></div>
+
+    <form id="admin-login-form">
+      <div class="form-field">
+        <label for="login-username">Nama Pengguna</label>
+        <input type="text" id="login-username" autocomplete="username" value="admin" required>
+      </div>
+      <div class="form-field">
+        <label for="login-password">Kata Laluan</label>
+        <input type="password" id="login-password" autocomplete="current-password" value="admin" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Log Masuk ke Dashboard</button>
+    </form>
+
+    <p style="margin-top:16px;text-align:center;font-size:0.84rem;">
+      <a href="../index.html">&larr; Kembali ke Aliran Peserta (Muka 01)</a>
+    </p>
+  </section>
+
+  <!-- DASHBOARD STAGE -->
+  <div id="admin-dashboard-stage" hidden>
+    <header class="admin-header no-print">
+      <div class="admin-header-inner">
+        <div class="admin-brand">
+          <img src="../assets/logo-ifm.jpg" alt="Logo IFM">
+          <div>
+            <p class="admin-brand-title">Dashboard Admin &amp; Pengurusan IFM</p>
+            <p class="admin-brand-sub">Rujukan Operasi SD-07 V3.1 &amp; Laporan Awal Fungsi SD-08 V1.1</p>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <button type="button" id="btn-load-dummy" class="btn btn-gold btn-sm">Muat Data Dummy</button>
+          <button type="button" id="btn-upload-json" class="btn btn-secondary btn-sm">Upload JSON</button>
+          <input type="file" id="input-upload-json" accept=".json,application/json" hidden>
+          <button type="button" id="btn-download-all-json" class="btn btn-secondary btn-sm">Download Semua JSON</button>
+          <button type="button" id="btn-clear-data" class="btn btn-danger-outline btn-sm">Kosongkan Data</button>
+          <a href="../index.html" class="btn btn-secondary btn-sm">Aliran Peserta</a>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-sm">Log Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div id="admin-toast" class="alert-box alert-success no-print" hidden></div>
+
+      <nav class="admin-tabs no-print" aria-label="Menu Dashboard">
+        <button type="button" class="tab-btn is-active" data-tab="operations">Operasi &amp; Rekod Peserta</button>
+        <button type="button" class="tab-btn" data-tab="guide">Panduan Rujukan Team IFM (PDF 07 &amp; 08)</button>
+        <button type="button" class="tab-btn" data-tab="audit">Log Audit Simulasi</button>
+      </nav>
+
+      <!-- TAB 1: OPERATIONS -->
+      <section id="tab-operations">
+        <div class="kpi-grid no-print">
+          <div class="kpi-card">
+            <p class="kpi-label">Jumlah Rekod</p>
+            <p class="kpi-value" id="kpi-total">0</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Sedia untuk LAF (Keadaan A / B)</p>
+            <p class="kpi-value" id="kpi-ready">0</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Menunggu Petunjuk Angka</p>
+            <p class="kpi-value" id="kpi-pending-numeric">0</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Keadaan C / Ralat / Belum Lengkap</p>
+            <p class="kpi-value" id="kpi-blocked">0</p>
+          </div>
+        </div>
+
+        <div id="records-list-panel" class="panel-card no-print">
+          <div class="panel-header">
+            <h2 class="panel-title">Senarai Rekod Peserta</h2>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label for="filter-status" style="font-size:0.85rem;font-weight:600;color:var(--navy);">Penapis Status:</label>
+              <select id="filter-status" style="padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.86rem;">
+                <option value="ALL">Semua Rekod</option>
+                <option value="READY">Sedia (Keadaan A / B)</option>
+                <option value="PENDING_NUMERIC">Menunggu Petunjuk Angka</option>
+                <option value="INCOMPLETE">Respons Belum Lengkap</option>
+                <option value="BLOCKED">Keadaan C / Ralat</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="empty-state-box" class="alert-box alert-info" hidden>
+            Tiada rekod dalam cache pelayar (keadaan lalai bersih). Anda boleh mengisi aliran peserta dari
+            <a href="../mula.html" style="text-decoration:underline;font-weight:600;">Muka Pendaftaran</a>,
+            memuat naik fail <strong>.json</strong> melalui butang <strong>Upload JSON</strong>, atau menekan
+            <strong>Muat Data Dummy</strong> untuk menguji senario Keadaan A, B, C dan Laluan A/B/C.
+          </div>
+
+          <div class="table-wrap" id="records-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID Rekod / Peserta</th>
+                  <th>Nama Peserta</th>
+                  <th>Status Operasi</th>
+                  <th>Keadaan</th>
+                  <th>Petunjuk Angka</th>
+                  <th>Laluan LAF</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="records-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SELECTED RECORD WORKSPACE -->
+        <div id="record-detail-section" hidden>
+          <div id="record-operations-panel" class="panel-card no-print">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="detail-heading">Pengurusan Rekod</h2>
+                <p id="detail-subheading" style="margin:2px 0 0;font-size:0.84rem;color:var(--text-muted);"></p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-download-single-json" class="btn btn-secondary btn-sm">Muat Turun JSON Rekod Ini</button>
+                <button type="button" id="btn-close-detail" class="btn btn-secondary btn-sm">Tutup Paparan</button>
+              </div>
+            </div>
+
+            <div id="detail-status-banner" class="alert-box" style="margin-bottom:16px;"></div>
+
+            <div class="subgrid-2">
+              <!-- Team Pengasas Simulator -->
+              <div class="panel-card" style="margin-bottom:0;background:var(--bg-surface);">
+                <h3 style="margin:0 0 8px;font-size:0.98rem;color:var(--navy);">1. Pengasingan Team Pengasas (Petunjuk Angka)</h3>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 10px;">
+                  Mengikut SD-07: Team Pengasas hanya menerima <strong>ID Peserta</strong> dan <strong>Tarikh Lahir</strong> sahaja (tanpa nama/telefon/respons).
+                </p>
+                <div style="font-size:0.85rem;background:#fff;border:1px solid var(--border);padding:10px;border-radius:var(--radius);margin-bottom:12px;">
+                  <div><strong>ID Peserta:</strong> <span id="tp-participant-id">—</span></div>
+                  <div><strong>Tarikh Lahir:</strong> <span id="tp-dob">—</span></div>
+                  <div><strong>Status LOCK:</strong> <span id="tp-lock-status">—</span></div>
+                </div>
+
+                <div id="tp-input-area">
+                  <p style="font-size:0.82rem;font-weight:600;margin:0 0 6px;color:var(--navy);">Simulasi Output Petunjuk Angka (1 = Hadir, 0 = Tiada):</p>
+                  <div class="sispa-toggle-grid">
+                    <label class="sispa-toggle-item"><input type="checkbox" class="tp-tick-cb" data-dim="SK"> SK</label>
+                    <label class="sispa-toggle-item"><input type="checkbox" class="tp-tick-cb" data-dim="IK"> IK</label>
+                    <label class="sispa-toggle-item"><input type="checkbox" class="tp-tick-cb" data-dim="SH"> SH</label>
+                    <label class="sispa-toggle-item"><input type="checkbox" class="tp-tick-cb" data-dim="PS"> PS</label>
+                    <label class="sispa-toggle-item"><input type="checkbox" class="tp-tick-cb" data-dim="AF"> AF</label>
+                  </div>
+                  <div class="form-field" style="margin-bottom:10px;">
+                    <label for="tp-formula-version">Versi Formula (Simulasi)</label>
+                    <input type="text" id="tp-formula-version" value="FPD-SIM-V1.0">
+                  </div>
+                  <button type="button" id="btn-lock-numeric" class="btn btn-primary btn-sm">Kunci Petunjuk Angka (LOCK)</button>
+                </div>
+
+                <!-- 11A Correction -->
+                <div id="tp-11a-area" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-strong);" hidden>
+                  <h4 style="margin:0 0 6px;font-size:0.88rem;color:var(--navy);">Pembetulan Tarikh Lahir (Prosedur 11A)</h4>
+                  <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">
+                    Menjana rekod transaksi baharu yang dipaut kepada rekod asal tanpa memadam atau menimpa LAF asal.
+                  </p>
+                  <div class="form-field" style="margin-bottom:8px;">
+                    <label for="c11a-dob">Tarikh Lahir Baharu</label>
+                    <input type="date" id="c11a-dob">
+                  </div>
+                  <div class="sispa-toggle-grid" style="margin:8px 0;">
+                    <label class="sispa-toggle-item"><input type="checkbox" class="c11a-tick-cb" data-dim="SK"> SK</label>
+                    <label class="sispa-toggle-item"><input type="checkbox" class="c11a-tick-cb" data-dim="IK"> IK</label>
+                    <label class="sispa-toggle-item"><input type="checkbox" class="c11a-tick-cb" data-dim="SH"> SH</label>
+                    <label class="sispa-toggle-item"><input type="checkbox" class="c11a-tick-cb" data-dim="PS"> PS</label>
+                    <label class="sispa-toggle-item"><input type="checkbox" class="c11a-tick-cb" data-dim="AF"> AF</label>
+                  </div>
+                  <button type="button" id="btn-reprocess-11a" class="btn btn-secondary btn-sm">Jana Rekod Terpaut (11A)</button>
+                </div>
+              </div>
+
+              <!-- 3-Source Comparison (Admin Only) -->
+              <div class="panel-card" style="margin-bottom:0;background:var(--bg-surface);">
+                <h3 style="margin:0 0 8px;font-size:0.98rem;color:var(--navy);">2. Matriks Perbandingan 3 Sumber (Dalaman Team IFM)</h3>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 10px;">
+                  Skor tick dan Petunjuk Angka hanya untuk audit dalaman Team IFM dan <strong>dilarang</strong> dipaparkan pada LAF peserta.
+                </p>
+                <div class="table-wrap">
+                  <table class="data-table" style="background:#fff;">
+                    <thead>
+                      <tr>
+                        <th>SISPA</th>
+                        <th>Angka</th>
+                        <th>Kecend.</th>
+                        <th>Berstr.</th>
+                        <th>Jumlah</th>
+                        <th>Kategori LAF</th>
+                      </tr>
+                    </thead>
+                    <tbody id="matrix-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Route Gatekeeper (SD-08) -->
+            <div id="route-gatekeeper-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
+              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);">3. Gerbang Pilihan Penggunaan LAF (SD-08 V1.1)</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 10px;">
+                Pemilihan mesti dibuat dan dikunci sebelum kandungan LAF dipaparkan. Laluan C mengunci LAF sehingga penilaian SD-09 dimuktamadkan.
+              </p>
+
+              <div id="route-selection-form">
+                <div class="route-options-grid">
+                  <label class="route-card" data-route="A">
+                    <input type="radio" name="laf-route" value="A" style="margin-right:6px;">
+                    <strong>A — LAF Sahaja</strong>
+                    <p style="margin-top:4px;">Terima LAF tanpa meneruskan proses DSI. Akses SD-09, SD-10 dan SD-11 ditutup bagi rekod ini.</p>
+                  </label>
+                  <label class="route-card" data-route="B">
+                    <input type="radio" name="laf-route" value="B" style="margin-right:6px;">
+                    <strong>B — LAF &amp; Penilaian Lanjut</strong>
+                    <p style="margin-top:4px;">Lihat LAF terlebih dahulu, kemudian jalankan penilaian SD-09 untuk perbandingan DSI.</p>
+                  </label>
+                  <label class="route-card" data-route="C">
+                    <input type="radio" name="laf-route" value="C" style="margin-right:6px;">
+                    <strong>C — Penilaian Bebas</strong>
+                    <p style="margin-top:4px;">LAF dikunci dan tidak dipaparkan sehingga penilaian SD-09 dimuktamadkan dan dikunci.</p>
+                  </label>
+                </div>
+
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;margin-bottom:12px;cursor:pointer;">
+                  <input type="checkbox" id="route-confirm-cb">
+                  <span>Saya memahami dan mengesahkan pilihan saya.</span>
+                </label>
+                <button type="button" id="btn-confirm-route" class="btn btn-primary btn-sm" disabled>SAHKAN &amp; TERUSKAN</button>
+              </div>
+
+              <div id="route-locked-summary" class="alert-box alert-info" style="margin-bottom:0;" hidden></div>
+            </div>
+
+            <!-- Placeholder SD-09 (PDF 09) -->
+            <div id="sd09-placeholder-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
+              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);">4. Modul Penilaian Majikan &amp; Organisasi (SD-09 — Placeholder PDF 09)</h3>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 12px;">
+                Ruang sambungan siap sedia untuk spesifikasi rasmi <strong>PDF 09</strong>. Pilih minimum 1 dan maksimum 2 kaedah penilaian.
+                Bagi <strong>Laluan C</strong>, mengunci penilaian ini akan membuka kunci paparan LAF.
+              </p>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:12px;">
+                <label style="background:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.86rem;">
+                  <input type="checkbox" class="sd09-method-cb" value="Temu Duga"> Temu Duga
+                </label>
+                <label style="background:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.86rem;">
+                  <input type="checkbox" class="sd09-method-cb" value="Semakan Rekod & Pengalaman"> Semakan Rekod &amp; Pengalaman
+                </label>
+                <label style="background:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.86rem;">
+                  <input type="checkbox" class="sd09-method-cb" value="Simulasi Tugasan"> Simulasi Tugasan
+                </label>
+                <label style="background:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.86rem;">
+                  <input type="checkbox" class="sd09-method-cb" value="Pemerhatian Lapangan"> Pemerhatian Lapangan
+                </label>
+              </div>
+
+              <div class="subgrid-2">
+                <div class="form-field">
+                  <label for="sd09-evaluator">Nama Pegawai Penilai (Simulasi)</label>
+                  <input type="text" id="sd09-evaluator" placeholder="Contoh: En. Razak (Majikan)">
+                </div>
+                <div class="form-field">
+                  <label for="sd09-notes">Catatan Pemerhatian Ringkas</label>
+                  <input type="text" id="sd09-notes" placeholder="Catatan penilaian majikan (placeholder PDF 09)">
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-save-sd09-draft" class="btn btn-secondary btn-sm">Simpan Draf SD-09</button>
+                <button type="button" id="btn-lock-sd09" class="btn btn-primary btn-sm">Muktamadkan &amp; Kunci Penilaian SD-09</button>
+              </div>
+              <div id="sd09-locked-msg" class="alert-box alert-success" style="margin-top:10px;margin-bottom:0;" hidden></div>
+            </div>
+          </div>
+
+          <!-- LAF REPORT VIEWER & PRINT A4 -->
+          <div id="laf-viewer-panel" class="panel-card" style="margin-top:20px;" hidden>
+            <div class="laf-controls-bar no-print">
+              <div>
+                <h2 class="panel-title">Laporan Awal Fungsi (LAF) — Format Rasmi A4 (1 Halaman)</h2>
+                <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-muted);">
+                  Mematuhi senarai putih/hitam PDF 08 (tiada tarikh lahir, telefon, e-mel, tick, atau skor mentah).
+                </p>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <label for="laf-lang-select" style="font-size:0.84rem;font-weight:600;color:var(--navy);">Bahasa LAF:</label>
+                <select id="laf-lang-select" style="padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.86rem;">
+                  <option value="ms">Bahasa Melayu (BM)</option>
+                  <option value="en">English (EN)</option>
+                  <option value="zh-Hans">中文（简体）</option>
+                </select>
+                <button type="button" id="btn-print-laf" class="btn btn-primary btn-sm">Cetak / Simpan PDF (A4)</button>
+              </div>
+            </div>
+
+            <div id="laf-blocked-notice" class="alert-box alert-warn no-print" hidden></div>
+
+            <article id="laf-sheet" class="laf-sheet" hidden>
+              <div class="laf-mockup-stamp">MOCKUP / SIMULASI</div>
+
+              <div class="laf-top-brand">
+                <div class="laf-top-brand-left">
+                  <img src="../assets/logo-ifm.jpg" alt="Logo IFM">
+                  <div>
+                    <p class="laf-framework-name" id="laf-fw-name">INSAN FUNCTIONAL MAPPING</p>
+                    <p class="laf-framework-sub" id="laf-fw-sub">Applied &amp; Empirical Human Function Framework</p>
+                  </div>
+                </div>
+                <div style="text-align:right;font-size:8pt;color:var(--text-muted);">
+                  <strong>IFM-SD-08 | V1.1</strong>
+                </div>
+              </div>
+
+              <h1 class="laf-doc-title" id="laf-doc-title">LAPORAN AWAL FUNGSI</h1>
+              <div class="laf-meta-row" id="laf-meta-row"></div>
+
+              <section class="laf-section-box">
+                <h2 class="laf-section-heading" id="laf-prelim-heading">FUNGSI AWAL</h2>
+                <div id="laf-prelim-list"></div>
+              </section>
+
+              <section class="laf-section-box">
+                <h2 class="laf-section-heading" id="laf-support-heading">FUNGSI SOKONGAN</h2>
+                <div id="laf-support-list"></div>
+              </section>
+
+              <section class="laf-guideline-box">
+                <h2 class="laf-section-heading" id="laf-usage-heading">PANDUAN PENGGUNAAN</h2>
+                <p id="laf-usage-1"></p>
+                <p id="laf-usage-2"></p>
+              </section>
+
+              <section class="laf-guideline-box">
+                <h2 class="laf-section-heading" id="laf-next-heading">LANGKAH SETERUSNYA — DECISION SUPPORT INSTRUMENT (DSI)</h2>
+                <p id="laf-next-intro"></p>
+                <ul class="laf-methods-list" id="laf-next-methods"></ul>
+                <p id="laf-next-body1"></p>
+                <p id="laf-next-body2"></p>
+                <p id="laf-route-a-note" class="laf-route-note" hidden></p>
+              </section>
+
+              <footer class="laf-footer">
+                <div>
+                  <span class="laf-motto" id="laf-motto-top"></span> &bull;
+                  <span id="laf-motto-bottom"></span>
+                </div>
+                <div id="laf-footer-meta">IFM-SD-08 • Final V1.1 • Instrumen ujian rintis</div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PANDUAN RUJUKAN TEAM IFM (PDF 07 & 08) -->
+      <section id="tab-guide" class="no-print" hidden>
+        <div class="panel-card guide-grid">
+          <div class="guide-block">
+            <h3>1. Aliran Operasi 5 Peringkat (IFM-SD-07 V3.1)</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Peringkat</th><th>Tindakan Utama</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>1. Pendaftaran</strong></td><td>Selepas persetujuan &amp; Data Asas sah, Team IFM menghantar <strong>ID Peserta &amp; tarikh lahir sahaja</strong> kepada Team Pengasas.</td></tr>
+                  <tr><td><strong>2. Petunjuk Angka</strong></td><td>Team Pengasas memproses tarikh lahir mengikut versi formula, mengunci dapatan (LOCK) dan menghantar hasil terkunci. Tiada akses kepada respons peserta.</td></tr>
+                  <tr><td><strong>3. Respons Peserta</strong></td><td>Team IFM mengumpul 10 respons Kecenderungan (SD-05) &amp; 10 respons Berstruktur (SD-06) secara bebas. Petunjuk Angka disembunyikan sebelum respons dimuktamadkan.</td></tr>
+                  <tr><td><strong>4. Semakan &amp; Buka</strong></td><td>Selepas 20 respons lengkap &amp; sah dikunci serta Petunjuk Angka sah dan terkunci, sistem Team IFM membuka petunjuk untuk perbandingan.</td></tr>
+                  <tr><td><strong>5. Perbandingan &amp; LAF</strong></td><td>Team IFM membandingkan 3 sumber, merumuskan Fungsi Awal &amp; Sokongan, menjana serta mengeluarkan LAF (SD-08) mengikut pilihan laluan A/B/C.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="guide-block">
+            <h3>2. Kamus Kod Dimensi SISPA</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Kod</th><th>Dimensi (BM)</th><th>Dimension (EN)</th><th>维度 (中文)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>SK</strong></td><td>Struktur &amp; Kestabilan</td><td>Structure &amp; Stability</td><td>结构与稳定性</td></tr>
+                  <tr><td><strong>IK</strong></td><td>Interpersonal &amp; Koordinasi</td><td>Interpersonal &amp; Coordination</td><td>人际互动与协调</td></tr>
+                  <tr><td><strong>SH</strong></td><td>Strategik &amp; Hala Tuju</td><td>Strategy &amp; Direction</td><td>战略与方向</td></tr>
+                  <tr><td><strong>PS</strong></td><td>Pemerhatian Situasi</td><td>Situational Observation</td><td>情境观察</td></tr>
+                  <tr><td><strong>AF</strong></td><td>Adaptif &amp; Fleksibel</td><td>Adaptability &amp; Flexibility</td><td>适应性与灵活性</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="guide-block">
+            <h3>3. Matriks Pemetaan Kecenderungan (SD-05 V6.1) &amp; Berstruktur (SD-06 V2.1)</h3>
+            <p style="font-size:0.86rem;margin:0 0 10px;">
+              <strong>Kecenderungan (10 soalan YA/TIDAK):</strong> 2 jawapan <strong>YA</strong> bagi dimensi sama = <strong>1 tick</strong> (0 atau 1 YA = 0 tick). Sifar tick untuk keseluruhan sumber adalah sah.<br>
+              Q01: SK | Q02: PS | Q03: IK | Q04: AF | Q05: SH | Q06: IK | Q07: SH | Q08: SK | Q09: AF | Q10: PS.
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Soalan Berstruktur</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>S01</td><td>PS</td><td>SH</td><td>SK</td><td>AF</td><td>IK</td></tr>
+                  <tr><td>S02</td><td>IK</td><td>SK</td><td>PS</td><td>SH</td><td>AF</td></tr>
+                  <tr><td>S03</td><td>AF</td><td>PS</td><td>SH</td><td>IK</td><td>SK</td></tr>
+                  <tr><td>S04</td><td>SK</td><td>IK</td><td>AF</td><td>PS</td><td>SH</td></tr>
+                  <tr><td>S05</td><td>SH</td><td>AF</td><td>IK</td><td>SK</td><td>PS</td></tr>
+                  <tr><td>S06</td><td>SK</td><td>PS</td><td>SH</td><td>IK</td><td>AF</td></tr>
+                  <tr><td>S07</td><td>AF</td><td>SH</td><td>IK</td><td>SK</td><td>PS</td></tr>
+                  <tr><td>S08</td><td>IK</td><td>AF</td><td>SK</td><td>PS</td><td>SH</td></tr>
+                  <tr><td>S09</td><td>PS</td><td>SK</td><td>AF</td><td>SH</td><td>IK</td></tr>
+                  <tr><td>S10</td><td>SH</td><td>IK</td><td>PS</td><td>AF</td><td>SK</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:8px 0 0;">
+              <strong>Kaedah Berstruktur:</strong> 2–10 pilihan bagi sesuatu dimensi = <strong>1 tick</strong> (0 atau 1 = 0 tick). Dengan 10 jawapan sah, sekurang-kurangnya satu dimensi pasti mendapat tick.
+            </p>
+          </div>
+
+          <div class="guide-block">
+            <h3>4. Peraturan Rumusan 3 Sumber, Keadaan A/B/C &amp; Kawalan LOCK (11A)</h3>
+            <ul style="font-size:0.88rem;margin:0;padding-left:20px;line-height:1.7;">
+              <li><strong>Jumlah 2 atau 3 tick:</strong> Dipaparkan sebagai <strong>Fungsi Awal</strong>.</li>
+              <li><strong>Jumlah 1 tick:</strong> Dipaparkan sebagai <strong>Fungsi Sokongan</strong>.</li>
+              <li><strong>Jumlah 0 tick:</strong> Tidak dipaparkan pada LAF.</li>
+              <li><strong>Keadaan A:</strong> Data lengkap &amp; terdapat perpadanan (ada Fungsi Awal).</li>
+              <li><strong>Keadaan B:</strong> Data lengkap &amp; tiada perpadanan (Fungsi Awal: Tidak dikesan; Fungsi Sokongan: semua dimensi 1 tick).</li>
+              <li><strong>Keadaan C (Sekatan Keselamatan):</strong> Kedua-dua set soalan menghasilkan 0 tick — <strong>tiada LAF rasmi dan tiada laluan DSI</strong>.</li>
+              <li><strong>Prosedur Pembetulan 11A:</strong> Jika tarikh lahir dibetulkan, jana rekod transaksi baharu yang dipaut kepada rekod asal. Jangan padam sejarah atau menimpa LAF asal.</li>
+              <li><strong>Senarai Hitam LAF (PDF 08):</strong> Dilarang memaparkan organisasi, tarikh lahir, telefon, e-mel, tick, skor mentah, respons asal, Petunjuk Angka, formula FPD, Bakat, ranking, peratusan, carta radar, atau tafsiran AI bebas.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUDIT LOG -->
+      <section id="tab-audit" class="no-print" hidden>
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Log Audit Operasi (Simulasi)</h2>
+            <span style="font-size:0.82rem;color:var(--text-muted);">Merekod penguncian LOCK, pembetulan 11A, pemilihan laluan, import/eksport &amp; akses LAF.</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Masa (ISO)</th>
+                  <th>Tindakan</th>
+                  <th>ID Rekod</th>
+                  <th>ID Peserta</th>
+                  <th>Pelaku</th>
+                  <th>Butiran</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/sispa-engine.js"></script>
+  <script src="../js/mock-store.js"></script>
+  <script src="../js/laf-i18n.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

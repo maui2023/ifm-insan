@@ -1,0 +1,243 @@
+{
+  "ifmMockupExportVersion": "1.0-mockup",
+  "exportType": "dummy_seed",
+  "exportedAt": "2026-12-05T10:00:00.000Z",
+  "records": [
+    {
+      "recordId": "REC-DUMMY-001",
+      "schemaVersion": "1.0-mockup",
+      "createdAt": "2026-12-03T08:30:00.000Z",
+      "updatedAt": "2026-12-03T08:45:00.000Z",
+      "parentRecordId": null,
+      "isReprocessed11A": false,
+      "reprocessReason": null,
+      "participant": {
+        "participantId": "IFM00001",
+        "fullName": "AHMAD BIN ABDULLAH",
+        "dob": "1992-05-14",
+        "dobParts": { "day": "14", "month": "05", "year": "1992" },
+        "phoneCode": "+60",
+        "phoneLocal": "123456789",
+        "phone": "+60123456789",
+        "email": "ahmad.dummy@example.com"
+      },
+      "consent": {
+        "noticeVersion": "1.2",
+        "consented": true,
+        "timestamp": "2026-12-03T08:28:00.000Z",
+        "lang": "ms"
+      },
+      "lang": "ms",
+      "instrumentVersions": {
+        "notice": "1.2",
+        "dataAsas": "1.2",
+        "tendency": "6.1",
+        "context": "2.1",
+        "panduanTeam": "3.1",
+        "laf": "1.1"
+      },
+      "tendencyResponses": ["YES", "NO", "YES", "NO", "NO", "YES", "NO", "YES", "NO", "NO"],
+      "contextResponses": ["A", "A", "D", "B", "A", "D", "B", "A", "E", "B"],
+      "responsesLocked": true,
+      "responsesLockedAt": "2026-12-03T08:40:00.000Z",
+      "numericIndicators": {
+        "locked": true,
+        "ticks": { "SK": 1, "IK": 1, "SH": 0, "PS": 0, "AF": 0 },
+        "formulaVersion": "FPD-SIM-V1.0",
+        "lockedAt": "2026-12-03T08:32:00.000Z",
+        "lockedBy": "Team Pengasas (Simulasi)"
+      },
+      "routeSelection": {
+        "confirmed": false,
+        "route": null,
+        "confirmedAt": null,
+        "confirmedBy": null
+      },
+      "sd09": {
+        "methods": [],
+        "evaluatorName": "",
+        "notes": "",
+        "locked": false,
+        "lockedAt": null
+      },
+      "lafViewedAt": null
+    },
+    {
+      "recordId": "REC-DUMMY-002",
+      "schemaVersion": "1.0-mockup",
+      "createdAt": "2026-12-03T09:10:00.000Z",
+      "updatedAt": "2026-12-03T09:25:00.000Z",
+      "parentRecordId": null,
+      "isReprocessed11A": false,
+      "reprocessReason": null,
+      "participant": {
+        "participantId": "IFM00002",
+        "fullName": "SITI NURHALIZA BINTI HASSAN",
+        "dob": "1995-11-22",
+        "dobParts": { "day": "22", "month": "11", "year": "1995" },
+        "phoneCode": "+60",
+        "phoneLocal": "198765432",
+        "phone": "+60198765432",
+        "email": "siti.dummy@example.com"
+      },
+      "consent": {
+        "noticeVersion": "1.2",
+        "consented": true,
+        "timestamp": "2026-12-03T09:08:00.000Z",
+        "lang": "ms"
+      },
+      "lang": "ms",
+      "instrumentVersions": {
+        "notice": "1.2",
+        "dataAsas": "1.2",
+        "tendency": "6.1",
+        "context": "2.1",
+        "panduanTeam": "3.1",
+        "laf": "1.1"
+      },
+      "tendencyResponses": ["YES", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO"],
+      "contextResponses": ["A", "A", "E", "A", "C", "A", "C", "A", "A", "B"],
+      "responsesLocked": true,
+      "responsesLockedAt": "2026-12-03T09:20:00.000Z",
+      "numericIndicators": {
+        "locked": true,
+        "ticks": { "SK": 0, "IK": 0, "SH": 0, "PS": 0, "AF": 1 },
+        "formulaVersion": "FPD-SIM-V1.0",
+        "lockedAt": "2026-12-03T09:12:00.000Z",
+        "lockedBy": "Team Pengasas (Simulasi)"
+      },
+      "routeSelection": {
+        "confirmed": true,
+        "route": "C",
+        "confirmedAt": "2026-12-03T09:24:00.000Z",
+        "confirmedBy": "admin"
+      },
+      "sd09": {
+        "methods": [],
+        "evaluatorName": "",
+        "notes": "",
+        "locked": false,
+        "lockedAt": null
+      },
+      "lafViewedAt": null
+    },
+    {
+      "recordId": "REC-DUMMY-003",
+      "schemaVersion": "1.0-mockup",
+      "createdAt": "2026-12-03T10:00:00.000Z",
+      "updatedAt": "2026-12-03T10:10:00.000Z",
+      "parentRecordId": null,
+      "isReprocessed11A": false,
+      "reprocessReason": null,
+      "participant": {
+        "participantId": "IFM00003",
+        "fullName": "TAN WEI MING",
+        "dob": "1989-02-08",
+        "dobParts": { "day": "08", "month": "02", "year": "1989" },
+        "phoneCode": "+60",
+        "phoneLocal": "167788990",
+        "phone": "+60167788990",
+        "email": "weiming.dummy@example.com"
+      },
+      "consent": {
+        "noticeVersion": "1.2",
+        "consented": true,
+        "timestamp": "2026-12-03T09:58:00.000Z",
+        "lang": "zh-Hans"
+      },
+      "lang": "zh-Hans",
+      "instrumentVersions": {
+        "notice": "1.2",
+        "dataAsas": "1.2",
+        "tendency": "6.1",
+        "context": "2.1",
+        "panduanTeam": "3.1",
+        "laf": "1.1"
+      },
+      "tendencyResponses": ["NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO"],
+      "contextResponses": ["INVALID", "INVALID", "INVALID", "INVALID", "INVALID", "INVALID", "INVALID", "INVALID", "INVALID", "INVALID"],
+      "responsesLocked": true,
+      "responsesLockedAt": "2026-12-03T10:10:00.000Z",
+      "numericIndicators": {
+        "locked": true,
+        "ticks": { "SK": 1, "IK": 0, "SH": 1, "PS": 0, "AF": 0 },
+        "formulaVersion": "FPD-SIM-V1.0",
+        "lockedAt": "2026-12-03T10:02:00.000Z",
+        "lockedBy": "Team Pengasas (Simulasi)"
+      },
+      "routeSelection": {
+        "confirmed": false,
+        "route": null,
+        "confirmedAt": null,
+        "confirmedBy": null
+      },
+      "sd09": {
+        "methods": [],
+        "evaluatorName": "",
+        "notes": "",
+        "locked": false,
+        "lockedAt": null
+      },
+      "lafViewedAt": null
+    },
+    {
+      "recordId": "REC-DUMMY-004",
+      "schemaVersion": "1.0-mockup",
+      "createdAt": "2026-12-03T11:00:00.000Z",
+      "updatedAt": "2026-12-03T11:15:00.000Z",
+      "parentRecordId": null,
+      "isReprocessed11A": false,
+      "reprocessReason": null,
+      "participant": {
+        "participantId": "IFM00004",
+        "fullName": "KAVITHA A/P SUBRAMANIAM",
+        "dob": "1994-07-19",
+        "dobParts": { "day": "19", "month": "07", "year": "1994" },
+        "phoneCode": "+60",
+        "phoneLocal": "172233445",
+        "phone": "+60172233445",
+        "email": "kavitha.dummy@example.com"
+      },
+      "consent": {
+        "noticeVersion": "1.2",
+        "consented": true,
+        "timestamp": "2026-12-03T10:58:00.000Z",
+        "lang": "en"
+      },
+      "lang": "en",
+      "instrumentVersions": {
+        "notice": "1.2",
+        "dataAsas": "1.2",
+        "tendency": "6.1",
+        "context": "2.1",
+        "panduanTeam": "3.1",
+        "laf": "1.1"
+      },
+      "tendencyResponses": ["YES", "NO", "YES", "YES", "NO", "YES", "NO", "YES", "YES", "NO"],
+      "contextResponses": ["A", "C", "A", "C", "E", "B", "E", "D", "A", "C"],
+      "responsesLocked": true,
+      "responsesLockedAt": "2026-12-03T11:15:00.000Z",
+      "numericIndicators": {
+        "locked": false,
+        "ticks": { "SK": 0, "IK": 0, "SH": 0, "PS": 0, "AF": 0 },
+        "formulaVersion": null,
+        "lockedAt": null,
+        "lockedBy": null
+      },
+      "routeSelection": {
+        "confirmed": false,
+        "route": null,
+        "confirmedAt": null,
+        "confirmedBy": null
+      },
+      "sd09": {
+        "methods": [],
+        "evaluatorName": "",
+        "notes": "",
+        "locked": false,
+        "lockedAt": null
+      },
+      "lafViewedAt": null
+    }
+  ]
+}

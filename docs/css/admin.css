@@ -1,0 +1,626 @@
+/* ==========================================================================
+   IFM Admin Dashboard & LAF Report Stylesheet
+   Matches Editorial Light-Only Theme + A4 1-Page Print Support
+   ========================================================================== */
+
+.admin-body {
+  background-color: var(--bg-surface);
+  color: var(--text-body);
+}
+
+.mockup-ribbon {
+  background-color: #fff8e6;
+  border-bottom: 1px solid #f0d799;
+  color: #7c5800;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 16px;
+}
+
+.admin-header {
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+}
+
+.admin-header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-brand img {
+  height: 36px;
+  width: auto;
+}
+
+.admin-brand-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.admin-brand-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  min-height: 36px;
+}
+
+.btn-danger-outline {
+  background-color: #fff;
+  color: var(--crimson);
+  border: 1px solid #f2b8bc;
+}
+
+.btn-danger-outline:hover {
+  background-color: #fff5f5;
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  color: #fff;
+  border: 1px solid var(--gold);
+}
+
+.btn-gold:hover {
+  background-color: #a3874c;
+}
+
+.admin-main {
+  max-width: 1240px;
+  margin: 24px auto;
+  padding: 0 20px 48px;
+}
+
+/* Login Card */
+.login-wrap {
+  max-width: 420px;
+  margin: 64px auto;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: 0 4px 20px rgba(19, 43, 84, 0.06);
+}
+
+.login-wrap h1 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.login-wrap p {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.form-field input[type="text"],
+.form-field input[type="password"],
+.form-field input[type="date"],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text-body);
+}
+
+.alert-box {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 0.86rem;
+  margin-bottom: 16px;
+}
+
+.alert-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.alert-info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.alert-warn {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+/* Tabs */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+}
+
+.tab-btn {
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  color: var(--text-body);
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tab-btn.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0 0 6px;
+}
+
+.kpi-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+}
+
+/* Panels & Tables */
+.panel-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--navy);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.data-table th {
+  background: var(--bg-surface);
+  color: var(--navy);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-table tr:hover td {
+  background: #fafbfd;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-ready { background: #dcfce7; color: #166534; }
+.badge-pending { background: #fef9c3; color: #854d0e; }
+.badge-incomplete { background: #e2e8f0; color: #334155; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+.badge-navy { background: #e0e7ff; color: #1e3a8a; }
+.badge-gold { background: #fef3c7; color: #92400e; }
+
+/* Workspace Split for Selected Record */
+.record-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.subgrid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.sispa-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+@media (max-width: 640px) {
+  .sispa-toggle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sispa-toggle-item {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 10px 8px;
+  text-align: center;
+  background: var(--bg-surface);
+  cursor: pointer;
+}
+
+.sispa-toggle-item input {
+  margin-right: 4px;
+}
+
+.route-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.route-card {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  background: #fff;
+}
+
+.route-card.is-selected {
+  border-color: var(--navy);
+  background: #f4f7fb;
+  box-shadow: inset 0 0 0 1px var(--navy);
+}
+
+.route-card h4 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.route-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-body);
+}
+
+/* Guide Section */
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.guide-block h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--navy);
+  border-left: 3px solid var(--gold);
+  padding-left: 10px;
+}
+
+/* ==========================================================================
+   LAF A4 1-Page Sheet (IFM-SD-08 V1.1)
+   ========================================================================== */
+
+.laf-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.laf-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 210mm;
+  min-height: 270mm;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  padding: 14mm 15mm;
+  box-shadow: 0 6px 24px rgba(19, 43, 84, 0.08);
+  color: #1e293b;
+  font-size: 9.8pt;
+  line-height: 1.42;
+}
+
+/* Non-intrusive MOCKUP marker placed outside content flow */
+.laf-mockup-stamp {
+  position: absolute;
+  top: 7mm;
+  right: 15mm;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  padding: 2px 7px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.laf-top-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.laf-top-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.laf-top-brand-left img {
+  height: 32px;
+  width: auto;
+}
+
+.laf-framework-name {
+  font-weight: 700;
+  font-size: 10.5pt;
+  color: var(--navy);
+  margin: 0;
+}
+
+.laf-framework-sub {
+  font-size: 8pt;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.laf-doc-title {
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 8px 0 6px;
+  letter-spacing: 0.02em;
+}
+
+.laf-meta-row {
+  font-size: 9.2pt;
+  color: #334155;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.laf-section-box {
+  margin-bottom: 12px;
+}
+
+.laf-section-heading {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  border-left: 3px solid var(--gold);
+  padding-left: 8px;
+}
+
+.laf-dim-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+}
+
+.laf-dim-title {
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 2px;
+  font-size: 9.6pt;
+}
+
+.laf-dim-desc {
+  margin: 0;
+  font-size: 9pt;
+  color: #334155;
+}
+
+.laf-empty-val {
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 0;
+  padding: 6px 10px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 4px;
+}
+
+.laf-guideline-box {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 10px;
+  font-size: 8.8pt;
+}
+
+.laf-guideline-box p {
+  margin: 0 0 5px;
+}
+
+.laf-methods-list {
+  margin: 4px 0 6px 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 16px;
+}
+
+.laf-route-note {
+  font-size: 8.2pt;
+  color: #64748b;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.laf-footer {
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--navy);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 8pt;
+  color: var(--text-muted);
+}
+
+.laf-motto {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Print Media Rules (Strict 1-Page A4 LAF)
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  body.admin-body {
+    background: #ffffff !important;
+  }
+
+  .no-print,
+  .mockup-ribbon,
+  .admin-header,
+  .admin-tabs,
+  .kpi-grid,
+  #tab-guide,
+  #tab-audit,
+  #records-list-panel,
+  #record-operations-panel,
+  .laf-controls-bar {
+    display: none !important;
+  }
+
+  .admin-main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .panel-card {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .laf-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 4mm 6mm !important;
+    max-width: none !important;
+    min-height: auto !important;
+    page-break-inside: avoid;
+  }
+
+  .laf-mockup-stamp {
+    top: 2mm;
+    right: 6mm;
+  }
+}
