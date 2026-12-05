@@ -255,3 +255,174 @@ Pelan ini telah dilaksanakan pada 2026-12-05 19:44:54
 
 ---
 
+## 🗓️ Sesi Perbincangan: 2026-12-05 20:10:55
+
+### 💬 Keperluan / Idea Pengguna:
+PDF 09,10 & 11 sudah dimasukkan sebagai final touch.  Untuk /majikan default majikan/123456
+Bina pages pastikan sync dan sesuai semak master PDF
+
+### 📐 Analisis & Pelan Kerja AI:
+Berdasarkan semakan terhadap dokumen rasmi baharu di [docs/assets/](file:///home/maui/github/ifm-insan/docs/assets) (`IFM_Master_Document_Register_FINAL.pdf`, `SD-09 V3.1`, `SD-10 V1.2`, `SD-11 V1.1`) serta struktur kod mockup sedia ada di [docs/admin/](file:///home/maui/github/ifm-insan/docs/admin) dan [docs/js/](file:///home/maui/github/ifm-insan/docs/js), berikut ialah cadangan seni bina dan pelan tindakan untuk menyelaraskan aliran penuh **SD-08 → SD-09 → SD-10 → SD-11** serta portal **`/majikan`**.
+
+---
+
+### 1. 💡 Penilaian Seni Bina & Cadangan Penyelesaian
+
+1. **Portal Khusus `/majikan` (`docs/majikan/index.html`) dengan Log Masuk `majikan` / `123456`:**
+   - Asingkan antara **Team IFM (`/admin`)** dan **Penilai Organisasi (`/majikan`)** mengikut peranan dalam `SD-09`, `SD-10`, dan `SD-11`:
+     - **`/majikan` (Penilaian Organisasi — `SD-09 V3.1`):** Log masuk lalai **`majikan` / `123456`** (dengan lencana *"Mod Mockup"*). Hanya memaparkan peserta yang berada pada **Laluan B atau C** (dan bukan Keadaan C `SD-07`), tanpa mendedahkan `Petunjuk Angka`, skor mentah, atau keputusan LAF (terutama bagi **Laluan C — Penilaian Bebas**).
+     - **`/admin` (Team IFM — `SD-07`, `SD-08`, `SD-10`, `SD-11`):** Mengurus penguncian transaksi, pemilihan Laluan A/B/C, semakan **Analisis Perbandingan (`SD-10 V1.2`)**, dan penjanaan/cetakan **Decision Support Instrument (`SD-11 V1.1`)** serta **LAF (`SD-08`)**.
+   - **Sinkronisasi Data (`/majikan` ↔ `/admin`):**
+     - Kedua-dua halaman berkongsi modul storan yang sama ([mock-store.js](file:///home/maui/github/ifm-insan/docs/js/mock-store.js)) melalui `localStorage` pada pelayar yang sama **serta** menyokong aliran **Eksport / Import JSON** (supaya penilaian `SD-09` yang dilengkapkan di `/majikan` boleh dimuat naik ke `/admin` jika diuji pada pelayar/peranti berbeza).
+
+2. **Penggantian Placeholder `SD-09` dengan Instrumen Rasmi `SD-09 V3.1` (`BM`, `EN`, `zh-Hans`):**
+   - Maklumat asas penilaian: **Tarikh Penilaian (Wajib)**, Nama Penilai, dan **Nama Organisasi (Pilihan)** *(mengikut `SD-11`, jika kosong keseluruhan medan organisasi disembunyikan dalam laporan DSI)*.
+   - Pemilihan **1 hingga 2 kaedah** daripada 4 kaedah standard (`M01` Temu Duga, `M02` Semakan Rekod & Pengalaman, `M03` Simulasi Tugasan, `M04` Pemerhatian Lapangan), termasuk sokongan status *"Kaedah tidak diteruskan"* jika penilai memilih 2 kaedah tetapi hanya melengkapkan 1 kaedah.
+   - Borang **10 indikator (`01/10`–`10/10`)** bagi setiap kaedah dengan 3 pilihan jawapan rasmi: **`YA`**, **`TIDAK`**, dan **`BELUM DAPAT DINILAI` (`BD`)**, yang dipetakan secara berpasangan kepada 5 dimensi SISPA (`SK`, `IK`, `SH`, `PS`, `AF`), serta penguncian muktamad (`LOCK SD-09`).
+
+3. **Enjin Analisis Perbandingan (`SD-10 V1.2`) dalam [sispa-engine.js](file:///home/maui/github/ifm-insan/docs/js/sispa-engine.js):**
+   - Menilai pasangan indikator `SD-09` setiap kaedah (`YA + YA = 1`, `YA + TIDAK / TIDAK + TIDAK = 0`, ada `BD = BD — Belum lengkap dinilai`).
+   - Menggabungkan sumber **LAF (1 sumber)** + **Kaedah 1** (+ **Kaedah 2** jika diteruskan) mengikut matriks `SD-10`:
+     - **`2/2` (1 kaedah) atau `3/3` (2 kaedah):** **Fungsi Dominan**
+     - **`2/3` (2 kaedah):** **Fungsi Sokongan**
+     - **`1` (organisasi sahaja):** **Fungsi yang Boleh Dibangunkan**
+     - **`1` (LAF sahaja):** Kekal dalam LAF/rekod dalaman sahaja (tidak dimasukkan ke dalam 3 kategori utama DSI).
+   - Menguatkuasakan syarat kelayakan DSI: Laluan B atau C, LAF sah & dimuktamadkan, sekurang-kurangnya 1 kaedah `SD-09` lengkap & dikunci, dan **sekurang-kurangnya 1 tick organisasi (`1`)** — jika tiada tick organisasi, **DSI tidak dikeluarkan**.
+
+4. **Penjana & Cetakan A4 Decision Support Instrument (`SD-11 V1.1`):**
+   - Templat laporan DSI dalam 3 bahasa (`BM`, `EN`, `zh-Hans`) dengan `@media print` A4 (keutamaan 1 halaman; tambah halaman jika perlu) serta penanda `MOCKUP / SIMULASI` yang tidak mengganggu susun atur cetakan.
+   - Mematuhi peraturan paparan `SD-11`: memaparkan ID/Nama peserta, tarikh laporan, organisasi *(jika diisi sahaja)*, kaedah dilaksanakan, laluan B/C, 3 kategori fungsi mengikut susunan standard SISPA (tiada fungsi berulang, `"Tidak dikesan"` jika kosong), penerangan standard SISPA (teks sama dengan `SD-08`), panduan penggunaan, dan notis keterbatasan jika ada `BD` — serta menyembunyikan data larangan (tarikh lahir, skor/tick, peratusan, ranking, `Petunjuk Angka`, ulasan bebas).
+
+---
+
+### 2. 📋 Pelan Tindakan Bertahap (Action Plan)
+
+- [ ] **Fasa 1 — Kemas Kini Storan Bersama & Enjin `SD-09` / `SD-10` / `SD-11`**
+  - [ ] Kemas kini [mock-store.js](file:///home/maui/github/ifm-insan/docs/js/mock-store.js) untuk menyokong struktur data penuh `SD-09 V3.1` (kaedah `M01`–`M04`, 10 indikator per kaedah, status kaedah tidak diteruskan, organisasi pilihan, tarikh penilaian wajib, kunci `SD-09`), log audit `/majikan`, serta keserasian eksport/import JSON.
+  - [ ] Kemas kini [sispa-engine.js](file:///home/maui/github/ifm-insan/docs/js/sispa-engine.js) untuk menambah kiraan pasangan indikator `SD-09`, matriks perbandingan `SD-10 V1.2` (1 kaedah & 2 kaedah), semakan kelayakan DSI (`>= 1` tick organisasi), dan klasifikasi 3 kategori `SD-11`.
+  - [ ] Kemas kini [dummy.json](file:///home/maui/github/ifm-insan/docs/admin/dummy.json) (dan *fallback* di [admin.js](file:///home/maui/github/ifm-insan/docs/js/admin.js)) supaya data sampel merangkumi rekod siap `SD-09` dan rekod sedia dinilai oleh `/majikan`.
+
+- [ ] **Fasa 2 — Pembinaan Portal `/majikan` (`docs/majikan/index.html`)**
+  - [ ] Bina `docs/majikan/index.html` dan `docs/js/majikan.js` (berkongsi gaya dengan [style.css](file:///home/maui/github/ifm-insan/docs/css/style.css) / [admin.css](file:///home/maui/github/ifm-insan/docs/css/admin.css)) dengan skrin log masuk lalai **`majikan` / `123456`** dan penanda *"Mod Mockup"*.
+  - [ ] Laksanakan senarai peserta yang layak dinilai (Laluan B & C), borang `SD-09 V3.1` lengkap dalam 3 bahasa (`BM`, `EN`, `zh-Hans`), fungsi **Simpan Draf**, **Tamatkan 1 Kaedah**, **Kunci Penilaian (`LOCK`)**, serta butang **Upload / Download JSON** untuk sinkronisasi manual jika berlainan pelayar.
+
+- [ ] **Fasa 3 — Integrasi `SD-10` & `SD-11` (DSI) di `/admin`**
+  - [ ] Kemas kini [docs/admin/index.html](file:///home/maui/github/ifm-insan/docs/admin/index.html), [admin.js](file:///home/maui/github/ifm-insan/docs/js/admin.js), dan [laf-i18n.js](file:///home/maui/github/ifm-insan/docs/js/laf-i18n.js) (atau tambah modul teks `SD-09`/`SD-11`) untuk menggantikan placeholder `SD-09` dengan paparan status `SD-09` sebenar (dan pilihan pengisian/semakan dalaman).
+  - [ ] Tambah paparan **Analisis Perbandingan (`SD-10`)** untuk Team IFM (termasuk status `BD` dan kelayakan DSI) serta tab/panel rujukan ringkas `SD-10` & `SD-11`.
+  - [ ] Bina templat paparan dan cetakan PDF A4 **Decision Support Instrument (`SD-11`)** dalam `BM`, `EN`, dan `zh-Hans` mengikut semua peraturan paparan & larangan `SD-11 V1.1`.
+
+- [ ] **Fasa 4 — Pengesahan Aliran End-to-End & Semakan Silang Master PDF**
+  - [ ] Uji aliran penuh: Peserta (`mula.html` → `konteks.html`) → `/admin` (pilih Laluan B / C) → `/majikan` (`majikan`/`123456`, isi & kunci `SD-09`) → `/admin` (semak `SD-10` → jana & cetak **LAF `SD-08`** dan **DSI `SD-11`**).
+  - [ ] Sahkan kes khas: Laluan C (LAF terkunci sebelum `SD-09` dikunci), tiada tick organisasi (DSI disekat), 2 kaedah dipilih tetapi 1 ditamatkan, dan organisasi dikosongkan (medan disembunyikan pada DSI).
+
+---
+
+### 3. ⚠️ Pertimbangan / Risiko Teknikal
+
+1. **Had Sinkronisasi `localStorage` Antara `/majikan` dan `/admin`:**
+   - Di bawah domain/asal (*origin*) yang sama, `localStorage` tersinkronisasi secara automatik antara `/majikan` dan `/admin`. Namun, jika penguji membuka `/majikan` di pelayar berbeza atau mod *Incognito*, fungsi **Download JSON → Upload JSON** perlu disediakan di kedua-dua portal `/majikan` dan `/admin`.
+2. **Kerahsiaan Penilaian Bebas (Laluan C) pada UI `/majikan`:**
+   - Mengikut `SD-08` dan `SD-09`, penilai organisasi bagi Laluan C tidak boleh melihat keputusan LAF peserta sebelum penilaian `SD-09` dimuktamadkan. Oleh itu, UI `/majikan` mesti menyembunyikan sepenuhnya skor, `Petunjuk Angka`, dan keputusan LAF.
+3. **Ketepatan Pemetaan 10 Indikator `SD-09` ke 5 Dimensi SISPA:**
+   - Dalam `SD-09 V3.1`, item `01`–`10` dipetakan secara berpasangan kepada `SK`, `PS`, `IK`, `AF`, dan `SH` (merujuk semakan kod item seperti `PS01`/`PS02` di dalam PDF `SD-09`). Pemetaan tepat setiap nombor item `01/10` hingga `10/10` kepada kod dimensi akan disemak baris demi baris daripada `SD-09 V3.1` sebelum kod ditulis.
+
+---
+
+### 4. ❓ Soalan Penjelasan
+
+1. **Akses `SD-09` di `/admin`:** Adakah `/admin` hanya perlu **melihat status/keputusan `SD-09`** yang telah diisi dari `/majikan`, atau anda juga mahu `/admin` kekal mempunyai keupayaan mengisi/menyunting `SD-09` secara terus untuk tujuan ujian pantas?
+2. **Penyiaran Halaman Utama:** Adakah pautan ke `/majikan` perlu ditambah pada footer/navigasi halaman utama (`index.html` atau `/admin`), atau diakses terus melalui URL `/majikan` sahaja seperti `/admin`?
+
+---
+
+Apabila anda bersetuju dengan pelan ini dan bersedia untuk pelaksanaan kod, sila klik **'🚀 Laksana (Execute)'** atau taip **`/execute`**.
+
+---
+
+## 🗓️ Sesi Perbincangan: 2026-12-05 20:22:41
+
+### 💬 Keperluan / Idea Pengguna:
+Jawapan:
+1. /admin mengisi /majikan hanya melihat tanpa tahu pemilik hanya keputusan dan jawapan.
+2. Tidak perlu ada pautan rahsiakan mereka perlu tahu /admin atau /majikan
+
+### 📐 Analisis & Pelan Kerja AI:
+Terima kasih atas pengesahan tersebut. Perubahan peranan ini menjadikan pemisahan tanggungjawab antara **Team IFM (`/admin`)** dan **Majikan (`/majikan`)** lebih jelas dan terkawal dari segi privasi peserta.
+
+Berikut ialah pelan seni bina yang telah dikemas kini mengikut jawapan anda:
+
+---
+
+### 1. 💡 Penilaian Seni Bina & Cadangan Penyelesaian
+
+1. **`/admin` Sebagai Pusat Pengisian & Operasi Penuh (`SD-07` → `SD-11`):**
+   - [docs/admin/index.html](file:///home/maui/github/ifm-insan/docs/admin/index.html) dan [docs/js/admin.js](file:///home/maui/github/ifm-insan/docs/js/admin.js) menjadi satu-satunya portal yang **mengisi, menyunting, dan mengunci instrumen `SD-09 V3.1`** (menggantikan borang *placeholder* sedia ada), di samping mengurus `SD-07` (Penguncian Transaksi), `SD-08` (LAF), **`SD-10 V1.2`** (Analisis Perbandingan), dan **`SD-11 V1.1`** (Penjanaan & Cetakan DSI A4).
+   - Data penuh yang telah dikunci boleh dieksport sebagai JSON atau disinkronkan terus melalui `localStorage` ([mock-store.js](file:///home/maui/github/ifm-insan/docs/js/mock-store.js)).
+
+2. **`/majikan` Sebagai Portal Baca Sahaja & Tanpa Identiti Pemilik (`docs/majikan/index.html`):**
+   - **Akses Log Masuk:** Log masuk lalai **`majikan` / `123456`** (dengan lencana *"Mod Mockup"*).
+   - **Sifat Baca Sahaja (*Read-Only*):** Tiada sebarang fungsi pengisian, suntingan, atau penguncian data.
+   - **Penyahidentitian Pemilik (*Blinded View*):** Semua maklumat pengenalan peserta/pemilik (**Nama, No. IC/ID peribadi, e-mel, telefon, tarikh lahir, alamat**) disembunyikan sepenuhnya. Rekod hanya dikenal pasti melalui kod rujukan anonim (contohnya `Rekod #1`, `Kod Rujukan Penilaian`).
+   - **Skop Paparan Terhad:** Hanya memaparkan:
+     - **Jawapan `SD-09`:** Kaedah yang dijalankan (`M01`–`M04`), tarikh penilaian, dan jawapan 10 indikator (`YA` / `TIDAK` / `BD`).
+     - **Keputusan:** Ringkasan keputusan fungsi daripada matriks `SD-10` / `SD-11` (**Fungsi Dominan**, **Fungsi Sokongan**, **Fungsi yang Boleh Dibangunkan**, penerangan standard SISPA, dan status kelayakan DSI / notis `BD`).
+     - Data dalaman seperti `Petunjuk Angka`, skor mentah, peratusan, dan paparan LAF `SD-08` tidak didedahkan di `/majikan`.
+   - **Sinkronisasi Merentas Pelayar:** Menyediakan butang **Muat Naik JSON** (yang dieksport dari `/admin`) di `/majikan` sebagai sandaran jika `/majikan` dibuka pada pelayar atau mod *Incognito* berbeza.
+
+3. **Laluan Terus Tanpa Pautan Terbuka:**
+   - Tiada pautan ke `/admin` atau `/majikan` akan ditambah pada [index.html](file:///home/maui/github/ifm-insan/docs/index.html), [mula.html](file:///home/maui/github/ifm-insan/docs/mula.html), [konteks.html](file:///home/maui/github/ifm-insan/docs/konteks.html), mahupun pautan silang antara kedua-dua portal. Pengguna perlu menaip laluan `/admin` atau `/majikan` secara terus.
+
+---
+
+### 2. 📋 Pelan Tindakan Bertahap (Action Plan)
+
+- [ ] **Fasa 1 — Kemas Kini Storan Bersama & Enjin `SD-09` / `SD-10` / `SD-11`**
+  - [ ] Kemas kini [mock-store.js](file:///home/maui/github/ifm-insan/docs/js/mock-store.js) untuk struktur data penuh `SD-09 V3.1` (kaedah `M01`–`M04`, 10 indikator per kaedah dengan nilai `YA`/`TIDAK`/`BD`, status kaedah tidak diteruskan, tarikh penilaian wajib, organisasi pilihan, kunci `SD-09`), serta fungsi projeksi data anonim (*sanitized view*) untuk `/majikan`.
+  - [ ] Kemas kini [sispa-engine.js](file:///home/maui/github/ifm-insan/docs/js/sispa-engine.js) untuk pengiraan pasangan indikator `SD-09`, matriks perbandingan `SD-10 V1.2` (1 kaedah & 2 kaedah), semakan syarat kelayakan DSI (`>= 1` tick organisasi), dan klasifikasi 3 kategori `SD-11`.
+  - [ ] Kemas kini [dummy.json](file:///home/maui/github/ifm-insan/docs/admin/dummy.json) (dan *fallback* di [admin.js](file:///home/maui/github/ifm-insan/docs/js/admin.js)) dengan rekod sampel yang merangkumi penilaian `SD-09` lengkap serta kes pinggir (`BD`, tiada tick organisasi, 1 kaedah ditamatkan).
+
+- [ ] **Fasa 2 — Integrasi `SD-09 V3.1`, `SD-10` & `SD-11` (DSI) di `/admin`**
+  - [ ] Gantikan borang *placeholder* `SD-09` dalam [docs/admin/index.html](file:///home/maui/github/ifm-insan/docs/admin/index.html) dan [admin.js](file:///home/maui/github/ifm-insan/docs/js/admin.js) dengan borang rasmi `SD-09 V3.1` (`BM`, `EN`, `zh-Hans`) termasuk pemilihan 1–2 kaedah, simpan draf, tamatkan kaedah kedua, dan kunci `SD-09`.
+  - [ ] Tambah paparan **Analisis Perbandingan (`SD-10`)** untuk Team IFM serta pematuhan sekatan Laluan C (LAF terkunci sebelum `SD-09` dikunci).
+  - [ ] Bina templat paparan dan cetakan PDF A4 **Decision Support Instrument (`SD-11 V1.1`)** dalam 3 bahasa mengikut semua peraturan paparan & larangan Master PDF (organisasi disembunyikan jika kosong, tiada fungsi berulang, `"Tidak dikesan"` jika kosong, notis keterbatasan `BD`, tiada data larangan).
+
+- [ ] **Fasa 3 — Pembinaan Portal Baca Sahaja `/majikan`**
+  - [ ] Bina `docs/majikan/index.html` dan `docs/js/majikan.js` (berkongsi gaya dengan [style.css](file:///home/maui/github/ifm-insan/docs/css/style.css) / [admin.css](file:///home/maui/github/ifm-insan/docs/css/admin.css)) dengan log masuk lalai **`majikan` / `123456`**.
+  - [ ] Paparkan senarai rekod yang telah dinilai secara **tanpa identiti pemilik** (*read-only*), memaparkan **jawapan `SD-09`** dan **keputusan fungsi / status `SD-11`**, serta sokongan **Muat Naik JSON** untuk sinkronisasi manual.
+  - [ ] Pastikan tiada pautan ke `/admin` atau `/majikan` diletakkan di mana-mana halaman awam.
+
+- [ ] **Fasa 4 — Pengesahan Aliran End-to-End & Semakan Silang Master PDF**
+  - [ ] Uji aliran penuh: `/admin` (`admin`/`admin` — muat/isi peserta → pilih Laluan B/C → isi & kunci `SD-09` → semak `SD-10` → cetak LAF `SD-08` & DSI `SD-11`) → `/majikan` (`majikan`/`123456` — sahkan hanya jawapan & keputusan dipaparkan tanpa identiti pemilik).
+  - [ ] Sahkan pematuhan teks & logik dengan PDF `SD-09 V3.1`, `SD-10 V1.2`, `SD-11 V1.1`, dan `IFM_Master_Document_Register_FINAL.pdf`.
+
+---
+
+### 3. ⚠️ Pertimbangan / Risiko Teknikal
+
+1. **Kawalan Kebocoran Identiti Pemilik di `/majikan`:**
+   - Fungsi penapisan data di [mock-store.js](file:///home/maui/github/ifm-insan/docs/js/mock-store.js) perlu menghasilkan objek khusus (*read-only anonymized DTO*) untuk `/majikan` supaya medan seperti `nama`, `ic`, `emel`, `telefon`, `tarikhLahir`, `petunjukAngka`, dan `laf` tidak dirender langsung ke DOM `/majikan`.
+2. **Pemetaan Tepat 10 Indikator `SD-09 V3.1` ke 5 Dimensi SISPA:**
+   - Sebelum menulis kod enjin [sispa-engine.js](file:///home/maui/github/ifm-insan/docs/js/sispa-engine.js), pemetaan tepat nombor item `01/10`–`10/10` kepada `SK`, `IK`, `SH`, `PS`, dan `AF` akan disemak terus daripada dokumen `SD-09 V3.1` dan `SD-10 V1.2` di `docs/assets/`.
+3. **Sinkronisasi `localStorage` Merentas Pelayar:**
+   - Pada pelayar dan domain yang sama, perubahan di `/admin` akan terus kelihatan di `/majikan`. Untuk ujian pada pelayar berasingan, butang **Eksport JSON** di `/admin` dan **Muat Naik JSON** di `/majikan` memastikan aliran tetap berjalan lancar.
+
+---
+
+### 4. ❓ Soalan Penjelasan
+
+Semua keperluan kini jelas dan lengkap. Tiada soalan tambahan diperlukan sebelum pelaksanaan.
+
+Apabila anda bersedia untuk saya mula menjana dan mengemas kini kod mengikut pelan di atas, sila klik **'🚀 Laksana (Execute)'** atau taip **`/execute`**.
+
+---
+
+## 🗓️ Sesi Perbincangan: 2026-12-05 20:28:37
+
+### 💬 Keperluan / Idea Pengguna:
+/execute
+
+### 📐 Analisis & Pelan Kerja AI:
+Pelan ini telah dilaksanakan pada 2026-12-05 20:28:37
+
+---
+

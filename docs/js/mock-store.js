@@ -150,13 +150,25 @@
         confirmedBy: null
       },
       sd09: {
-        methods: [],
+        instrumentVersion: '3.1',
+        organisationName: '',
         evaluatorName: '',
-        notes: '',
+        evaluatorRole: '',
+        assessmentDate: '',
+        selectedMethods: [],
+        methodResponses: {},
+        earlyTermination: {
+          agreed: false,
+          agreedAt: null,
+          agreedBy: null,
+          excludedMethod: null
+        },
         locked: false,
-        lockedAt: null
+        lockedAt: null,
+        lockedBy: null
       },
-      lafViewedAt: null
+      lafViewedAt: null,
+      dsiViewedAt: null
     };
 
     record.participant = clone(participant);
@@ -271,8 +283,21 @@
     };
     // Reset route & SD-09 & LAF view for the new linked transaction
     newRecord.routeSelection = { confirmed: false, route: null, confirmedAt: null, confirmedBy: null };
-    newRecord.sd09 = { methods: [], evaluatorName: '', notes: '', locked: false, lockedAt: null };
+    newRecord.sd09 = {
+      instrumentVersion: '3.1',
+      organisationName: '',
+      evaluatorName: '',
+      evaluatorRole: '',
+      assessmentDate: '',
+      selectedMethods: [],
+      methodResponses: {},
+      earlyTermination: { agreed: false, agreedAt: null, agreedBy: null, excludedMethod: null },
+      locked: false,
+      lockedAt: null,
+      lockedBy: null
+    };
     newRecord.lafViewedAt = null;
+    newRecord.dsiViewedAt = null;
 
     records.unshift(newRecord);
     saveRecords(records);
@@ -328,10 +353,37 @@
     return { ok: true, record: clone(record) };
   }
 
+  function normalizeSd09(raw) {
+    var s = raw && typeof raw === 'object' ? clone(raw) : {};
+    var selected = Array.isArray(s.selectedMethods)
+      ? s.selectedMethods
+      : (Array.isArray(s.methods) ? s.methods : []);
+    return {
+      instrumentVersion: s.instrumentVersion || '3.1',
+      organisationName: (s.organisationName || '').trim(),
+      evaluatorName: (s.evaluatorName || '').trim(),
+      evaluatorRole: (s.evaluatorRole || '').trim(),
+      assessmentDate: (s.assessmentDate || '').trim(),
+      selectedMethods: selected.filter(function (m) {
+        return ['M01', 'M02', 'M03', 'M04'].indexOf(m) !== -1;
+      }).slice(0, 2),
+      methodResponses: s.methodResponses && typeof s.methodResponses === 'object' ? s.methodResponses : {},
+      earlyTermination: s.earlyTermination && typeof s.earlyTermination === 'object' ? s.earlyTermination : {
+        agreed: false,
+        agreedAt: null,
+        agreedBy: null,
+        excludedMethod: null
+      },
+      locked: Boolean(s.locked),
+      lockedAt: s.lockedAt || null,
+      lockedBy: s.lockedBy || null
+    };
+  }
+
   /**
-   * Save or lock SD-09 Employer Assessment (Placeholder for PDF 09).
+   * Save, complete method, terminate 2nd method, or lock SD-09 Employer Assessment (IFM-SD-09 V3.1).
    */
-  function saveSD09(recordId, sd09Data, lockNow, actor) {
+  function saveSD09(recordId, sd09Data, optionsOrLock, actor) {
     var records = getRecords();
     var idx = findRecordIndex(records, recordId);
     if (idx === -1) return { ok: false, error: 'Rekod tidak ditemui.' };
@@ -341,32 +393,210 @@
       return { ok: false, error: 'Penilaian SD-09 sudah dimuktamadkan dan dikunci.' };
     }
 
-    var methods = Array.isArray(sd09Data.methods) ? sd09Data.methods : [];
-    if (lockNow && (methods.length < 1 || methods.length > 2)) {
-      return { ok: false, error: 'Sila pilih minimum 1 dan maksimum 2 kaedah penilaian (SD-08).' };
+    var opts = typeof optionsOrLock === 'object' && optionsOrLock !== null
+      ? optionsOrLock
+      : { action: optionsOrLock ? 'LOCK_ALL' : 'SAVE_DRAFT' };
+    var action = opts.action || 'SAVE_DRAFT';
+    var ts = nowIso();
+    var nextSd09 = normalizeSd09(sd09Data);
+
+    if (action !== 'SAVE_DRAFT') {
+      if (!nextSd09.evaluatorName || !nextSd09.evaluatorRole || !nextSd09.assessmentDate) {
+        return { ok: false, error: 'Nama Penilai, Jawatan / Peranan Penilai, dan Tarikh Penilaian wajib diisi.' };
+      }
+      if (nextSd09.selectedMethods.length < 1 || nextSd09.selectedMethods.length > 2) {
+        return { ok: false, error: 'Sila pilih minimum 1 dan maksimum 2 kaedah penilaian (SD-09 V3.1).' };
+      }
     }
 
-    var ts = nowIso();
-    record.sd09 = {
-      methods: methods,
-      evaluatorName: (sd09Data.evaluatorName || '').trim(),
-      notes: (sd09Data.notes || '').trim(),
-      locked: Boolean(lockNow),
-      lockedAt: lockNow ? ts : null
-    };
+    if (action === 'COMPLETE_METHOD') {
+      var mCode = opts.methodCode;
+      if (!mCode || nextSd09.selectedMethods.indexOf(mCode) === -1) {
+        return { ok: false, error: 'Kaedah penilaian tidak sah.' };
+      }
+      var mObj = nextSd09.methodResponses[mCode] || {};
+      var ans = Array.isArray(mObj.answers) ? mObj.answers : [];
+      var allAnswered = ans.length === 10 && ans.every(function (v) {
+        return v === 'YES' || v === 'NO' || v === 'BD';
+      });
+      if (!allAnswered) {
+        return { ok: false, error: 'Semua 10 indikator wajib dijawab sebelum melengkapkan kaedah ini.' };
+      }
+      if (!mObj.confirmed) {
+        return { ok: false, error: 'Sila tandakan pengesahan penilai bagi kaedah ini.' };
+      }
+      nextSd09.methodResponses[mCode] = {
+        status: 'COMPLETED',
+        answers: ans.slice(0, 10),
+        confirmed: true,
+        completedAt: ts
+      };
+
+      // Auto-lock if only 1 method was selected, or if all selected methods are now COMPLETED
+      var allDone = nextSd09.selectedMethods.every(function (c) {
+        return nextSd09.methodResponses[c] && nextSd09.methodResponses[c].status === 'COMPLETED';
+      });
+      if (allDone && opts.autoLockIfComplete) {
+        nextSd09.locked = true;
+        nextSd09.lockedAt = ts;
+        nextSd09.lockedBy = actor || 'admin';
+      }
+    } else if (action === 'TERMINATE_ONE_METHOD') {
+      if (nextSd09.selectedMethods.length !== 2) {
+        return { ok: false, error: 'Penamatan satu kaedah hanya terpakai apabila 2 kaedah dipilih.' };
+      }
+      var completedCodes = nextSd09.selectedMethods.filter(function (c) {
+        return nextSd09.methodResponses[c] && nextSd09.methodResponses[c].status === 'COMPLETED';
+      });
+      if (completedCodes.length !== 1) {
+        return { ok: false, error: 'Sila lengkapkan tepat 1 kaedah sebelum menamatkan kaedah kedua.' };
+      }
+      if (!opts.agreed) {
+        return { ok: false, error: 'Persetujuan eksplisit penamatan mesti ditanda (SD-09 Seksyen C).' };
+      }
+      var excluded = nextSd09.selectedMethods.filter(function (c) { return c !== completedCodes[0]; })[0];
+      nextSd09.methodResponses[excluded] = {
+        status: 'NOT_CONTINUED',
+        answers: [],
+        confirmed: false,
+        completedAt: null
+      };
+      nextSd09.earlyTermination = {
+        agreed: true,
+        agreedAt: ts,
+        agreedBy: actor || 'admin',
+        excludedMethod: excluded
+      };
+      nextSd09.locked = true;
+      nextSd09.lockedAt = ts;
+      nextSd09.lockedBy = actor || 'admin';
+    } else if (action === 'LOCK_ALL') {
+      var continued = nextSd09.selectedMethods.filter(function (c) {
+        var r = nextSd09.methodResponses[c];
+        return !r || r.status !== 'NOT_CONTINUED';
+      });
+      if (continued.length < 1) {
+        return { ok: false, error: 'Sekurang-kurangnya satu kaedah mesti dilengkapkan.' };
+      }
+      for (var i = 0; i < continued.length; i++) {
+        var cCode = continued[i];
+        var rObj = nextSd09.methodResponses[cCode];
+        var ansArr = rObj && Array.isArray(rObj.answers) ? rObj.answers : [];
+        var valid = ansArr.length === 10 && ansArr.every(function (v) {
+          return v === 'YES' || v === 'NO' || v === 'BD';
+        });
+        if (!valid || !rObj.confirmed) {
+          return { ok: false, error: 'Kaedah ' + cCode + ' belum lengkap atau belum disahkan.' };
+        }
+        rObj.status = 'COMPLETED';
+        if (!rObj.completedAt) rObj.completedAt = ts;
+      }
+      nextSd09.locked = true;
+      nextSd09.lockedAt = ts;
+      nextSd09.lockedBy = actor || 'admin';
+    }
+
+    record.sd09 = nextSd09;
     record.updatedAt = ts;
 
     records[idx] = record;
     saveRecords(records);
     appendAudit(
-      lockNow ? 'SD09_LOCKED' : 'SD09_DRAFT_SAVED',
+      nextSd09.locked ? 'SD09_LOCKED' : (action === 'COMPLETE_METHOD' ? 'SD09_METHOD_COMPLETED' : 'SD09_DRAFT_SAVED'),
       record.recordId,
       record.participant.participantId,
       actor || 'admin',
-      'Kaedah: ' + (methods.join(', ') || '-')
+      'Kaedah: ' + (nextSd09.selectedMethods.join(', ') || '-') +
+        (nextSd09.earlyTermination && nextSd09.earlyTermination.agreed ? ' | Penamatan 1 kaedah: ' + nextSd09.earlyTermination.excludedMethod + ' tidak diteruskan' : '')
     );
 
     return { ok: true, record: clone(record) };
+  }
+
+  function markDsiViewed(recordId, actor) {
+    var records = getRecords();
+    var idx = findRecordIndex(records, recordId);
+    if (idx === -1) return null;
+
+    var record = records[idx];
+    if (!record.dsiViewedAt) {
+      record.dsiViewedAt = nowIso();
+      records[idx] = record;
+      saveRecords(records);
+    }
+    appendAudit(
+      'DSI_ACCESSED',
+      record.recordId,
+      record.participant.participantId,
+      actor || 'admin',
+      'Paparan / cetakan DSI (SD-11) dibuka'
+    );
+    return clone(record);
+  }
+
+  /**
+   * Read-only anonymized projection for /majikan portal.
+   * Strictly strips all participant PII, numericIndicators, tendency/context responses, and LAF.
+   */
+  function getAnonymizedRecordsForEmployer() {
+    if (!root.IFM_SISPA || typeof root.IFM_SISPA.evaluateComparison !== 'function') {
+      return [];
+    }
+    var records = getRecords();
+    var out = [];
+    var counter = 1;
+    for (var i = 0; i < records.length; i++) {
+      var rec = records[i];
+      if (!rec.sd09 || !rec.sd09.locked) continue;
+      var ev = root.IFM_SISPA.evaluateRecord(rec);
+      if (!ev.lafEligible) continue;
+      var route = rec.routeSelection && rec.routeSelection.confirmed ? rec.routeSelection.route : null;
+      if (route !== 'B' && route !== 'C') continue;
+
+      var dsi = root.IFM_SISPA.evaluateComparison(rec, ev);
+      var cleanMethods = {};
+      var selected = Array.isArray(rec.sd09.selectedMethods) ? rec.sd09.selectedMethods : [];
+      var srcResp = rec.sd09.methodResponses || {};
+      for (var m = 0; m < selected.length; m++) {
+        var code = selected[m];
+        var mr = srcResp[code] || {};
+        cleanMethods[code] = {
+          status: mr.status || 'IN_PROGRESS',
+          answers: Array.isArray(mr.answers) ? mr.answers.slice(0, 10) : [],
+          completedAt: mr.completedAt || null
+        };
+      }
+
+      out.push({
+        anonCode: 'PENILAIAN-' + String(counter).padStart(3, '0'),
+        route: route,
+        sd09: {
+          instrumentVersion: rec.sd09.instrumentVersion || '3.1',
+          organisationName: rec.sd09.organisationName || '',
+          assessmentDate: rec.sd09.assessmentDate || '',
+          selectedMethods: selected.slice(),
+          methodResponses: cleanMethods,
+          earlyTermination: rec.sd09.earlyTermination ? {
+            agreed: Boolean(rec.sd09.earlyTermination.agreed),
+            excludedMethod: rec.sd09.earlyTermination.excludedMethod || null
+          } : { agreed: false, excludedMethod: null },
+          locked: true,
+          lockedAt: rec.sd09.lockedAt || null
+        },
+        dsiSummary: {
+          statusCode: dsi.statusCode,
+          eligible: dsi.eligible,
+          continuedMethods: dsi.continuedMethods.slice(),
+          excludedMethod: dsi.excludedMethod,
+          hasBD: dsi.hasBD,
+          dominant: dsi.dominant.slice(),
+          supporting: dsi.supporting.slice(),
+          developable: dsi.developable.slice()
+        }
+      });
+      counter++;
+    }
+    return out;
   }
 
   function markLafViewed(recordId, actor) {
@@ -502,6 +732,8 @@
     confirmRoute: confirmRoute,
     saveSD09: saveSD09,
     markLafViewed: markLafViewed,
+    markDsiViewed: markDsiViewed,
+    getAnonymizedRecordsForEmployer: getAnonymizedRecordsForEmployer,
     exportRecordJson: exportRecordJson,
     exportAllJson: exportAllJson,
     importJsonData: importJsonData,

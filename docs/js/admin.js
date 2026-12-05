@@ -76,7 +76,22 @@
           lockedBy: 'Team Pengasas (Simulasi)'
         },
         routeSelection: { confirmed: true, route: 'C', confirmedAt: '2026-12-03T09:24:00.000Z', confirmedBy: 'admin' },
-        sd09: { methods: [], evaluatorName: '', notes: '', locked: false, lockedAt: null },
+        sd09: {
+          instrumentVersion: '3.1',
+          organisationName: 'ABC INDUSTRIES SDN. BHD.',
+          evaluatorName: 'En. Razak bin Othman',
+          evaluatorRole: 'Pengurus Sumber Manusia',
+          assessmentDate: '2026-12-03',
+          selectedMethods: ['M01', 'M04'],
+          methodResponses: {
+            M01: { status: 'COMPLETED', answers: ['YES', 'BD', 'YES', 'NO', 'YES', 'YES', 'YES', 'YES', 'NO', 'YES'], confirmed: true, completedAt: '2026-12-03T09:40:00.000Z' },
+            M04: { status: 'COMPLETED', answers: ['YES', 'BD', 'YES', 'NO', 'NO', 'YES', 'NO', 'YES', 'NO', 'YES'], confirmed: true, completedAt: '2026-12-03T09:50:00.000Z' }
+          },
+          earlyTermination: { agreed: false, agreedAt: null, agreedBy: null, excludedMethod: null },
+          locked: true,
+          lockedAt: '2026-12-03T09:52:00.000Z',
+          lockedBy: 'admin'
+        },
         lafViewedAt: null
       },
       {
@@ -146,13 +161,65 @@
           lockedBy: null
         },
         routeSelection: { confirmed: false, route: null, confirmedAt: null, confirmedBy: null },
-        sd09: { methods: [], evaluatorName: '', notes: '', locked: false, lockedAt: null },
+        sd09: { instrumentVersion: '3.1', organisationName: '', evaluatorName: '', evaluatorRole: '', assessmentDate: '', selectedMethods: [], methodResponses: {}, earlyTermination: { agreed: false, agreedAt: null, agreedBy: null, excludedMethod: null }, locked: false, lockedAt: null, lockedBy: null },
+        lafViewedAt: null
+      },
+      {
+        recordId: 'REC-DUMMY-005',
+        schemaVersion: '1.0-mockup',
+        createdAt: '2026-12-04T09:00:00.000Z',
+        updatedAt: '2026-12-04T09:45:00.000Z',
+        parentRecordId: null,
+        isReprocessed11A: false,
+        reprocessReason: null,
+        participant: {
+          participantId: 'IFM00005',
+          fullName: 'NURUL HUDA BINTI ZAINAL',
+          dob: '1993-08-11',
+          dobParts: { day: '11', month: '08', year: '1993' },
+          phoneCode: '+60',
+          phoneLocal: '135544332',
+          phone: '+60135544332',
+          email: 'nurul.dummy@example.com'
+        },
+        consent: { noticeVersion: '1.2', consented: true, timestamp: '2026-12-04T08:58:00.000Z', lang: 'ms' },
+        lang: 'ms',
+        tendencyResponses: ['YES', 'NO', 'YES', 'NO', 'NO', 'YES', 'NO', 'YES', 'NO', 'NO'],
+        contextResponses: ['A', 'A', 'D', 'B', 'A', 'D', 'B', 'A', 'E', 'B'],
+        responsesLocked: true,
+        responsesLockedAt: '2026-12-04T09:10:00.000Z',
+        numericIndicators: {
+          locked: true,
+          ticks: { SK: 1, IK: 1, SH: 0, PS: 0, AF: 0 },
+          formulaVersion: 'FPD-SIM-V1.0',
+          lockedAt: '2026-12-04T09:05:00.000Z',
+          lockedBy: 'Team Pengasas (Simulasi)'
+        },
+        routeSelection: { confirmed: true, route: 'B', confirmedAt: '2026-12-04T09:15:00.000Z', confirmedBy: 'admin' },
+        sd09: {
+          instrumentVersion: '3.1',
+          organisationName: '',
+          evaluatorName: 'Pn. Faridah',
+          evaluatorRole: 'Penyelia Operasi',
+          assessmentDate: '2026-12-04',
+          selectedMethods: ['M01', 'M02'],
+          methodResponses: {
+            M01: { status: 'COMPLETED', answers: ['NO', 'NO', 'NO', 'NO', 'NO', 'NO', 'NO', 'NO', 'NO', 'NO'], confirmed: true, completedAt: '2026-12-04T09:30:00.000Z' },
+            M02: { status: 'NOT_CONTINUED', answers: [], confirmed: false, completedAt: null }
+          },
+          earlyTermination: { agreed: true, agreedAt: '2026-12-04T09:45:00.000Z', agreedBy: 'admin', excludedMethod: 'M02' },
+          locked: true,
+          lockedAt: '2026-12-04T09:45:00.000Z',
+          lockedBy: 'admin'
+        },
         lafViewedAt: null
       }
     ]
   };
 
   var selectedRecordId = null;
+  var activeSd09Method = null;
+  var workingSd09 = null;
 
   function isLoggedIn() {
     try {
@@ -433,38 +500,378 @@
       routeBox.hidden = true;
     }
 
-    // SD-09 Placeholder
-    var sd09Box = document.getElementById('sd09-placeholder-box');
-    if (policy.sd09Allowed) {
-      sd09Box.hidden = false;
-      var sd09 = record.sd09 || {};
-      var methodCbs = document.querySelectorAll('.sd09-method-cb');
-      for (var m = 0; m < methodCbs.length; m++) {
-        methodCbs[m].checked = Array.isArray(sd09.methods) && sd09.methods.indexOf(methodCbs[m].value) !== -1;
-        methodCbs[m].disabled = Boolean(sd09.locked);
-      }
-      var evalInput = document.getElementById('sd09-evaluator');
-      var notesInput = document.getElementById('sd09-notes');
-      evalInput.value = sd09.evaluatorName || '';
-      notesInput.value = sd09.notes || '';
-      evalInput.disabled = Boolean(sd09.locked);
-      notesInput.disabled = Boolean(sd09.locked);
-      document.getElementById('btn-save-sd09-draft').disabled = Boolean(sd09.locked);
-      document.getElementById('btn-lock-sd09').disabled = Boolean(sd09.locked);
-      var sd09Msg = document.getElementById('sd09-locked-msg');
-      if (sd09.locked) {
-        sd09Msg.hidden = false;
-        sd09Msg.textContent = 'Penilaian SD-09 telah dimuktamadkan & dikunci pada ' + sd09.lockedAt + '. ' +
-          (policy.route === 'C' ? 'Paparan LAF kini dibuka untuk perbandingan.' : '');
-      } else {
-        sd09Msg.hidden = true;
-      }
-    } else {
+    // SD-09 V3.1 Module & SD-10 Comparison Matrix
+    renderSd09Module(record, ev, policy);
+    renderSd10Matrix(record, ev, policy);
+
+    // LAF & DSI Viewers
+    renderLafViewer(record, ev, policy);
+    renderDsiViewer(record, ev, policy);
+  }
+
+  function cloneSd09(raw) {
+    var s = raw && typeof raw === 'object' ? JSON.parse(JSON.stringify(raw)) : {};
+    return {
+      instrumentVersion: s.instrumentVersion || '3.1',
+      organisationName: s.organisationName || '',
+      evaluatorName: s.evaluatorName || '',
+      evaluatorRole: s.evaluatorRole || '',
+      assessmentDate: s.assessmentDate || '',
+      selectedMethods: Array.isArray(s.selectedMethods) ? s.selectedMethods.slice() : [],
+      methodResponses: s.methodResponses && typeof s.methodResponses === 'object' ? s.methodResponses : {},
+      earlyTermination: s.earlyTermination || { agreed: false, agreedAt: null, agreedBy: null, excludedMethod: null },
+      locked: Boolean(s.locked),
+      lockedAt: s.lockedAt || null,
+      lockedBy: s.lockedBy || null
+    };
+  }
+
+  function renderSd09Module(record, ev, policy) {
+    var sd09Box = document.getElementById('sd09-module-box');
+    if (!policy.sd09Allowed) {
       sd09Box.hidden = true;
+      workingSd09 = null;
+      activeSd09Method = null;
+      return;
     }
 
-    // LAF Viewer
-    renderLafViewer(record, ev, policy);
+    sd09Box.hidden = false;
+    workingSd09 = cloneSd09(record.sd09);
+
+    var lang = document.getElementById('sd09-lang-select').value || record.lang || 'ms';
+    var dict = (window.IFM_DSI_I18N[lang] || window.IFM_DSI_I18N.ms).sd09;
+    var isLocked = Boolean(workingSd09.locked);
+
+    document.getElementById('sd09-sec-a-title').textContent = dict.secA;
+    document.getElementById('sd09-lbl-org').textContent = dict.orgName;
+    document.getElementById('sd09-lbl-date').textContent = dict.assessmentDate;
+    document.getElementById('sd09-lbl-eval').textContent = dict.evaluatorName;
+    document.getElementById('sd09-lbl-role').textContent = dict.evaluatorRole;
+    document.getElementById('sd09-sec-b-title').textContent = dict.secB;
+    document.getElementById('sd09-sec-b-hint').textContent = dict.secBHint;
+
+    var orgEl = document.getElementById('sd09-org');
+    var dateEl = document.getElementById('sd09-date');
+    var evalEl = document.getElementById('sd09-evaluator');
+    var roleEl = document.getElementById('sd09-role');
+
+    orgEl.value = workingSd09.organisationName;
+    dateEl.value = workingSd09.assessmentDate;
+    evalEl.value = workingSd09.evaluatorName;
+    roleEl.value = workingSd09.evaluatorRole;
+
+    orgEl.disabled = isLocked;
+    dateEl.disabled = isLocked;
+    evalEl.disabled = isLocked;
+    roleEl.disabled = isLocked;
+
+    var methodCbs = document.querySelectorAll('.sd09-method-cb');
+    for (var m = 0; m < methodCbs.length; m++) {
+      var code = methodCbs[m].value;
+      methodCbs[m].checked = workingSd09.selectedMethods.indexOf(code) !== -1;
+      methodCbs[m].disabled = isLocked;
+      var lblSpan = document.querySelector('[data-method-label="' + code + '"]');
+      if (lblSpan) lblSpan.textContent = dict.methods[code] || code;
+    }
+
+    renderSd09IndicatorsArea(dict);
+
+    var sd09Msg = document.getElementById('sd09-locked-msg');
+    if (isLocked) {
+      sd09Msg.hidden = false;
+      sd09Msg.textContent = dict.statusLabels.LOCKED + ' (' + (workingSd09.lockedAt || '-') + '). ' +
+        (policy.route === 'C' ? 'Paparan LAF kini dibuka untuk perbandingan.' : '');
+    } else {
+      sd09Msg.hidden = true;
+    }
+  }
+
+  function renderSd09IndicatorsArea(dict) {
+    var wrap = document.getElementById('sd09-indicators-wrap');
+    var termBox = document.getElementById('sd09-terminate-box');
+    if (!workingSd09 || workingSd09.selectedMethods.length === 0) {
+      wrap.hidden = true;
+      termBox.hidden = true;
+      return;
+    }
+
+    wrap.hidden = false;
+    var selected = workingSd09.selectedMethods;
+    if (!activeSd09Method || selected.indexOf(activeSd09Method) === -1) {
+      activeSd09Method = selected[0];
+    }
+
+    var isGlobalLocked = Boolean(workingSd09.locked);
+    var tabsEl = document.getElementById('sd09-method-tabs');
+    var tabsHtml = '';
+    var completedCount = 0;
+
+    for (var i = 0; i < selected.length; i++) {
+      var mCode = selected[i];
+      var mr = workingSd09.methodResponses[mCode] || {};
+      var st = mr.status || 'IN_PROGRESS';
+      if (st === 'COMPLETED') completedCount++;
+      var badge = st === 'COMPLETED' ? ' ✓' : (st === 'NOT_CONTINUED' ? ' (Tidak Diteruskan)' : '');
+      tabsHtml += '<button type="button" class="sd09-method-tab' + (mCode === activeSd09Method ? ' is-active' : '') +
+        '" data-mcode="' + escapeHtml(mCode) + '">' + escapeHtml((dict.methods[mCode] || mCode) + badge) + '</button>';
+    }
+    tabsEl.innerHTML = tabsHtml;
+
+    var tabBtns = tabsEl.querySelectorAll('.sd09-method-tab');
+    for (var t = 0; t < tabBtns.length; t++) {
+      tabBtns[t].addEventListener('click', function () {
+        activeSd09Method = this.getAttribute('data-mcode');
+        var lang = document.getElementById('sd09-lang-select').value || 'ms';
+        var d = (window.IFM_DSI_I18N[lang] || window.IFM_DSI_I18N.ms).sd09;
+        renderSd09IndicatorsArea(d);
+      });
+    }
+
+    var activeResp = workingSd09.methodResponses[activeSd09Method] || { status: 'IN_PROGRESS', answers: [], confirmed: false };
+    var activeStatus = activeResp.status || 'IN_PROGRESS';
+    var isMethodLocked = isGlobalLocked || activeStatus === 'COMPLETED' || activeStatus === 'NOT_CONTINUED';
+
+    var statusEl = document.getElementById('sd09-active-method-status');
+    if (activeStatus === 'COMPLETED') {
+      statusEl.className = 'alert-box alert-success';
+      statusEl.textContent = (dict.methods[activeSd09Method] || activeSd09Method) + ' — ' + dict.statusLabels.LOCKED;
+    } else if (activeStatus === 'NOT_CONTINUED') {
+      statusEl.className = 'alert-box alert-warn';
+      statusEl.textContent = (dict.methods[activeSd09Method] || activeSd09Method) + ' — ' + dict.statusLabels.NOT_CONTINUED;
+    } else {
+      var comp = window.IFM_SISPA.computeSd09Method(activeResp.answers || []);
+      statusEl.className = 'alert-box alert-info';
+      statusEl.textContent = (dict.methods[activeSd09Method] || activeSd09Method) + ' — ' + comp.answeredCount + '/10';
+    }
+
+    var listEl = document.getElementById('sd09-indicator-list');
+    if (activeStatus === 'NOT_CONTINUED') {
+      listEl.innerHTML = '';
+      document.getElementById('sd09-method-confirm-wrap').hidden = true;
+    } else {
+      document.getElementById('sd09-method-confirm-wrap').hidden = false;
+      var ansArr = Array.isArray(activeResp.answers) ? activeResp.answers : [];
+      var rowsHtml = '';
+      for (var q = 0; q < 10; q++) {
+        var qNum = (q + 1 < 10 ? '0' : '') + (q + 1) + '/10';
+        var curVal = ansArr[q] || '';
+        rowsHtml += '<div class="sd09-indicator-row">' +
+          '<p class="sd09-indicator-q">' + qNum + ' — ' + escapeHtml(dict.indicators[q]) + '</p>' +
+          '<div class="sd09-indicator-opts">' +
+            '<label class="sd09-opt-pill"><input type="radio" name="sd09-q-' + q + '" value="YES"' + (curVal === 'YES' ? ' checked' : '') + (isMethodLocked ? ' disabled' : '') + '> ' + escapeHtml(dict.optYes) + '</label>' +
+            '<label class="sd09-opt-pill"><input type="radio" name="sd09-q-' + q + '" value="NO"' + (curVal === 'NO' ? ' checked' : '') + (isMethodLocked ? ' disabled' : '') + '> ' + escapeHtml(dict.optNo) + '</label>' +
+            '<label class="sd09-opt-pill"><input type="radio" name="sd09-q-' + q + '" value="BD"' + (curVal === 'BD' ? ' checked' : '') + (isMethodLocked ? ' disabled' : '') + '> ' + escapeHtml(dict.optBd) + '</label>' +
+          '</div>' +
+          '</div>';
+      }
+      listEl.innerHTML = rowsHtml;
+
+      var radios = listEl.querySelectorAll('input[type="radio"]');
+      for (var r = 0; r < radios.length; r++) {
+        radios[r].addEventListener('change', function () {
+          var qIdx = parseInt(this.name.replace('sd09-q-', ''), 10);
+          if (!workingSd09.methodResponses[activeSd09Method]) {
+            workingSd09.methodResponses[activeSd09Method] = { status: 'IN_PROGRESS', answers: new Array(10).fill(null), confirmed: false };
+          }
+          if (!Array.isArray(workingSd09.methodResponses[activeSd09Method].answers)) {
+            workingSd09.methodResponses[activeSd09Method].answers = new Array(10).fill(null);
+          }
+          workingSd09.methodResponses[activeSd09Method].answers[qIdx] = this.value;
+        });
+      }
+    }
+
+    var confirmCb = document.getElementById('sd09-method-confirm-cb');
+    confirmCb.checked = Boolean(activeResp.confirmed);
+    confirmCb.disabled = isMethodLocked;
+    document.getElementById('sd09-method-confirm-lbl').textContent = dict.confirmMethodLabel;
+
+    document.getElementById('btn-save-sd09-draft').disabled = isGlobalLocked;
+    document.getElementById('btn-complete-sd09-method').disabled = isMethodLocked;
+    document.getElementById('btn-lock-sd09').disabled = isGlobalLocked || completedCount === 0;
+
+    // Section C: Early Termination Consent (only if 2 methods selected, 1 completed, not yet locked)
+    if (!isGlobalLocked && selected.length === 2 && completedCount === 1) {
+      termBox.hidden = false;
+      document.getElementById('sd09-sec-c-title').textContent = dict.secCTitle;
+      document.getElementById('sd09-sec-c-desc').textContent = dict.secCDesc1 + ' ' + dict.secCDesc2;
+      document.getElementById('sd09-sec-c-agree').textContent = dict.secCAgree;
+      var agreeCb = document.getElementById('sd09-terminate-agree-cb');
+      agreeCb.checked = false;
+      document.getElementById('btn-terminate-sd09').disabled = true;
+    } else {
+      termBox.hidden = true;
+    }
+  }
+
+  function renderSd10Matrix(record, ev, policy) {
+    var box = document.getElementById('sd10-matrix-box');
+    if (!policy.sd09Allowed) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    var cmp = window.IFM_SISPA.evaluateComparison(record, ev);
+    var summaryEl = document.getElementById('sd10-status-summary');
+
+    var statusTextMap = {
+      DSI_ACCESS_CLOSED: 'Akses DSI ditutup.',
+      ASSESSMENT_INCOMPLETE: 'Penilaian belum lengkap — lengkapkan kaedah yang dipilih untuk menjana rumusan SD-10.',
+      AWAITING_CONFIRMATION: 'Menunggu pengesahan & penguncian (LOCK) SD-09.',
+      DSI_NOT_DETECTED: 'DAPATAN DSI TIDAK DAPAT DIKESAN — Penilaian sah & dikunci, tetapi tiada tick organisasi.',
+      DSI_READY: 'DSI LAYAK DIKELUARKAN — Sekurang-kurangnya satu tick organisasi dikesan.'
+    };
+    summaryEl.textContent = 'Status Operasi SD-10: ' + (statusTextMap[cmp.statusCode] || cmp.statusCode);
+
+    var tbody = document.getElementById('sd10-tbody');
+    var dims = window.IFM_SISPA.DIMENSIONS;
+    var lafMap = {};
+    for (var p = 0; p < ev.preliminary.length; p++) lafMap[ev.preliminary[p]] = 1;
+    for (var s = 0; s < ev.supporting.length; s++) lafMap[ev.supporting[s]] = 1;
+
+    var catLabel = {
+      DOMINANT: '<span class="badge badge-ready">Dominan</span>',
+      SUPPORTING: '<span class="badge badge-navy">Sokongan</span>',
+      DEVELOPABLE: '<span class="badge badge-gold">Boleh Dibangunkan</span>',
+      UNSUPPORTED: '<span style="color:var(--text-muted);">Belum disokong</span>',
+      INCOMPLETE_BD: '<span class="badge badge-pending">Belum lengkap dinilai</span>',
+      NONE: '<span style="color:var(--text-muted);">Tidak dipaparkan</span>'
+    };
+
+    var html = '';
+    for (var i = 0; i < dims.length; i++) {
+      var d = dims[i];
+      var det = cmp.dimensions && cmp.dimensions[d] ? cmp.dimensions[d] : null;
+      var lafBit = lafMap[d] ? 1 : 0;
+      var k1 = det ? det.k1 : '—';
+      var k2 = det && det.k2 !== null && det.k2 !== undefined ? det.k2 : '—';
+      var cat = det ? (catLabel[det.category] || det.category) : '—';
+      var had = det && det.limited ? '<span class="badge badge-pending">Terhad</span>' : '—';
+      html += '<tr>' +
+        '<td><strong>' + d + '</strong></td>' +
+        '<td>' + lafBit + '</td>' +
+        '<td>' + k1 + '</td>' +
+        '<td>' + k2 + '</td>' +
+        '<td>' + cat + '</td>' +
+        '<td>' + had + '</td>' +
+        '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function renderDsiViewer(record, ev, policy) {
+    var panel = document.getElementById('dsi-viewer-panel');
+    var blockedNotice = document.getElementById('dsi-blocked-notice');
+    var sheet = document.getElementById('dsi-sheet');
+    var printBtn = document.getElementById('btn-print-dsi');
+
+    if (!policy.sd09Allowed) {
+      panel.hidden = true;
+      return;
+    }
+
+    panel.hidden = false;
+    var cmp = window.IFM_SISPA.evaluateComparison(record, ev);
+    var lang = document.getElementById('dsi-lang-select').value || record.lang || 'ms';
+    var lafDict = window.IFM_LAF_I18N[lang] || window.IFM_LAF_I18N.ms;
+    var dsiDict = (window.IFM_DSI_I18N[lang] || window.IFM_DSI_I18N.ms).dsi;
+
+    if (!cmp.eligible) {
+      sheet.hidden = true;
+      printBtn.disabled = true;
+      blockedNotice.hidden = false;
+      if (cmp.statusCode === 'DSI_NOT_DETECTED') {
+        blockedNotice.className = 'dsi-status-card no-print';
+        blockedNotice.innerHTML = '<h3>' + escapeHtml(dsiDict.notDetectedTitle) + '</h3><p>' + escapeHtml(dsiDict.notDetectedBody) + '</p>';
+      } else if (cmp.statusCode === 'AWAITING_CONFIRMATION') {
+        blockedNotice.className = 'alert-box alert-warn no-print';
+        blockedNotice.textContent = dsiDict.statusAwaiting;
+      } else if (cmp.statusCode === 'ASSESSMENT_INCOMPLETE') {
+        blockedNotice.className = 'alert-box alert-info no-print';
+        blockedNotice.textContent = dsiDict.statusIncomplete;
+      } else {
+        blockedNotice.className = 'alert-box alert-error no-print';
+        blockedNotice.textContent = dsiDict.statusClosed;
+      }
+      return;
+    }
+
+    blockedNotice.hidden = true;
+    sheet.hidden = false;
+    printBtn.disabled = false;
+
+    document.getElementById('dsi-fw-name').textContent = dsiDict.frameworkHeader;
+    document.getElementById('dsi-fw-sub').textContent = dsiDict.frameworkSub;
+    document.getElementById('dsi-doc-title').textContent = dsiDict.docTitle;
+
+    var p = record.participant || {};
+    var sd09 = record.sd09 || {};
+    var sd09Dict = (window.IFM_DSI_I18N[lang] || window.IFM_DSI_I18N.ms).sd09;
+    var dateStr = formatReportDate(sd09.lockedAt || record.updatedAt, lang);
+    var methodNames = cmp.continuedMethods.map(function (c) { return sd09Dict.methods[c] || c; }).join(' • ');
+    var pathwayText = cmp.route === 'C' ? dsiDict.pathwayC : dsiDict.pathwayB;
+
+    var metaHtml = '<div><strong>' + escapeHtml(dsiDict.participantNameLabel) + ':</strong> ' + escapeHtml(p.fullName || '-') + '</div>';
+    if (sd09.organisationName && sd09.organisationName.trim()) {
+      metaHtml += '<div><strong>' + escapeHtml(dsiDict.orgNameLabel) + ':</strong> ' + escapeHtml(sd09.organisationName.trim()) + '</div>';
+    }
+    metaHtml += '<div>' + escapeHtml(dsiDict.participantIdLabel) + ': ' + escapeHtml(p.participantId || '-') + '  |  ' +
+      escapeHtml(dsiDict.reportDateLabel) + ': ' + escapeHtml(dateStr) + '</div>' +
+      '<div>' + escapeHtml(dsiDict.methodsLabel) + ' (' + cmp.continuedMethods.length + '): ' + escapeHtml(methodNames) + '</div>' +
+      '<div>' + escapeHtml(pathwayText) + '</div>';
+    document.getElementById('dsi-meta-row').innerHTML = metaHtml;
+
+    document.getElementById('dsi-dom-heading').textContent = dsiDict.categories.DOMINANT.heading;
+    document.getElementById('dsi-dom-def').textContent = dsiDict.categories.DOMINANT.def;
+    renderDsiDimensionCards('dsi-dom-list', cmp.dominant, lafDict, dsiDict.notDetected);
+
+    document.getElementById('dsi-sup-heading').textContent = dsiDict.categories.SUPPORTING.heading;
+    document.getElementById('dsi-sup-def').textContent = dsiDict.categories.SUPPORTING.def;
+    renderDsiDimensionCards('dsi-sup-list', cmp.supporting, lafDict, dsiDict.notDetected);
+
+    document.getElementById('dsi-dev-heading').textContent = dsiDict.categories.DEVELOPABLE.heading;
+    document.getElementById('dsi-dev-def').textContent = dsiDict.categories.DEVELOPABLE.def;
+    renderDsiDimensionCards('dsi-dev-list', cmp.developable, lafDict, dsiDict.notDetected);
+
+    var bdBox = document.getElementById('dsi-bd-notice');
+    if (cmp.hasBD) {
+      bdBox.hidden = false;
+      document.getElementById('dsi-bd-heading').textContent = dsiDict.bdNoticeHeading;
+      document.getElementById('dsi-bd-body').textContent = dsiDict.bdNoticeBody;
+    } else {
+      bdBox.hidden = true;
+    }
+
+    document.getElementById('dsi-usage-heading').textContent = dsiDict.usageHeading;
+    document.getElementById('dsi-usage-1').textContent = dsiDict.usagePara1;
+    document.getElementById('dsi-usage-2').textContent = dsiDict.usagePara2;
+
+    document.getElementById('dsi-motto-top').textContent = dsiDict.mottoTop;
+    document.getElementById('dsi-motto-bottom').textContent = dsiDict.mottoBottom;
+    document.getElementById('dsi-footer-meta').textContent = dsiDict.footerMeta;
+
+    if (!record.dsiViewedAt) {
+      window.IFM_MOCK_STORE.markDsiViewed(record.recordId, 'admin');
+    }
+  }
+
+  function renderDsiDimensionCards(containerId, dimCodes, lafDict, notDetectedText) {
+    var container = document.getElementById(containerId);
+    if (!dimCodes || dimCodes.length === 0) {
+      container.innerHTML = '<p class="laf-empty-val">' + escapeHtml(notDetectedText) + '</p>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < dimCodes.length; i++) {
+      var code = dimCodes[i];
+      var info = lafDict.dimensions[code];
+      if (!info) continue;
+      html += '<div class="laf-dim-item">' +
+        '<p class="laf-dim-title">' + escapeHtml(info.name) + '</p>' +
+        '<p class="laf-dim-desc">' + escapeHtml(info.desc) + '</p>' +
+        '</div>';
+    }
+    container.innerHTML = html;
   }
 
   function renderLafViewer(record, ev, policy) {
@@ -831,23 +1238,63 @@
       }
     });
 
-    // SD-09 Placeholder
-    function collectSd09Data() {
-      var methods = [];
-      var cbs = document.querySelectorAll('.sd09-method-cb');
-      for (var i = 0; i < cbs.length; i++) {
-        if (cbs[i].checked) methods.push(cbs[i].value);
+    // SD-09 V3.1 Handlers
+    function syncWorkingSd09Header() {
+      if (!workingSd09) return;
+      workingSd09.organisationName = document.getElementById('sd09-org').value;
+      workingSd09.assessmentDate = document.getElementById('sd09-date').value;
+      workingSd09.evaluatorName = document.getElementById('sd09-evaluator').value;
+      workingSd09.evaluatorRole = document.getElementById('sd09-role').value;
+      if (activeSd09Method && workingSd09.methodResponses[activeSd09Method]) {
+        workingSd09.methodResponses[activeSd09Method].confirmed = document.getElementById('sd09-method-confirm-cb').checked;
       }
-      return {
-        methods: methods,
-        evaluatorName: document.getElementById('sd09-evaluator').value,
-        notes: document.getElementById('sd09-notes').value
-      };
     }
 
+    document.getElementById('sd09-lang-select').addEventListener('change', function () {
+      if (selectedRecordId) renderDetailWorkspace();
+    });
+
+    var methodCbs = document.querySelectorAll('.sd09-method-cb');
+    for (var mc = 0; mc < methodCbs.length; mc++) {
+      methodCbs[mc].addEventListener('change', function () {
+        if (!workingSd09 || workingSd09.locked) return;
+        syncWorkingSd09Header();
+        var checked = [];
+        var allCbs = document.querySelectorAll('.sd09-method-cb');
+        for (var k = 0; k < allCbs.length; k++) {
+          if (allCbs[k].checked) checked.push(allCbs[k].value);
+        }
+        if (checked.length > 2) {
+          this.checked = false;
+          showToast('Maksimum 2 kaedah penilaian sahaja dibenarkan (SD-09 V3.1).', 'error');
+          return;
+        }
+        workingSd09.selectedMethods = checked;
+        if (checked.length > 0 && checked.indexOf(activeSd09Method) === -1) {
+          activeSd09Method = checked[0];
+        }
+        var lang = document.getElementById('sd09-lang-select').value || 'ms';
+        var dict = (window.IFM_DSI_I18N[lang] || window.IFM_DSI_I18N.ms).sd09;
+        renderSd09IndicatorsArea(dict);
+      });
+    }
+
+    document.getElementById('sd09-method-confirm-cb').addEventListener('change', function () {
+      if (!workingSd09 || !activeSd09Method) return;
+      if (!workingSd09.methodResponses[activeSd09Method]) {
+        workingSd09.methodResponses[activeSd09Method] = { status: 'IN_PROGRESS', answers: new Array(10).fill(null), confirmed: false };
+      }
+      workingSd09.methodResponses[activeSd09Method].confirmed = this.checked;
+    });
+
+    document.getElementById('sd09-terminate-agree-cb').addEventListener('change', function () {
+      document.getElementById('btn-terminate-sd09').disabled = !this.checked;
+    });
+
     document.getElementById('btn-save-sd09-draft').addEventListener('click', function () {
-      if (!selectedRecordId) return;
-      var res = window.IFM_MOCK_STORE.saveSD09(selectedRecordId, collectSd09Data(), false, 'admin');
+      if (!selectedRecordId || !workingSd09) return;
+      syncWorkingSd09Header();
+      var res = window.IFM_MOCK_STORE.saveSD09(selectedRecordId, workingSd09, { action: 'SAVE_DRAFT' }, 'admin');
       if (res.ok) {
         showToast('Draf penilaian SD-09 disimpan.');
         renderDashboard();
@@ -856,23 +1303,71 @@
       }
     });
 
-    document.getElementById('btn-lock-sd09').addEventListener('click', function () {
-      if (!selectedRecordId) return;
-      var res = window.IFM_MOCK_STORE.saveSD09(selectedRecordId, collectSd09Data(), true, 'admin');
+    document.getElementById('btn-complete-sd09-method').addEventListener('click', function () {
+      if (!selectedRecordId || !workingSd09 || !activeSd09Method) return;
+      syncWorkingSd09Header();
+      var res = window.IFM_MOCK_STORE.saveSD09(
+        selectedRecordId,
+        workingSd09,
+        { action: 'COMPLETE_METHOD', methodCode: activeSd09Method, autoLockIfComplete: false },
+        'admin'
+      );
       if (res.ok) {
-        showToast('Penilaian SD-09 dimuktamadkan & dikunci. (Laluan C kini dibuka untuk LAF)');
+        showToast('Kaedah ' + activeSd09Method + ' berjaya dilengkapkan.');
         renderDashboard();
       } else {
         showToast(res.error, 'error');
       }
     });
 
-    // LAF Language switch & Print
+    document.getElementById('btn-terminate-sd09').addEventListener('click', function () {
+      if (!selectedRecordId || !workingSd09) return;
+      syncWorkingSd09Header();
+      var agreed = document.getElementById('sd09-terminate-agree-cb').checked;
+      var res = window.IFM_MOCK_STORE.saveSD09(
+        selectedRecordId,
+        workingSd09,
+        { action: 'TERMINATE_ONE_METHOD', agreed: agreed },
+        'admin'
+      );
+      if (res.ok) {
+        showToast('Penilaian SD-09 ditamatkan & dikunci dengan 1 kaedah.');
+        renderDashboard();
+      } else {
+        showToast(res.error, 'error');
+      }
+    });
+
+    document.getElementById('btn-lock-sd09').addEventListener('click', function () {
+      if (!selectedRecordId || !workingSd09) return;
+      syncWorkingSd09Header();
+      var res = window.IFM_MOCK_STORE.saveSD09(selectedRecordId, workingSd09, { action: 'LOCK_ALL' }, 'admin');
+      if (res.ok) {
+        showToast('Penilaian SD-09 dimuktamadkan & dikunci. (Laluan C dibuka untuk LAF & DSI sedia dinilai)');
+        renderDashboard();
+      } else {
+        showToast(res.error, 'error');
+      }
+    });
+
+    // LAF & DSI Language switch & Print Isolation
     document.getElementById('laf-lang-select').addEventListener('change', function () {
       if (selectedRecordId) renderDetailWorkspace();
     });
 
+    document.getElementById('dsi-lang-select').addEventListener('change', function () {
+      if (selectedRecordId) renderDetailWorkspace();
+    });
+
     document.getElementById('btn-print-laf').addEventListener('click', function () {
+      document.body.classList.remove('print-target-dsi');
+      document.body.classList.add('print-target-laf');
+      window.print();
+    });
+
+    document.getElementById('btn-print-dsi').addEventListener('click', function () {
+      document.body.classList.remove('print-target-laf');
+      document.body.classList.add('print-target-dsi');
       window.print();
     });
 

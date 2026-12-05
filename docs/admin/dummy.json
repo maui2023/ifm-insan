@@ -113,11 +113,35 @@
         "confirmedBy": "admin"
       },
       "sd09": {
-        "methods": [],
-        "evaluatorName": "",
-        "notes": "",
-        "locked": false,
-        "lockedAt": null
+        "instrumentVersion": "3.1",
+        "organisationName": "ABC INDUSTRIES SDN. BHD.",
+        "evaluatorName": "En. Razak bin Othman",
+        "evaluatorRole": "Pengurus Sumber Manusia",
+        "assessmentDate": "2026-12-03",
+        "selectedMethods": ["M01", "M04"],
+        "methodResponses": {
+          "M01": {
+            "status": "COMPLETED",
+            "answers": ["YES", "BD", "YES", "NO", "YES", "YES", "YES", "YES", "NO", "YES"],
+            "confirmed": true,
+            "completedAt": "2026-12-03T09:40:00.000Z"
+          },
+          "M04": {
+            "status": "COMPLETED",
+            "answers": ["YES", "BD", "YES", "NO", "NO", "YES", "NO", "YES", "NO", "YES"],
+            "confirmed": true,
+            "completedAt": "2026-12-03T09:50:00.000Z"
+          }
+        },
+        "earlyTermination": {
+          "agreed": false,
+          "agreedAt": null,
+          "agreedBy": null,
+          "excludedMethod": null
+        },
+        "locked": true,
+        "lockedAt": "2026-12-03T09:52:00.000Z",
+        "lockedBy": "admin"
       },
       "lafViewedAt": null
     },
@@ -231,11 +255,103 @@
         "confirmedBy": null
       },
       "sd09": {
-        "methods": [],
+        "instrumentVersion": "3.1",
+        "organisationName": "",
         "evaluatorName": "",
-        "notes": "",
+        "evaluatorRole": "",
+        "assessmentDate": "",
+        "selectedMethods": [],
+        "methodResponses": {},
+        "earlyTermination": { "agreed": false, "agreedAt": null, "agreedBy": null, "excludedMethod": null },
         "locked": false,
-        "lockedAt": null
+        "lockedAt": null,
+        "lockedBy": null
+      },
+      "lafViewedAt": null
+    },
+    {
+      "recordId": "REC-DUMMY-005",
+      "schemaVersion": "1.0-mockup",
+      "createdAt": "2026-12-04T09:00:00.000Z",
+      "updatedAt": "2026-12-04T09:45:00.000Z",
+      "parentRecordId": null,
+      "isReprocessed11A": false,
+      "reprocessReason": null,
+      "participant": {
+        "participantId": "IFM00005",
+        "fullName": "NURUL HUDA BINTI ZAINAL",
+        "dob": "1993-08-11",
+        "dobParts": { "day": "11", "month": "08", "year": "1993" },
+        "phoneCode": "+60",
+        "phoneLocal": "135544332",
+        "phone": "+60135544332",
+        "email": "nurul.dummy@example.com"
+      },
+      "consent": {
+        "noticeVersion": "1.2",
+        "consented": true,
+        "timestamp": "2026-12-04T08:58:00.000Z",
+        "lang": "ms"
+      },
+      "lang": "ms",
+      "instrumentVersions": {
+        "notice": "1.2",
+        "dataAsas": "1.2",
+        "tendency": "6.1",
+        "context": "2.1",
+        "panduanTeam": "3.1",
+        "laf": "1.1",
+        "sd09": "3.1",
+        "sd10": "1.2",
+        "sd11": "1.1"
+      },
+      "tendencyResponses": ["YES", "NO", "YES", "NO", "NO", "YES", "NO", "YES", "NO", "NO"],
+      "contextResponses": ["A", "A", "D", "B", "A", "D", "B", "A", "E", "B"],
+      "responsesLocked": true,
+      "responsesLockedAt": "2026-12-04T09:10:00.000Z",
+      "numericIndicators": {
+        "locked": true,
+        "ticks": { "SK": 1, "IK": 1, "SH": 0, "PS": 0, "AF": 0 },
+        "formulaVersion": "FPD-SIM-V1.0",
+        "lockedAt": "2026-12-04T09:05:00.000Z",
+        "lockedBy": "Team Pengasas (Simulasi)"
+      },
+      "routeSelection": {
+        "confirmed": true,
+        "route": "B",
+        "confirmedAt": "2026-12-04T09:15:00.000Z",
+        "confirmedBy": "admin"
+      },
+      "sd09": {
+        "instrumentVersion": "3.1",
+        "organisationName": "",
+        "evaluatorName": "Pn. Faridah",
+        "evaluatorRole": "Penyelia Operasi",
+        "assessmentDate": "2026-12-04",
+        "selectedMethods": ["M01", "M02"],
+        "methodResponses": {
+          "M01": {
+            "status": "COMPLETED",
+            "answers": ["NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO", "NO"],
+            "confirmed": true,
+            "completedAt": "2026-12-04T09:30:00.000Z"
+          },
+          "M02": {
+            "status": "NOT_CONTINUED",
+            "answers": [],
+            "confirmed": false,
+            "completedAt": null
+          }
+        },
+        "earlyTermination": {
+          "agreed": true,
+          "agreedAt": "2026-12-04T09:45:00.000Z",
+          "agreedBy": "admin",
+          "excludedMethod": "M02"
+        },
+        "locked": true,
+        "lockedAt": "2026-12-04T09:45:00.000Z",
+        "lockedBy": "admin"
       },
       "lafViewedAt": null
     }

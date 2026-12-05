@@ -623,4 +623,122 @@
     top: 2mm;
     right: 6mm;
   }
+
+  /* Print isolation between LAF and DSI */
+  body.print-target-laf #dsi-viewer-panel {
+    display: none !important;
+  }
+
+  body.print-target-dsi #laf-viewer-panel {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   SD-09 Assessment Form & SD-11 DSI Sheet
+   ========================================================================== */
+.sd09-method-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sd09-method-tab {
+  padding: 7px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.sd09-method-tab.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.sd09-indicator-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sd09-indicator-row {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.sd09-indicator-q {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+
+.sd09-indicator-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sd09-opt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--bg-surface);
+}
+
+.sd09-opt-pill:has(input:checked) {
+  border-color: var(--navy);
+  background: #eff6ff;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.dsi-notice-box {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 4px;
+  padding: 7px 10px;
+  margin-top: 8px;
+  font-size: 8.6pt;
+  color: #78350f;
+}
+
+.dsi-notice-box strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.dsi-status-card {
+  background: #f8fafc;
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: center;
+}
+
+.dsi-status-card h3 {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+
+.dsi-status-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-body);
 }

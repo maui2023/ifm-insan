@@ -57,7 +57,7 @@
           <img src="../assets/logo-ifm.jpg" alt="Logo IFM">
           <div>
             <p class="admin-brand-title">Dashboard Admin &amp; Pengurusan IFM</p>
-            <p class="admin-brand-sub">Rujukan Operasi SD-07 V3.1 &amp; Laporan Awal Fungsi SD-08 V1.1</p>
+            <p class="admin-brand-sub">Operasi SD-07 V3.1 • LAF SD-08 V1.1 • Penilaian SD-09 V3.1 • Analisis SD-10 V1.2 • DSI SD-11 V1.1</p>
           </div>
         </div>
 
@@ -78,7 +78,7 @@
 
       <nav class="admin-tabs no-print" aria-label="Menu Dashboard">
         <button type="button" class="tab-btn is-active" data-tab="operations">Operasi &amp; Rekod Peserta</button>
-        <button type="button" class="tab-btn" data-tab="guide">Panduan Rujukan Team IFM (PDF 07 &amp; 08)</button>
+        <button type="button" class="tab-btn" data-tab="guide">Panduan Rujukan Team IFM (PDF 07–11)</button>
         <button type="button" class="tab-btn" data-tab="audit">Log Audit Simulasi</button>
       </nav>
 
@@ -269,45 +269,121 @@
               <div id="route-locked-summary" class="alert-box alert-info" style="margin-bottom:0;" hidden></div>
             </div>
 
-            <!-- Placeholder SD-09 (PDF 09) -->
-            <div id="sd09-placeholder-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
-              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);">4. Modul Penilaian Majikan &amp; Organisasi (SD-09 — Placeholder PDF 09)</h3>
-              <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 12px;">
-                Ruang sambungan siap sedia untuk spesifikasi rasmi <strong>PDF 09</strong>. Pilih minimum 1 dan maksimum 2 kaedah penilaian.
-                Bagi <strong>Laluan C</strong>, mengunci penilaian ini akan membuka kunci paparan LAF.
-              </p>
-
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:12px;">
-                <label style="background:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.86rem;">
-                  <input type="checkbox" class="sd09-method-cb" value="Temu Duga"> Temu Duga
-                </label>
-                <label style="background:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.86rem;">
-                  <input type="checkbox" class="sd09-method-cb" value="Semakan Rekod & Pengalaman"> Semakan Rekod &amp; Pengalaman
-                </label>
-                <label style="background:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.86rem;">
-                  <input type="checkbox" class="sd09-method-cb" value="Simulasi Tugasan"> Simulasi Tugasan
-                </label>
-                <label style="background:#fff;border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.86rem;">
-                  <input type="checkbox" class="sd09-method-cb" value="Pemerhatian Lapangan"> Pemerhatian Lapangan
-                </label>
-              </div>
-
-              <div class="subgrid-2">
-                <div class="form-field">
-                  <label for="sd09-evaluator">Nama Pegawai Penilai (Simulasi)</label>
-                  <input type="text" id="sd09-evaluator" placeholder="Contoh: En. Razak (Majikan)">
+            <!-- SD-09 V3.1 Employer & Organisational Assessment -->
+            <div id="sd09-module-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
+              <div class="panel-header" style="margin-bottom:10px;">
+                <div>
+                  <h3 style="margin:0 0 4px;font-size:0.98rem;color:var(--navy);">4. Instrumen Penilaian Majikan &amp; Organisasi (IFM-SD-09 V3.1)</h3>
+                  <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">
+                    Team IFM mengisi &amp; mengunci dapatan penilaian organisasi (1–2 kaedah, 10 indikator setiap kaedah). Portal <code>/majikan</code> hanya melihat jawapan &amp; keputusan tanpa identiti pemilik.
+                  </p>
                 </div>
-                <div class="form-field">
-                  <label for="sd09-notes">Catatan Pemerhatian Ringkas</label>
-                  <input type="text" id="sd09-notes" placeholder="Catatan penilaian majikan (placeholder PDF 09)">
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <label for="sd09-lang-select" style="font-size:0.82rem;font-weight:600;color:var(--navy);">Bahasa Borang:</label>
+                  <select id="sd09-lang-select" style="padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.84rem;">
+                    <option value="ms">BM</option>
+                    <option value="en">EN</option>
+                    <option value="zh-Hans">中文</option>
+                  </select>
                 </div>
               </div>
 
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="btn-save-sd09-draft" class="btn btn-secondary btn-sm">Simpan Draf SD-09</button>
-                <button type="button" id="btn-lock-sd09" class="btn btn-primary btn-sm">Muktamadkan &amp; Kunci Penilaian SD-09</button>
+              <!-- Section A: Assessment Info -->
+              <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px;">
+                <p id="sd09-sec-a-title" style="margin:0 0 10px;font-size:0.86rem;font-weight:700;color:var(--navy);">A. MAKLUMAT PENILAIAN</p>
+                <div class="subgrid-2">
+                  <div class="form-field" style="margin-bottom:10px;">
+                    <label id="sd09-lbl-org" for="sd09-org">Nama Organisasi (Pilihan)</label>
+                    <input type="text" id="sd09-org" placeholder="Kosongkan jika tiada (disembunyikan pada DSI)">
+                  </div>
+                  <div class="form-field" style="margin-bottom:10px;">
+                    <label id="sd09-lbl-date" for="sd09-date">Tarikh Penilaian (Wajib)</label>
+                    <input type="date" id="sd09-date">
+                  </div>
+                  <div class="form-field" style="margin-bottom:0;">
+                    <label id="sd09-lbl-eval" for="sd09-evaluator">Nama Penilai (Wajib)</label>
+                    <input type="text" id="sd09-evaluator" placeholder="Contoh: En. Razak bin Othman">
+                  </div>
+                  <div class="form-field" style="margin-bottom:0;">
+                    <label id="sd09-lbl-role" for="sd09-role">Jawatan / Peranan Penilai (Wajib)</label>
+                    <input type="text" id="sd09-role" placeholder="Contoh: Pengurus Sumber Manusia">
+                  </div>
+                </div>
               </div>
+
+              <!-- Section B: Method Selection -->
+              <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px;">
+                <p id="sd09-sec-b-title" style="margin:0 0 4px;font-size:0.86rem;font-weight:700;color:var(--navy);">B. PEMILIHAN KAEDAH PENILAIAN</p>
+                <p id="sd09-sec-b-hint" style="margin:0 0 10px;font-size:0.8rem;color:var(--text-muted);">Sila pilih minimum satu dan maksimum dua kaedah penilaian.</p>
+                <div id="sd09-methods-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
+                  <label style="background:var(--bg-surface);border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.85rem;cursor:pointer;">
+                    <input type="checkbox" class="sd09-method-cb" value="M01"> <span data-method-label="M01">Temu Duga</span>
+                  </label>
+                  <label style="background:var(--bg-surface);border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.85rem;cursor:pointer;">
+                    <input type="checkbox" class="sd09-method-cb" value="M02"> <span data-method-label="M02">Semakan Rekod &amp; Pengalaman</span>
+                  </label>
+                  <label style="background:var(--bg-surface);border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.85rem;cursor:pointer;">
+                    <input type="checkbox" class="sd09-method-cb" value="M03"> <span data-method-label="M03">Simulasi Tugasan</span>
+                  </label>
+                  <label style="background:var(--bg-surface);border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.85rem;cursor:pointer;">
+                    <input type="checkbox" class="sd09-method-cb" value="M04"> <span data-method-label="M04">Pemerhatian Lapangan</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Method Tabs & 10 Indicators -->
+              <div id="sd09-indicators-wrap" hidden>
+                <div id="sd09-method-tabs" class="sd09-method-tabs"></div>
+
+                <div id="sd09-active-method-status" class="alert-box alert-info" style="margin-bottom:10px;font-size:0.82rem;"></div>
+
+                <div id="sd09-indicator-list" class="sd09-indicator-list"></div>
+
+                <label id="sd09-method-confirm-wrap" style="display:flex;align-items:center;gap:8px;font-size:0.85rem;font-weight:600;margin-bottom:12px;cursor:pointer;">
+                  <input type="checkbox" id="sd09-method-confirm-cb">
+                  <span id="sd09-method-confirm-lbl">Saya mengesahkan bahawa jawapan diberikan berdasarkan penilaian yang telah dijalankan.</span>
+                </label>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <button type="button" id="btn-save-sd09-draft" class="btn btn-secondary btn-sm">Simpan Draf SD-09</button>
+                  <button type="button" id="btn-complete-sd09-method" class="btn btn-navy btn-sm" style="background:var(--navy);color:#fff;">Lengkapkan Kaedah Ini</button>
+                  <button type="button" id="btn-lock-sd09" class="btn btn-primary btn-sm">Muktamadkan &amp; Kunci Semua SD-09 (LOCK)</button>
+                </div>
+              </div>
+
+              <!-- Section C: Early Termination Consent (2 selected, 1 completed) -->
+              <div id="sd09-terminate-box" class="alert-box alert-warn" style="margin-top:10px;" hidden>
+                <p id="sd09-sec-c-title" style="margin:0 0 6px;font-weight:700;">C. PENGESAHAN PENAMATAN PENILAIAN</p>
+                <p id="sd09-sec-c-desc" style="margin:0 0 8px;font-size:0.84rem;"></p>
+                <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.84rem;font-weight:600;margin-bottom:10px;cursor:pointer;">
+                  <input type="checkbox" id="sd09-terminate-agree-cb" style="margin-top:3px;">
+                  <span id="sd09-sec-c-agree"></span>
+                </label>
+                <button type="button" id="btn-terminate-sd09" class="btn btn-primary btn-sm" disabled>SAHKAN &amp; KUNCI (1 KAEDAH)</button>
+              </div>
+
               <div id="sd09-locked-msg" class="alert-box alert-success" style="margin-top:10px;margin-bottom:0;" hidden></div>
+            </div>
+
+            <!-- SD-10 V1.2 Comparison Analysis (Internal Team IFM) -->
+            <div id="sd10-matrix-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
+              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);">5. Analisis Perbandingan LAF &amp; Penilaian Organisasi (IFM-SD-10 V1.2 — Dalaman Team IFM)</h3>
+              <p id="sd10-status-summary" style="font-size:0.83rem;color:var(--text-muted);margin:0 0 10px;"></p>
+              <div class="table-wrap">
+                <table class="data-table" style="background:#fff;">
+                  <thead>
+                    <tr>
+                      <th>SISPA</th>
+                      <th>LAF (0/1)</th>
+                      <th>Kaedah 1</th>
+                      <th>Kaedah 2</th>
+                      <th>Rumusan SD-10</th>
+                      <th>Had (BD)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sd10-tbody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
@@ -383,6 +459,86 @@
                   <span id="laf-motto-bottom"></span>
                 </div>
                 <div id="laf-footer-meta">IFM-SD-08 • Final V1.1 • Instrumen ujian rintis</div>
+              </footer>
+            </article>
+          </div>
+
+          <!-- DSI REPORT VIEWER & PRINT A4 (SD-11 V1.1) -->
+          <div id="dsi-viewer-panel" class="panel-card" style="margin-top:20px;" hidden>
+            <div class="laf-controls-bar no-print">
+              <div>
+                <h2 class="panel-title">Decision Support Instrument (DSI — IFM-SD-11 V1.1) — Format Rasmi A4</h2>
+                <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-muted);">
+                  Mematuhi peraturan paparan &amp; larangan SD-11 (organisasi disembunyikan jika kosong, tiada fungsi berulang, tiada skor/tick/Petunjuk Angka).
+                </p>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <label for="dsi-lang-select" style="font-size:0.84rem;font-weight:600;color:var(--navy);">Bahasa DSI:</label>
+                <select id="dsi-lang-select" style="padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:0.86rem;">
+                  <option value="ms">Bahasa Melayu (BM)</option>
+                  <option value="en">English (EN)</option>
+                  <option value="zh-Hans">中文（简体）</option>
+                </select>
+                <button type="button" id="btn-print-dsi" class="btn btn-primary btn-sm">Cetak / Simpan PDF DSI (A4)</button>
+              </div>
+            </div>
+
+            <div id="dsi-blocked-notice" class="no-print" hidden></div>
+
+            <article id="dsi-sheet" class="laf-sheet" hidden>
+              <div class="laf-mockup-stamp">MOCKUP / SIMULASI</div>
+
+              <div class="laf-top-brand">
+                <div class="laf-top-brand-left">
+                  <img src="../assets/logo-ifm.jpg" alt="Logo IFM">
+                  <div>
+                    <p class="laf-framework-name" id="dsi-fw-name">INSAN FUNCTIONAL MAPPING</p>
+                    <p class="laf-framework-sub" id="dsi-fw-sub">Applied &amp; Empirical Human Function Framework</p>
+                  </div>
+                </div>
+                <div style="text-align:right;font-size:8pt;color:var(--text-muted);">
+                  <strong>IFM-SD-11 | V1.1</strong>
+                </div>
+              </div>
+
+              <h1 class="laf-doc-title" id="dsi-doc-title">DECISION SUPPORT INSTRUMENT (DSI)</h1>
+              <div class="laf-meta-row" id="dsi-meta-row"></div>
+
+              <section class="laf-section-box">
+                <h2 class="laf-section-heading" id="dsi-dom-heading">FUNGSI DOMINAN</h2>
+                <p style="font-size:8.4pt;color:var(--text-muted);margin:0 0 6px;" id="dsi-dom-def"></p>
+                <div id="dsi-dom-list"></div>
+              </section>
+
+              <section class="laf-section-box">
+                <h2 class="laf-section-heading" id="dsi-sup-heading">FUNGSI SOKONGAN</h2>
+                <p style="font-size:8.4pt;color:var(--text-muted);margin:0 0 6px;" id="dsi-sup-def"></p>
+                <div id="dsi-sup-list"></div>
+              </section>
+
+              <section class="laf-section-box">
+                <h2 class="laf-section-heading" id="dsi-dev-heading">FUNGSI YANG BOLEH DIBANGUNKAN</h2>
+                <p style="font-size:8.4pt;color:var(--text-muted);margin:0 0 6px;" id="dsi-dev-def"></p>
+                <div id="dsi-dev-list"></div>
+              </section>
+
+              <div id="dsi-bd-notice" class="dsi-notice-box" hidden>
+                <strong id="dsi-bd-heading"></strong>
+                <span id="dsi-bd-body"></span>
+              </div>
+
+              <section class="laf-guideline-box">
+                <h2 class="laf-section-heading" id="dsi-usage-heading">PANDUAN PENGGUNAAN</h2>
+                <p id="dsi-usage-1"></p>
+                <p id="dsi-usage-2"></p>
+              </section>
+
+              <footer class="laf-footer">
+                <div>
+                  <span class="laf-motto" id="dsi-motto-top"></span> &bull;
+                  <span id="dsi-motto-bottom"></span>
+                </div>
+                <div id="dsi-footer-meta">IFM-SD-11 • Final V1.1 • Instrumen ujian rintis</div>
               </footer>
             </article>
           </div>
@@ -469,6 +625,17 @@
               <li><strong>Senarai Hitam LAF (PDF 08):</strong> Dilarang memaparkan organisasi, tarikh lahir, telefon, e-mel, tick, skor mentah, respons asal, Petunjuk Angka, formula FPD, Bakat, ranking, peratusan, carta radar, atau tafsiran AI bebas.</li>
             </ul>
           </div>
+
+          <div class="guide-block">
+            <h3>5. Penilaian Majikan (SD-09 V3.1), Analisis SD-10 V1.2 &amp; DSI (SD-11 V1.1)</h3>
+            <ul style="font-size:0.88rem;margin:0;padding-left:20px;line-height:1.7;">
+              <li><strong>SD-09 V3.1:</strong> Pilih 1 atau 2 daripada 4 kaedah standard (<code>M01</code> Temu Duga, <code>M02</code> Semakan Rekod &amp; Pengalaman, <code>M03</code> Simulasi Tugasan, <code>M04</code> Pemerhatian Lapangan). Setiap kaedah mengandungi 10 indikator (<code>YA</code>, <code>TIDAK</code>, <code>BELUM DAPAT DINILAI / BD</code>).</li>
+              <li><strong>Kiraan Pasangan SD-10:</strong> <code>YA + YA = 1</code>; <code>YA + TIDAK / TIDAK + TIDAK = 0</code>; ada <code>BD = BD</code> (bukan 0). Kaedah tidak diteruskan dikecualikan daripada penyebut.</li>
+              <li><strong>Kategori DSI:</strong> <code>2/2</code> (1 kaedah) atau <code>3/3</code> (2 kaedah) &rarr; <strong>Fungsi Dominan</strong>; <code>2/3</code> (2 kaedah) &rarr; <strong>Fungsi Sokongan</strong>; <code>1</code> (organisasi sahaja) &rarr; <strong>Fungsi yang Boleh Dibangunkan</strong>; <code>1</code> (LAF sahaja) &rarr; rekod dalaman sahaja.</li>
+              <li><strong>Syarat Pengeluaran DSI:</strong> Laluan B atau C, LAF sah, sekurang-kurangnya 1 kaedah lengkap &amp; dikunci, serta <strong>sekurang-kurangnya 1 tick organisasi</strong>. Jika tiada tick organisasi, paparkan <em>DAPATAN DSI TIDAK DAPAT DIKESAN</em> dan jangan keluarkan DSI.</li>
+              <li><strong>Portal <code>/majikan</code>:</strong> Akses baca sahaja yang menyembunyikan semua identiti pemilik dan LAF; hanya memaparkan jawapan SD-09 dan keputusan fungsi.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -502,6 +669,7 @@
   <script src="../js/sispa-engine.js"></script>
   <script src="../js/mock-store.js"></script>
   <script src="../js/laf-i18n.js"></script>
+  <script src="../js/dsi-i18n.js"></script>
   <script src="../js/admin.js"></script>
 </body>
 </html>
