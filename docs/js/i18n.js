@@ -1,6 +1,6 @@
 /**
  * Kamus terjemahan 3 bahasa bagi IFM — Insan Functional Mapping
- * Selaras dengan spesifikasi rasmi IFM-SD-02 (V1.2), IFM-SD-03 (V1.2),
+ * Selaras dengan spesifikasi rasmi IFM-SD-01 (V1.0), IFM-SD-02 (V1.2), IFM-SD-03 (V1.4),
  * IFM-SD-04 (V1.1), IFM-SD-05 (V6.1), dan IFM-SD-06 (V2.1)
  * Bahasa lalai (default): Bahasa Melayu ('ms')
  * Bahasa disokong: 'ms', 'en', 'zh-Hans'
@@ -41,6 +41,7 @@ window.IFM_I18N = {
 
     // Footer
     footerMeta: 'INSAN FUNCTIONAL MAPPING | Versi 1.2',
+    footerMetaV14: 'INSAN FUNCTIONAL MAPPING | Versi 1.4',
 
     // Halaman Notis Privasi Penuh (Draf Versi 1.2 sebelum pelancaran)
     privacyFullBack: 'Kembali ke Penerangan',
@@ -64,23 +65,23 @@ window.IFM_I18N = {
     privacySec5Body:
       'Anda berhak memohon akses, pembetulan atau menarik balik persetujuan pemprosesan data peribadi melalui saluran hubungan rasmi yang ditetapkan.',
 
-    // Muka 03: Data Asas / Pendaftaran Individu (IFM-SD-03 V1.2)
+    // Muka 03: Data Asas / Pendaftaran Individu (IFM-SD-03 V1.4)
     regEyebrow: 'MUKA 03 \u2022 DATA ASAS',
     regTitle: 'PENDAFTARAN INDIVIDU',
     regSubtitle: 'Sila pastikan maklumat yang diberikan adalah tepat.',
     regNameLabel: 'Nama Penuh *',
     regNamePlaceholder: 'Masukkan nama penuh anda',
-    regDobLabel: 'Tarikh Lahir *',
-    regDobDayPlaceholder: 'DD',
-    regDobMonthPlaceholder: 'MM',
-    regDobYearPlaceholder: 'YYYY',
+    regBirthYearLabel: 'Tahun Kelahiran *',
+    regBirthYearPlaceholder: 'YYYY',
+    regBirthYearHelp: 'Umur berdasarkan tahun kalendar.',
+    regAgeLabel: 'Umur (Automatik)',
     regPhoneLabel: 'Nombor Telefon *',
     regPhonePlaceholder: '12 345 6789',
     regEmailLabel: 'Alamat E-mel (Pilihan)',
     regEmailPlaceholder: 'nama@contoh.com',
     regRequiredNote: '* Maklumat Wajib',
     regErrName: 'Sila masukkan nama penuh yang sah.',
-    regErrDob: 'Sila masukkan tarikh lahir kalendar yang sah dan tidak melebihi hari ini.',
+    regErrBirthYear: 'Sila masukkan tahun kelahiran 4 digit yang sah dan tidak melebihi tahun semasa.',
     regErrPhone: 'Sila masukkan nombor telefon yang sah.',
     regErrEmail: 'Sila masukkan format alamat e-mel yang sah.',
 
@@ -306,6 +307,7 @@ window.IFM_I18N = {
     btnContinue: 'CONTINUE',
 
     footerMeta: 'INSAN FUNCTIONAL MAPPING | Version 1.2',
+    footerMetaV14: 'INSAN FUNCTIONAL MAPPING | Version 1.4',
 
     privacyFullBack: 'Back to Overview',
     privacyFullEyebrow: 'PRIVACY DOCUMENT \u2022 VERSION 1.2',
@@ -328,23 +330,23 @@ window.IFM_I18N = {
     privacySec5Body:
       'You have the right to request access, correction, or withdrawal of consent for personal data processing through the designated official contact channel.',
 
-    // Page 03: Individual Registration (IFM-SD-03 V1.2)
+    // Page 03: Individual Registration (IFM-SD-03 V1.4)
     regEyebrow: 'PAGE 03 \u2022 BASIC DATA',
     regTitle: 'INDIVIDUAL REGISTRATION',
     regSubtitle: 'Please ensure that the information provided is accurate.',
     regNameLabel: 'Full Name *',
     regNamePlaceholder: 'Enter your full name',
-    regDobLabel: 'Date of Birth *',
-    regDobDayPlaceholder: 'DD',
-    regDobMonthPlaceholder: 'MM',
-    regDobYearPlaceholder: 'YYYY',
+    regBirthYearLabel: 'Year of Birth *',
+    regBirthYearPlaceholder: 'YYYY',
+    regBirthYearHelp: 'Age is calculated by calendar year.',
+    regAgeLabel: 'Age (Automatic)',
     regPhoneLabel: 'Phone Number *',
     regPhonePlaceholder: '12 345 6789',
     regEmailLabel: 'Email Address (Optional)',
     regEmailPlaceholder: 'name@example.com',
     regRequiredNote: '* Required Information',
     regErrName: 'Please enter a valid full name.',
-    regErrDob: 'Please enter a valid calendar date of birth not in the future.',
+    regErrBirthYear: 'Please enter a valid 4-digit year of birth not exceeding the current year.',
     regErrPhone: 'Please enter a valid phone number.',
     regErrEmail: 'Please enter a valid email address format.',
 
@@ -568,6 +570,7 @@ window.IFM_I18N = {
     btnContinue: '继续',
 
     footerMeta: 'INSAN FUNCTIONAL MAPPING | 版本 1.2',
+    footerMetaV14: 'INSAN FUNCTIONAL MAPPING | 版本 1.4',
 
     privacyFullBack: '返回说明页',
     privacyFullEyebrow: '隐私文件 \u2022 版本 1.2',
@@ -590,23 +593,23 @@ window.IFM_I18N = {
     privacySec5Body:
       '您有权通过指定的正式联系渠道申请查阅、更正或撤回对个人资料处理的同意。',
 
-    // 第 03 页：个人登记 (IFM-SD-03 V1.2)
+    // 第 03 页：个人登记 (IFM-SD-03 V1.4)
     regEyebrow: '第 03 页 \u2022 基本资料',
     regTitle: '个人登记',
     regSubtitle: '请确保所提供的信息准确无误。',
     regNameLabel: '全名 *',
     regNamePlaceholder: '请输入您的全名',
-    regDobLabel: '出生日期 *',
-    regDobDayPlaceholder: 'DD',
-    regDobMonthPlaceholder: 'MM',
-    regDobYearPlaceholder: 'YYYY',
+    regBirthYearLabel: '出生年份 *',
+    regBirthYearPlaceholder: 'YYYY',
+    regBirthYearHelp: '年龄按公历年份计算。',
+    regAgeLabel: '年龄（自动计算）',
     regPhoneLabel: '电话号码 *',
     regPhonePlaceholder: '12 345 6789',
     regEmailLabel: '电子邮箱（选填）',
     regEmailPlaceholder: 'name@example.com',
     regRequiredNote: '* 必填信息',
     regErrName: '请输入有效的全名。',
-    regErrDob: '请输入有效的公历出生日期，且不可晚于今天。',
+    regErrBirthYear: '请输入有效的 4 位出生年份，且不可晚于当前年份。',
     regErrPhone: '请输入有效的电话号码。',
     regErrEmail: '请输入有效的电子邮箱格式。',
 

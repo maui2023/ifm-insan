@@ -41,134 +41,132 @@
   <main class="overview-main">
     <div class="overview-container">
       <p class="eyebrow" data-i18n="regEyebrow">MUKA 03 &bull; DATA ASAS</p>
-      <h1 class="hero-title" data-i18n="regTitle">PENDAFTARAN INDIVIDU</h1>
-      <p class="hero-lead" data-i18n="regSubtitle">
-        Sila pastikan maklumat yang diberikan adalah tepat.
-      </p>
 
-      <form id="registration-form" class="ifm-form" novalidate>
-        <div class="form-field">
-          <label for="reg-name" class="form-label" data-i18n="regNameLabel">Nama Penuh *</label>
-          <input
-            type="text"
-            id="reg-name"
-            name="fullName"
-            class="form-input"
-            autocomplete="name"
-            required
-            data-i18n-placeholder="regNamePlaceholder"
-            placeholder="Masukkan nama penuh anda"
+      <section class="form-card" aria-labelledby="reg-title">
+        <div class="form-card-logo-wrap">
+          <img
+            src="assets/logo-ifm.jpg"
+            alt="IFM — Insan Functional Mapping"
+            class="form-card-logo"
+            width="704"
+            height="386"
           >
-          <p id="err-name" class="field-error" role="alert" hidden></p>
         </div>
 
-        <div class="form-field">
-          <span id="dob-group-label" class="form-label" data-i18n="regDobLabel">Tarikh Lahir *</span>
-          <div class="dob-grid" role="group" aria-labelledby="dob-group-label">
+        <h1 id="reg-title" class="form-card-title" data-i18n="regTitle">PENDAFTARAN INDIVIDU</h1>
+        <p class="form-card-subtitle" data-i18n="regSubtitle">
+          Sila pastikan maklumat yang diberikan adalah tepat.
+        </p>
+
+        <form id="registration-form" class="ifm-form" novalidate>
+          <div class="form-field">
+            <label for="reg-name" class="form-label" data-i18n="regNameLabel">Nama Penuh *</label>
             <input
               type="text"
-              id="reg-dob-day"
-              name="dobDay"
-              class="form-input dob-input"
-              inputmode="numeric"
-              maxlength="2"
-              autocomplete="bday-day"
-              aria-label="Day / Hari"
-              data-i18n-placeholder="regDobDayPlaceholder"
-              placeholder="DD"
+              id="reg-name"
+              name="fullName"
+              class="form-input form-input--surface"
+              autocomplete="name"
               required
+              data-i18n-placeholder="regNamePlaceholder"
+              placeholder="Masukkan nama penuh anda"
             >
-            <span class="dob-sep" aria-hidden="true">/</span>
-            <input
-              type="text"
-              id="reg-dob-month"
-              name="dobMonth"
-              class="form-input dob-input"
-              inputmode="numeric"
-              maxlength="2"
-              autocomplete="bday-month"
-              aria-label="Month / Bulan"
-              data-i18n-placeholder="regDobMonthPlaceholder"
-              placeholder="MM"
-              required
-            >
-            <span class="dob-sep" aria-hidden="true">/</span>
-            <input
-              type="text"
-              id="reg-dob-year"
-              name="dobYear"
-              class="form-input dob-input dob-input--year"
-              inputmode="numeric"
-              maxlength="4"
-              autocomplete="bday-year"
-              aria-label="Year / Tahun"
-              data-i18n-placeholder="regDobYearPlaceholder"
-              placeholder="YYYY"
-              required
-            >
+            <p id="err-name" class="field-error" role="alert" hidden></p>
           </div>
-          <p id="err-dob" class="field-error" role="alert" hidden></p>
-        </div>
 
-        <div class="form-field">
-          <label for="reg-phone" class="form-label" data-i18n="regPhoneLabel">Nombor Telefon *</label>
-          <div class="phone-group">
-            <select id="reg-phone-code" name="phoneCode" class="form-input phone-code-select" aria-label="Country Code">
-              <option value="+60" selected>+60</option>
-              <option value="+65">+65</option>
-              <option value="+62">+62</option>
-              <option value="+673">+673</option>
-              <option value="+66">+66</option>
-              <option value="+86">+86</option>
-              <option value="+44">+44</option>
-              <option value="+1">+1</option>
-            </select>
-            <input
-              type="tel"
-              id="reg-phone"
-              name="phoneNumber"
-              class="form-input phone-number-input"
-              inputmode="tel"
-              autocomplete="tel-national"
-              required
-              data-i18n-placeholder="regPhonePlaceholder"
-              placeholder="12 345 6789"
-            >
+          <div class="form-field">
+            <div class="birth-age-grid">
+              <div class="birth-year-col">
+                <label for="reg-birth-year" class="form-label" data-i18n="regBirthYearLabel">Tahun Kelahiran *</label>
+                <input
+                  type="text"
+                  id="reg-birth-year"
+                  name="birthYear"
+                  class="form-input form-input--surface"
+                  inputmode="numeric"
+                  maxlength="4"
+                  autocomplete="bday-year"
+                  required
+                  data-i18n-placeholder="regBirthYearPlaceholder"
+                  placeholder="YYYY"
+                >
+                <p class="field-help" data-i18n="regBirthYearHelp">Umur berdasarkan tahun kalendar.</p>
+              </div>
+
+              <div class="age-col">
+                <label for="reg-age" class="form-label" data-i18n="regAgeLabel">Umur (Automatik)</label>
+                <output
+                  id="reg-age"
+                  name="age"
+                  for="reg-birth-year"
+                  class="age-display"
+                  aria-live="polite"
+                >&mdash;</output>
+              </div>
+            </div>
+            <p id="err-birth-year" class="field-error" role="alert" hidden></p>
           </div>
-          <p id="err-phone" class="field-error" role="alert" hidden></p>
-        </div>
 
-        <div class="form-field">
-          <label for="reg-email" class="form-label" data-i18n="regEmailLabel">Alamat E-mel (Pilihan)</label>
-          <input
-            type="email"
-            id="reg-email"
-            name="email"
-            class="form-input"
-            autocomplete="email"
-            data-i18n-placeholder="regEmailPlaceholder"
-            placeholder="nama@contoh.com"
-          >
-          <p id="err-email" class="field-error" role="alert" hidden></p>
-        </div>
+          <div class="form-field">
+            <label for="reg-phone" class="form-label" data-i18n="regPhoneLabel">Nombor Telefon *</label>
+            <div class="phone-group">
+              <select id="reg-phone-code" name="phoneCode" class="form-input phone-code-select" aria-label="Country Code">
+                <option value="+60" selected>+60</option>
+                <option value="+65">+65</option>
+                <option value="+62">+62</option>
+                <option value="+673">+673</option>
+                <option value="+66">+66</option>
+                <option value="+86">+86</option>
+                <option value="+44">+44</option>
+                <option value="+1">+1</option>
+              </select>
+              <input
+                type="tel"
+                id="reg-phone"
+                name="phoneNumber"
+                class="form-input form-input--surface phone-number-input"
+                inputmode="tel"
+                autocomplete="tel-national"
+                required
+                data-i18n-placeholder="regPhonePlaceholder"
+                placeholder="12 345 6789"
+              >
+            </div>
+            <p id="err-phone" class="field-error" role="alert" hidden></p>
+          </div>
 
-        <p class="required-note" data-i18n="regRequiredNote">* Maklumat Wajib</p>
+          <div class="form-field">
+            <label for="reg-email" class="form-label" data-i18n="regEmailLabel">Alamat E-mel (Pilihan)</label>
+            <input
+              type="email"
+              id="reg-email"
+              name="email"
+              class="form-input form-input--surface"
+              autocomplete="email"
+              data-i18n-placeholder="regEmailPlaceholder"
+              placeholder="nama@contoh.com"
+            >
+            <p id="err-email" class="field-error" role="alert" hidden></p>
+          </div>
 
-        <nav class="action-bar" aria-label="Navigasi Muka 03">
-          <a href="penerangan.html" id="start-back-overview" class="btn btn-secondary" data-i18n="btnBack">
-            KEMBALI
-          </a>
-          <button type="submit" id="btn-reg-continue" class="btn btn-primary" disabled data-i18n="btnContinue">
-            TERUSKAN
-          </button>
-        </nav>
-      </form>
+          <p class="required-note" data-i18n="regRequiredNote">* Maklumat Wajib</p>
+
+          <nav class="action-bar" aria-label="Navigasi Muka 03">
+            <a href="penerangan.html" id="start-back-overview" class="btn btn-secondary" data-i18n="btnBack">
+              KEMBALI
+            </a>
+            <button type="submit" id="btn-reg-continue" class="btn btn-primary" disabled data-i18n="btnContinue">
+              TERUSKAN
+            </button>
+          </nav>
+        </form>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer site-footer--compact">
     <div class="overview-container">
-      <p class="footer-meta" data-i18n="footerMeta">INSAN FUNCTIONAL MAPPING | Versi 1.2</p>
+      <p class="footer-meta" data-i18n="footerMetaV14">INSAN FUNCTIONAL MAPPING | Versi 1.4</p>
     </div>
   </footer>
 

@@ -103,8 +103,15 @@
       var raw = window.sessionStorage.getItem(STORAGE_PARTICIPANT_KEY);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
-      if (parsed && parsed.participantId && parsed.fullName && parsed.dob && parsed.phone) {
-        return parsed;
+      if (parsed && parsed.participantId && parsed.fullName && parsed.phone) {
+        if (parsed.birthYear && isValidBirthYear(String(parsed.birthYear))) {
+          return parsed;
+        }
+        if (parsed.dobParts && parsed.dobParts.year && isValidBirthYear(String(parsed.dobParts.year))) {
+          parsed.birthYear = String(parsed.dobParts.year);
+          parsed.age = calculateCalendarAge(parsed.birthYear);
+          return parsed;
+        }
       }
       return null;
     } catch (e) {
@@ -312,7 +319,7 @@
   }
 
   /* ========================================================================
-     Muka 03: Data Asas / Pendaftaran Individu (IFM-SD-03 V1.2)
+     Muka 03: Data Asas / Pendaftaran Individu (IFM-SD-03 V1.4)
      ======================================================================== */
   function generateParticipantId() {
     var now = new Date();
@@ -323,30 +330,20 @@
     return 'IFM-' + yyyy + mm + dd + '-' + rand;
   }
 
-  function isValidCalendarDate(dayStr, monthStr, yearStr) {
-    if (!/^\d{1,2}$/.test(dayStr) || !/^\d{1,2}$/.test(monthStr) || !/^\d{4}$/.test(yearStr)) {
+  function isValidBirthYear(yearStr) {
+    if (!/^\d{4}$/.test(yearStr)) {
       return false;
     }
-    var day = parseInt(dayStr, 10);
-    var month = parseInt(monthStr, 10);
     var year = parseInt(yearStr, 10);
+    var currentYear = new Date().getFullYear();
+    return year >= 1900 && year <= currentYear;
+  }
 
-    if (year < 1900 || month < 1 || month > 12 || day < 1 || day > 31) {
-      return false;
+  function calculateCalendarAge(yearStr) {
+    if (!isValidBirthYear(yearStr)) {
+      return null;
     }
-
-    var candidate = new Date(year, month - 1, day);
-    if (
-      candidate.getFullYear() !== year ||
-      candidate.getMonth() !== month - 1 ||
-      candidate.getDate() !== day
-    ) {
-      return false;
-    }
-
-    var today = new Date();
-    today.setHours(23, 59, 59, 999);
-    return candidate.getTime() <= today.getTime();
+    return new Date().getFullYear() - parseInt(yearStr, 10);
   }
 
   function isValidPhone(numberStr) {
@@ -368,28 +365,40 @@
 
     var form = document.getElementById('registration-form');
     var nameInput = document.getElementById('reg-name');
-    var dobDayInput = document.getElementById('reg-dob-day');
-    var dobMonthInput = document.getElementById('reg-dob-month');
-    var dobYearInput = document.getElementById('reg-dob-year');
+    var birthYearInput = document.getElementById('reg-birth-year');
+    var ageDisplay = document.getElementById('reg-age');
     var phoneCodeSelect = document.getElementById('reg-phone-code');
     var phoneInput = document.getElementById('reg-phone');
     var emailInput = document.getElementById('reg-email');
     var continueBtn = document.getElementById('btn-reg-continue');
 
     var errName = document.getElementById('err-name');
-    var errDob = document.getElementById('err-dob');
+    var errBirthYear = document.getElementById('err-birth-year');
     var errPhone = document.getElementById('err-phone');
     var errEmail = document.getElementById('err-email');
 
-    var touched = { name: false, dob: false, phone: false, email: false };
+    var touched = { name: false, birthYear: false, phone: false, email: false };
+
+    function updateAgeDisplay(yearVal) {
+      if (!ageDisplay) return null;
+      var age = calculateCalendarAge(yearVal);
+      if (age === null) {
+        ageDisplay.textContent = '\u2014';
+        ageDisplay.classList.remove('has-value');
+      } else {
+        ageDisplay.textContent = String(age);
+        ageDisplay.classList.add('has-value');
+      }
+      return age;
+    }
 
     var existing = getParticipantRecord();
     if (existing) {
       nameInput.value = existing.fullName || '';
-      if (existing.dobParts) {
-        dobDayInput.value = existing.dobParts.day || '';
-        dobMonthInput.value = existing.dobParts.month || '';
-        dobYearInput.value = existing.dobParts.year || '';
+      if (existing.birthYear) {
+        birthYearInput.value = String(existing.birthYear);
+      } else if (existing.dobParts && existing.dobParts.year) {
+        birthYearInput.value = String(existing.dobParts.year);
       }
       if (existing.phoneCode) phoneCodeSelect.value = existing.phoneCode;
       phoneInput.value = existing.phoneLocal || '';
@@ -414,10 +423,9 @@
       var nameVal = nameInput.value.trim();
       var nameOk = nameVal.length > 0;
 
-      var dayVal = dobDayInput.value.trim();
-      var monthVal = dobMonthInput.value.trim();
-      var yearVal = dobYearInput.value.trim();
-      var dobOk = isValidCalendarDate(dayVal, monthVal, yearVal);
+      var yearVal = birthYearInput.value.trim();
+      var birthYearOk = isValidBirthYear(yearVal);
+      updateAgeDisplay(yearVal);
 
       var phoneVal = phoneInput.value.trim();
       var phoneOk = isValidPhone(phoneVal);
@@ -426,11 +434,11 @@
       var emailOk = isValidEmail(emailVal);
 
       setError(errName, (forceShowErrors || touched.name) && !nameOk, dict.regErrName);
-      setError(errDob, (forceShowErrors || touched.dob) && !dobOk, dict.regErrDob);
+      setError(errBirthYear, (forceShowErrors || touched.birthYear) && !birthYearOk, dict.regErrBirthYear);
       setError(errPhone, (forceShowErrors || touched.phone) && !phoneOk, dict.regErrPhone);
       setError(errEmail, (forceShowErrors || touched.email) && !emailOk, dict.regErrEmail);
 
-      var allValid = consentOk && nameOk && dobOk && phoneOk && emailOk;
+      var allValid = consentOk && nameOk && birthYearOk && phoneOk && emailOk;
       continueBtn.disabled = !allValid;
       return allValid;
     }
@@ -444,12 +452,10 @@
       validateAll(false);
     });
 
-    [dobDayInput, dobMonthInput, dobYearInput].forEach(function (inp) {
-      inp.addEventListener('input', function () {
-        this.value = this.value.replace(/\D/g, '');
-        touched.dob = true;
-        validateAll(false);
-      });
+    birthYearInput.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 4);
+      touched.birthYear = true;
+      validateAll(false);
     });
 
     phoneInput.addEventListener('input', function () {
@@ -472,17 +478,17 @@
         return;
       }
 
-      var dayPadded = dobDayInput.value.trim().padStart(2, '0');
-      var monthPadded = dobMonthInput.value.trim().padStart(2, '0');
-      var yearVal = dobYearInput.value.trim();
+      var yearVal = birthYearInput.value.trim();
+      var computedAge = calculateCalendarAge(yearVal);
       var prev = getParticipantRecord();
       var participantId = (prev && prev.participantId) ? prev.participantId : generateParticipantId();
 
+      // Tiada penghantaran kepada Team FPD pada peringkat pendaftaran (IFM-SD-03 V1.4)
       saveParticipantRecord({
         participantId: participantId,
         fullName: nameInput.value.trim(),
-        dob: yearVal + '-' + monthPadded + '-' + dayPadded,
-        dobParts: { day: dayPadded, month: monthPadded, year: yearVal },
+        birthYear: yearVal,
+        age: computedAge,
         phoneCode: phoneCodeSelect.value,
         phoneLocal: phoneInput.value.trim(),
         phone: phoneCodeSelect.value + phoneInput.value.trim().replace(/[\s\-().]/g, ''),

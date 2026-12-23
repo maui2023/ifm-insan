@@ -231,6 +231,7 @@ select:focus-visible {
   top: 0;
   z-index: 20;
   background-color: var(--bg-page);
+  border-top: 4px solid var(--navy);
   border-bottom: 1px solid var(--border);
 }
 
@@ -582,10 +583,9 @@ select:focus-visible {
 .identity-box {
   padding: 18px 20px;
   margin-bottom: 24px;
-  background-color: var(--bg-surface);
+  background-color: #f1f5f9;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--navy);
-  border-radius: var(--radius);
+  border-radius: 10px;
 }
 
 .identity-title {
@@ -872,7 +872,7 @@ select:focus-visible {
 }
 
 .site-footer--compact {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--gold);
   padding: 20px 0;
 }
 
@@ -883,11 +883,59 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Muka 03: Data Asas / Pendaftaran Individu (IFM-SD-03)
+   Muka 03: Data Asas / Pendaftaran Individu (IFM-SD-03 V1.4)
    ========================================================================== */
 
+.form-card {
+  padding: 28px 20px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+}
+
+@media (min-width: 600px) {
+  .form-card {
+    padding: 36px 36px 32px;
+  }
+}
+
+.form-card-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.form-card-logo {
+  height: 44px;
+  width: auto;
+}
+
+.form-card-title {
+  margin: 0 0 8px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--navy);
+}
+
+@media (min-width: 600px) {
+  .form-card-title {
+    font-size: 1.5rem;
+  }
+}
+
+.form-card-subtitle {
+  margin: 0 0 24px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--text-muted);
+}
+
 .ifm-form {
-  margin-top: 24px;
+  margin-top: 8px;
 }
 
 .form-field {
@@ -913,11 +961,15 @@ select:focus-visible {
   font-family: inherit;
   font-size: 1rem;
   color: var(--text-heading);
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.form-input--surface {
+  background-color: #f1f5f9;
 }
 
 .form-input::placeholder {
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .form-input:hover {
@@ -926,8 +978,52 @@ select:focus-visible {
 
 .form-input:focus {
   outline: none;
+  background-color: var(--bg-page);
   border-color: var(--navy);
   box-shadow: 0 0 0 2px rgba(184, 155, 94, 0.35);
+}
+
+.birth-age-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 440px) {
+  .birth-age-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+.field-help {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.age-display {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background-color: #e2e8f0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  cursor: default;
+  user-select: none;
+}
+
+.age-display.has-value {
+  color: var(--navy);
 }
 
 .dob-grid {

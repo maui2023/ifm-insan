@@ -477,7 +477,7 @@
 
     // Team Pengasas Panel
     document.getElementById('tp-participant-id').textContent = p.participantId || '-';
-    document.getElementById('tp-dob').textContent = p.dob || '-';
+    document.getElementById('tp-dob').textContent = p.dob || (p.birthYear ? String(p.birthYear) + (typeof p.age === 'number' ? ' (' + p.age + ')' : '') : '-');
     var ni = record.numericIndicators || {};
     document.getElementById('tp-lock-status').textContent = ni.locked
       ? t('admin.tpLockedVal', { ver: ni.formulaVersion || '-', at: ni.lockedAt || '-' })
