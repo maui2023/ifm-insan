@@ -66,7 +66,7 @@
           <img src="../assets/logo-ifm.jpg" alt="Logo IFM">
           <div>
             <p class="admin-brand-title" data-i18n="admin.brandTitle">Dashboard Admin &amp; Pengurusan IFM</p>
-            <p class="admin-brand-sub" data-i18n="admin.brandSub">Operasi SD-06 V4.2 • LAF SD-07 V1.4 • Penilaian SD-08 V3.4 • Pemprosesan DSI SD-09 V1.4</p>
+            <p class="admin-brand-sub" data-i18n="admin.brandSub">SD-06 V4.2 • LAF SD-07 V1.4 • Penilaian SD-08 V3.4 • Pemprosesan SD-09 V1.4 • DSI SD-10 V1.3</p>
           </div>
         </div>
 
@@ -93,7 +93,7 @@
 
       <nav class="admin-tabs no-print" aria-label="Menu Dashboard">
         <button type="button" class="tab-btn is-active" data-tab="operations" data-i18n="admin.tabOperations">Operasi &amp; Rekod Peserta</button>
-        <button type="button" class="tab-btn" data-tab="guide" data-i18n="admin.tabGuide">Panduan Rujukan Team IFM (PDF 07–11)</button>
+        <button type="button" class="tab-btn" data-tab="guide" data-i18n="admin.tabGuide">Panduan Rujukan Team IFM (SD-01–SD-10)</button>
         <button type="button" class="tab-btn" data-tab="audit" data-i18n="admin.tabAudit">Log Audit Simulasi</button>
       </nav>
 
@@ -284,7 +284,7 @@
               <div id="route-locked-summary" class="alert-box alert-info" style="margin-bottom:0;" hidden></div>
             </div>
 
-            <!-- SD-09 V3.1 Employer & Organisational Assessment -->
+            <!-- SD-08 FINAL V3.4 Employer & Organisational Assessment -->
             <div id="sd09-module-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
               <div class="panel-header" style="margin-bottom:10px;">
                 <div>
@@ -486,13 +486,13 @@
             </article>
           </div>
 
-          <!-- DSI REPORT VIEWER & PRINT A4 (SD-11 V1.1) -->
+          <!-- DSI REPORT VIEWER & PRINT A4 (SD-10 V1.3) -->
           <div id="dsi-viewer-panel" class="panel-card" style="margin-top:20px;" hidden>
             <div class="laf-controls-bar no-print">
               <div>
-                <h2 class="panel-title" data-i18n="admin.dsiPanelTitle">Decision Support Instrument (DSI — IFM-SD-09 V1.4) — Format Rasmi A4</h2>
+                <h2 class="panel-title" data-i18n="admin.dsiPanelTitle">Decision Support Instrument (DSI — IFM-SD-10 V1.3) — Format Rasmi A4</h2>
                 <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-muted);" data-i18n="admin.dsiPanelSub">
-                  Mematuhi peraturan paparan &amp; larangan SD-11 (organisasi disembunyikan jika kosong, tiada fungsi berulang, tiada skor/tick/Petunjuk Angka).
+                  Mematuhi peraturan paparan &amp; larangan SD-10 V1.3 (2 kategori fungsi, organisasi disembunyikan jika kosong, tiada fungsi berulang, tiada skor/tick/formula).
                 </p>
               </div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -520,11 +520,11 @@
                   </div>
                 </div>
                 <div style="text-align:right;font-size:8pt;color:var(--text-muted);">
-                  <strong>IFM-SD-09 | V1.4</strong>
+                  <strong>IFM-SD-10 | V1.3</strong>
                 </div>
               </div>
 
-              <h1 class="laf-doc-title" id="dsi-doc-title">DECISION SUPPORT INSTRUMENT (DSI)</h1>
+              <h1 class="laf-doc-title" id="dsi-doc-title">DECISION SUPPORT INSTRUMENT</h1>
               <div class="laf-meta-row" id="dsi-meta-row"></div>
 
               <section class="laf-section-box">
@@ -539,12 +539,6 @@
                 <div id="dsi-sup-list"></div>
               </section>
 
-              <section class="laf-section-box">
-                <h2 class="laf-section-heading" id="dsi-dev-heading">FUNGSI YANG BOLEH DIBANGUNKAN</h2>
-                <p style="font-size:8.4pt;color:var(--text-muted);margin:0 0 6px;" id="dsi-dev-def"></p>
-                <div id="dsi-dev-list"></div>
-              </section>
-
               <div id="dsi-bd-notice" class="dsi-notice-box" hidden>
                 <strong id="dsi-bd-heading"></strong>
                 <span id="dsi-bd-body"></span>
@@ -556,12 +550,17 @@
                 <p id="dsi-usage-2"></p>
               </section>
 
+              <section class="laf-guideline-box">
+                <h2 class="laf-section-heading" id="dsi-plus-heading">PERMOHONAN DSI PLUS</h2>
+                <p id="dsi-plus-body"></p>
+              </section>
+
               <footer class="laf-footer">
                 <div>
                   <span class="laf-motto" id="dsi-motto-top"></span> &bull;
                   <span id="dsi-motto-bottom"></span>
                 </div>
-                <div id="dsi-footer-meta">IFM-SD-09 • V1.4 • Instrumen ujian rintis</div>
+                <div id="dsi-footer-meta">IFM-SD-10 • V1.3 • Instrumen ujian rintis</div>
               </footer>
             </article>
           </div>

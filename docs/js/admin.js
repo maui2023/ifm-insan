@@ -563,7 +563,7 @@
       routeBox.hidden = true;
     }
 
-    // SD-09 V3.1 Module & SD-10 Comparison Matrix
+    // SD-08 FINAL V3.4 Module & Comparative Matrix (SD-09 V1.4)
     renderSd09Module(record, ev, policy);
     renderSd10Matrix(record, ev, policy);
 
@@ -897,13 +897,14 @@
     document.getElementById('dsi-dom-def').textContent = dsiDict.categories.DOMINANT.def;
     renderDsiDimensionCards('dsi-dom-list', cmp.dominant, lafDict, dsiDict.notDetected);
 
+    // SD-10 V1.3 uses strictly 2 categories: DOMINANT & SUPPORTING (fixed SISPA order, no duplicates)
+    var mergedSupporting = window.IFM_SISPA.DIMENSIONS.filter(function (dim) {
+      return cmp.dominant.indexOf(dim) === -1 &&
+        (cmp.supporting.indexOf(dim) !== -1 || (cmp.developable && cmp.developable.indexOf(dim) !== -1));
+    });
     document.getElementById('dsi-sup-heading').textContent = dsiDict.categories.SUPPORTING.heading;
     document.getElementById('dsi-sup-def').textContent = dsiDict.categories.SUPPORTING.def;
-    renderDsiDimensionCards('dsi-sup-list', cmp.supporting, lafDict, dsiDict.notDetected);
-
-    document.getElementById('dsi-dev-heading').textContent = dsiDict.categories.DEVELOPABLE.heading;
-    document.getElementById('dsi-dev-def').textContent = dsiDict.categories.DEVELOPABLE.def;
-    renderDsiDimensionCards('dsi-dev-list', cmp.developable, lafDict, dsiDict.notDetected);
+    renderDsiDimensionCards('dsi-sup-list', mergedSupporting, lafDict, dsiDict.notDetected);
 
     var bdBox = document.getElementById('dsi-bd-notice');
     if (cmp.hasBD) {
@@ -917,6 +918,13 @@
     document.getElementById('dsi-usage-heading').textContent = dsiDict.usageHeading;
     document.getElementById('dsi-usage-1').textContent = dsiDict.usagePara1;
     document.getElementById('dsi-usage-2').textContent = dsiDict.usagePara2;
+
+    var plusHeading = document.getElementById('dsi-plus-heading');
+    var plusBody = document.getElementById('dsi-plus-body');
+    if (plusHeading && plusBody) {
+      plusHeading.textContent = dsiDict.dsiPlusHeading;
+      plusBody.textContent = dsiDict.dsiPlusBody;
+    }
 
     document.getElementById('dsi-motto-top').textContent = dsiDict.mottoTop;
     document.getElementById('dsi-motto-bottom').textContent = dsiDict.mottoBottom;
@@ -1320,7 +1328,7 @@
       }
     });
 
-    // SD-09 V3.1 Handlers
+    // SD-08 FINAL V3.4 Handlers
     function syncWorkingSd09Header() {
       if (!workingSd09) return;
       workingSd09.organisationName = document.getElementById('sd09-org').value;

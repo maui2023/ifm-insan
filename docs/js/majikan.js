@@ -202,10 +202,15 @@
         '<p>' + escapeHtml(dsiDict.notDetectedBody) + '</p>' +
         '</div>';
     } else {
+      // SD-10 V1.3: strictly 2 categories (DOMINANT & SUPPORTING) in fixed SISPA order
+      var dimsOrder = window.IFM_SISPA ? window.IFM_SISPA.DIMENSIONS : ['SK', 'IK', 'SH', 'PS', 'AF'];
+      var mergedSupporting = dimsOrder.filter(function (dim) {
+        return dsi.dominant.indexOf(dim) === -1 &&
+          (dsi.supporting.indexOf(dim) !== -1 || (dsi.developable && dsi.developable.indexOf(dim) !== -1));
+      });
       var html = '';
       html += renderCategoryBlock(dsiDict.categories.DOMINANT.heading, dsiDict.categories.DOMINANT.def, dsi.dominant, lafDict, dsiDict.notDetected);
-      html += renderCategoryBlock(dsiDict.categories.SUPPORTING.heading, dsiDict.categories.SUPPORTING.def, dsi.supporting, lafDict, dsiDict.notDetected);
-      html += renderCategoryBlock(dsiDict.categories.DEVELOPABLE.heading, dsiDict.categories.DEVELOPABLE.def, dsi.developable, lafDict, dsiDict.notDetected);
+      html += renderCategoryBlock(dsiDict.categories.SUPPORTING.heading, dsiDict.categories.SUPPORTING.def, mergedSupporting, lafDict, dsiDict.notDetected);
       if (dsi.hasBD) {
         html += '<div class="dsi-notice-box">' +
           '<strong>' + escapeHtml(dsiDict.bdNoticeHeading) + '</strong>' +
@@ -216,6 +221,10 @@
         '<h4 class="laf-section-heading">' + escapeHtml(dsiDict.usageHeading) + '</h4>' +
         '<p>' + escapeHtml(dsiDict.usagePara1) + '</p>' +
         '<p>' + escapeHtml(dsiDict.usagePara2) + '</p>' +
+        '</div>' +
+        '<div class="laf-guideline-box" style="margin-top:10px;">' +
+        '<h4 class="laf-section-heading">' + escapeHtml(dsiDict.dsiPlusHeading) + '</h4>' +
+        '<p>' + escapeHtml(dsiDict.dsiPlusBody) + '</p>' +
         '</div>';
       decBox.innerHTML = html;
     }

@@ -4,7 +4,8 @@
   /**
    * Approved Standard Trilingual Texts for:
    * - IFM-SD-08 FINAL V3.4 (Employer & Organisational Assessment)
-   * - IFM-SD-09 V1.4 (DSI Processing Guide & Output)
+   * - IFM-SD-09 V1.4 (DSI Processing Guide)
+   * - IFM-SD-10 V1.3 (Decision Support Instrument / DSI)
    */
   root.IFM_DSI_I18N = {
     ms: {
@@ -65,7 +66,7 @@
       dsi: {
         frameworkHeader: 'INSAN FUNCTIONAL MAPPING',
         frameworkSub: 'Applied & Empirical Human Function Framework',
-        docTitle: 'DECISION SUPPORT INSTRUMENT (DSI)',
+        docTitle: 'DECISION SUPPORT INSTRUMENT',
         participantNameLabel: 'Nama peserta',
         orgNameLabel: 'Nama organisasi',
         participantIdLabel: 'ID peserta',
@@ -76,31 +77,31 @@
         categories: {
           DOMINANT: {
             heading: 'FUNGSI DOMINAN',
-            def: 'Fungsi yang menunjukkan persamaan antara semua sumber perbandingan yang digunakan.'
+            def: 'Fungsi yang menunjukkan sokongan paling kukuh berdasarkan sumber perbandingan yang digunakan.'
           },
           SUPPORTING: {
             heading: 'FUNGSI SOKONGAN',
-            def: 'Fungsi yang mendapat sokongan daripada lebih daripada satu sumber perbandingan.'
-          },
-          DEVELOPABLE: {
-            heading: 'FUNGSI YANG BOLEH DIBANGUNKAN',
-            def: 'Fungsi yang mendapat petunjuk daripada satu sumber penilaian organisasi sahaja dan boleh diterokai melalui pembangunan lanjut.'
+            def: 'Fungsi tambahan yang dikenal pasti berdasarkan dapatan daripada sumber perbandingan yang digunakan.'
           }
         },
         notDetected: 'Tidak dikesan',
         usageHeading: 'PANDUAN PENGGUNAAN',
         usagePara1: 'Dapatan DSI merupakan rumusan perbandingan antara Laporan Awal Fungsi dan penilaian organisasi untuk menyokong pemahaman fungsi, bimbingan dan pembangunan individu.',
         usagePara2: 'DSI tidak menggantikan sistem penilaian organisasi dan tidak boleh dijadikan asas tunggal dalam membuat keputusan terhadap individu.',
-        bdNoticeHeading: 'MAKLUMAN KETERBATASAN PENILAIAN',
+        dsiPlusHeading: 'PERMOHONAN DSI PLUS',
+        dsiPlusBody: 'Majikan atau organisasi yang memerlukan dapatan tambahan berkaitan Bakat boleh mengemukakan permohonan DSI PLUS secara berasingan, tertakluk kepada ketetapan IFM.',
+        bdNoticeHeading: 'MAKLUMAN PENILAIAN',
         bdNoticeBody: 'Sebahagian indikator belum dapat dinilai. Dapatan laporan ini dirumuskan berdasarkan maklumat penilaian yang tersedia.',
         notDetectedTitle: 'DAPATAN DSI TIDAK DAPAT DIKESAN',
-        notDetectedBody: 'Dapatan penilaian organisasi belum memenuhi kriteria pengeluaran DSI. DSI rasmi tidak dikeluarkan; LAF asal dikekalkan.',
+        notDetectedBody: 'Dapatan penilaian organisasi belum memenuhi kriteria pengeluaran DSI. Paparan status sahaja; DSI rasmi tidak dikeluarkan. LAF asal dikekalkan.',
         statusClosed: 'Akses DSI ditutup.',
         statusIncomplete: 'Penilaian belum lengkap.',
         statusAwaiting: 'Menunggu pengesahan.',
+        statusPending: 'Menunggu pemprosesan.',
+        statusError: 'Ralat pemprosesan.',
         mottoTop: 'DIPERHATI • DIUJI • DIULANG',
         mottoBottom: 'Kita Tidak Menilai, Kita Memahami.',
-        footerMeta: 'IFM-SD-09 • V1.4 • Instrumen ujian rintis'
+        footerMeta: 'IFM-SD-10 • V1.3 • Instrumen ujian rintis'
       }
     },
     en: {
@@ -161,7 +162,7 @@
       dsi: {
         frameworkHeader: 'INSAN FUNCTIONAL MAPPING',
         frameworkSub: 'Applied & Empirical Human Function Framework',
-        docTitle: 'DECISION SUPPORT INSTRUMENT (DSI)',
+        docTitle: 'DECISION SUPPORT INSTRUMENT',
         participantNameLabel: 'Participant name',
         orgNameLabel: 'Organisation name',
         participantIdLabel: 'Participant ID',
@@ -172,31 +173,31 @@
         categories: {
           DOMINANT: {
             heading: 'DOMINANT FUNCTION',
-            def: 'A function that shows agreement across all comparison sources used.'
+            def: 'A function showing the strongest support based on the comparison sources used.'
           },
           SUPPORTING: {
             heading: 'SUPPORTING FUNCTION',
-            def: 'A function supported by more than one comparison source.'
-          },
-          DEVELOPABLE: {
-            heading: 'FUNCTION FOR FURTHER DEVELOPMENT',
-            def: 'A function indicated by only one organisational assessment source that may be explored through further development.'
+            def: 'An additional function identified based on findings from the comparison sources used.'
           }
         },
         notDetected: 'Not detected',
         usageHeading: 'USAGE GUIDELINES',
         usagePara1: 'The DSI findings are a summary of the comparison between the Preliminary Functional Report (LAF) and the organisational assessment to support understanding of individual functions, guidance and development.',
         usagePara2: 'The DSI does not replace organisational assessment systems and must not be used as the sole basis for decisions concerning an individual.',
+        dsiPlusHeading: 'DSI PLUS REQUEST',
+        dsiPlusBody: 'Employers or organisations requiring additional findings on Talent may submit a separate request for DSI PLUS, subject to IFM requirements.',
         bdNoticeHeading: 'ASSESSMENT NOTICE',
         bdNoticeBody: 'Some indicators could not yet be assessed. The findings in this report are summarised based on the available assessment information.',
         notDetectedTitle: 'DSI FINDINGS COULD NOT BE DETECTED',
-        notDetectedBody: 'Organisational assessment findings have not met the criteria for issuing a DSI. No official DSI is issued; the original LAF is retained.',
+        notDetectedBody: 'Organisational assessment findings have not met the criteria for issuing a DSI. This is a status display only; no official DSI is issued. The original LAF is retained.',
         statusClosed: 'DSI access closed.',
         statusIncomplete: 'Assessment incomplete.',
         statusAwaiting: 'Awaiting confirmation.',
+        statusPending: 'Processing pending.',
+        statusError: 'Processing error.',
         mottoTop: 'OBSERVE • TEST • REPEAT',
         mottoBottom: 'We Do Not Judge, We Seek to Understand.',
-        footerMeta: 'IFM-SD-09 • V1.4 • Instrumen ujian rintis'
+        footerMeta: 'IFM-SD-10 • V1.3 • Instrumen ujian rintis'
       }
     },
     'zh-Hans': {
@@ -268,31 +269,31 @@
         categories: {
           DOMINANT: {
             heading: '主导功能',
-            def: '在所有采用的比较来源中均显示一致性的功能。'
+            def: '根据所采用的比较来源，获得最强支持的功能。'
           },
           SUPPORTING: {
             heading: '支持功能',
-            def: '在多个比较来源中获得支持的功能。'
-          },
-          DEVELOPABLE: {
-            heading: '可进一步发展的功能',
-            def: '仅由一个组织评估来源显示，并可通过进一步发展加以探索的功能。'
+            def: '根据所采用的比较来源的结果所识别出的其他功能。'
           }
         },
         notDetected: '未检测到',
         usageHeading: '使用指南',
         usagePara1: 'DSI 结果是初步功能报告（LAF）与组织评估的比较总结，旨在支持对个体功能的理解、指导和发展。',
         usagePara2: 'DSI 不取代组织现有的评估体系，也不得作为对个人作出决定的唯一依据。',
+        dsiPlusHeading: 'DSI PLUS 申请',
+        dsiPlusBody: '如需获取有关天赋的补充结果，雇主或组织可另行申请 DSI PLUS，须符合 IFM 的规定。',
         bdNoticeHeading: '评估说明',
         bdNoticeBody: '部分指标暂无法评估。本报告的结果根据现有评估信息汇总得出。',
         notDetectedTitle: '未能检测到 DSI 结果',
-        notDetectedBody: '组织评估结果尚未达到发出 DSI 的标准。不发出正式 DSI；保留原有 LAF。',
+        notDetectedBody: '组织评估结果尚未达到发出 DSI 的标准。此处仅显示状态，不发出正式 DSI。保留原有 LAF。',
         statusClosed: 'DSI 访问权限已关闭。',
         statusIncomplete: '评估尚未完成。',
         statusAwaiting: '等待确认。',
+        statusPending: '等待处理。',
+        statusError: '处理错误。',
         mottoTop: '可观察 • 可测试 • 可重复',
         mottoBottom: '我们不作评判，只求理解。',
-        footerMeta: 'IFM-SD-09 • V1.4 • Instrumen ujian rintis'
+        footerMeta: 'IFM-SD-10 • V1.3 • Instrumen ujian rintis'
       }
     }
   };
