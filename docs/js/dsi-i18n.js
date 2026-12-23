@@ -3,9 +3,8 @@
 
   /**
    * Approved Standard Trilingual Texts for:
-   * - IFM-SD-09 V3.1 FINAL (Employer & Organisational Assessment)
-   * - IFM-SD-10 V1.2 (Comparison Analysis)
-   * - IFM-SD-11 V1.1 FINAL (Decision Support Instrument / DSI)
+   * - IFM-SD-08 FINAL V3.4 (Employer & Organisational Assessment)
+   * - IFM-SD-09 V1.4 (DSI Processing Guide & Output)
    */
   root.IFM_DSI_I18N = {
     ms: {
@@ -29,7 +28,7 @@
         evaluatorRole: 'Jawatan / Peranan Penilai (Wajib)',
         assessmentDate: 'Tarikh Penilaian (Wajib)',
         secB: 'B. PEMILIHAN KAEDAH PENILAIAN',
-        secBHint: 'Sila pilih minimum satu dan maksimum dua kaedah penilaian.',
+        secBHint: 'Sila pilih minimum satu dan maksimum empat kaedah penilaian.',
         methods: {
           M01: 'Temu Duga',
           M02: 'Semakan Rekod & Pengalaman',
@@ -37,23 +36,23 @@
           M04: 'Pemerhatian Lapangan'
         },
         indicators: [
-          'Individu menyusun langkah pelaksanaan sebelum memulakan sesuatu tugasan.',
-          'Individu meneliti maklumat atau keadaan terlebih dahulu sebelum mengambil tindakan.',
-          'Individu mendapatkan pandangan pihak lain sebelum menentukan tindakan bersama.',
-          'Individu menyesuaikan cara pelaksanaan apabila rancangan asal terganggu.',
-          'Individu memastikan hasil utama yang ingin dicapai jelas terlebih dahulu sebelum menyusun langkah pelaksanaan.',
-          'Individu menyelaraskan tindakan dengan pihak lain dalam melaksanakan tanggungjawab bersama.',
-          'Individu mengambil kira kesan jangka panjang dalam cadangan atau tindakan yang diambil.',
-          'Individu mengekalkan penggunaan kaedah yang telah menunjukkan keberkesanannya.',
-          'Individu meneroka pendekatan alternatif apabila diberi ruang, walaupun sudah mempunyai kaedah yang biasa digunakan.',
-          'Individu mengenal pasti perubahan keadaan di sekeliling semasa melaksanakan tugasan.'
+          'Individu mudah memahami tugasan dan maklumat tambahan melalui bahan bacaan.',
+          'Individu mudah menyesuaikan diri dan menjalin hubungan dengan rakan sekerja.',
+          'Individu dapat memberikan cadangan dan pendekatan alternatif apabila perancangan asal tidak dapat dilaksanakan.',
+          'Individu mampu mengekalkan tumpuan terhadap sesuatu tugasan sehingga selesai.',
+          'Individu mampu menarik minat dan menggalakkan orang lain untuk menyertai sesuatu aktiviti atau usaha bersama.',
+          'Individu boleh membantu atau menyelaras tugasan dan tanggungjawab ahli pasukan.',
+          'Individu dapat mengenal pasti perubahan atau kemungkinan masalah sebelum perkara tersebut menjadi jelas kepada orang lain.',
+          'Individu memastikan setiap keperluan dan pelaksanaan sesuatu tugasan disusun dengan baik.',
+          'Individu menunjukkan keprihatinan dan kesediaan membantu rakan yang menghadapi kesukaran.',
+          'Individu mengemukakan idea atau pendekatan baharu dalam melaksanakan sesuatu tugasan.'
         ],
         allRequired: 'Semua indikator wajib dijawab.',
         confirmMethodLabel: 'Saya mengesahkan bahawa jawapan diberikan berdasarkan penilaian yang telah dijalankan.',
         secCTitle: 'C. PENGESAHAN PENAMATAN PENILAIAN',
-        secCDesc1: 'Anda telah melengkapkan satu daripada dua kaedah penilaian yang dipilih.',
-        secCDesc2: 'Anda boleh meneruskan kaedah kedua atau menamatkan penilaian berdasarkan satu kaedah yang telah dilengkapkan.',
-        secCAgree: 'Saya bersetuju menamatkan penilaian dengan hanya satu kaedah yang telah dilengkapkan. Selepas pengesahan, dapatan dikunci dan kaedah kedua tidak boleh diteruskan bagi rekod penilaian ini.',
+        secCDesc1: 'Anda telah melengkapkan sekurang-kurangnya satu kaedah penilaian yang dipilih.',
+        secCDesc2: 'Anda boleh meneruskan kaedah yang belum lengkap atau menamatkan penilaian berdasarkan kaedah yang telah dilengkapkan.',
+        secCAgree: 'Saya bersetuju menamatkan penilaian berdasarkan kaedah yang telah dilengkapkan. Selepas pengesahan, dapatan dikunci dan kaedah yang tidak diteruskan tidak boleh disambung bagi rekod ini.',
         confirmAndLock: 'SAHKAN & KUNCI',
         statusLabels: {
           INCOMPLETE: 'Penilaian belum lengkap.',
@@ -81,7 +80,7 @@
           },
           SUPPORTING: {
             heading: 'FUNGSI SOKONGAN',
-            def: 'Fungsi yang mendapat sokongan daripada dua daripada tiga sumber perbandingan.'
+            def: 'Fungsi yang mendapat sokongan daripada lebih daripada satu sumber perbandingan.'
           },
           DEVELOPABLE: {
             heading: 'FUNGSI YANG BOLEH DIBANGUNKAN',
@@ -95,13 +94,13 @@
         bdNoticeHeading: 'MAKLUMAN KETERBATASAN PENILAIAN',
         bdNoticeBody: 'Sebahagian indikator belum dapat dinilai. Dapatan laporan ini dirumuskan berdasarkan maklumat penilaian yang tersedia.',
         notDetectedTitle: 'DAPATAN DSI TIDAK DAPAT DIKESAN',
-        notDetectedBody: 'Dapatan penilaian organisasi belum memenuhi kriteria pengeluaran DSI. Paparan status sahaja; DSI rasmi tidak dikeluarkan. LAF asal dikekalkan.',
+        notDetectedBody: 'Dapatan penilaian organisasi belum memenuhi kriteria pengeluaran DSI. DSI rasmi tidak dikeluarkan; LAF asal dikekalkan.',
         statusClosed: 'Akses DSI ditutup.',
         statusIncomplete: 'Penilaian belum lengkap.',
         statusAwaiting: 'Menunggu pengesahan.',
         mottoTop: 'DIPERHATI • DIUJI • DIULANG',
         mottoBottom: 'Kita Tidak Menilai, Kita Memahami.',
-        footerMeta: 'IFM-SD-11 • Final V1.1 • Instrumen ujian rintis'
+        footerMeta: 'IFM-SD-09 • V1.4 • Instrumen ujian rintis'
       }
     },
     en: {
@@ -125,7 +124,7 @@
         evaluatorRole: 'Assessor Position / Role (Required)',
         assessmentDate: 'Assessment Date (Required)',
         secB: 'B. ASSESSMENT METHOD SELECTION',
-        secBHint: 'Please select a minimum of one and a maximum of two assessment methods.',
+        secBHint: 'Please select a minimum of one and a maximum of four assessment methods.',
         methods: {
           M01: 'Interview',
           M02: 'Review of Records & Experience',
@@ -133,23 +132,23 @@
           M04: 'Field Observation'
         },
         indicators: [
-          'The individual organises the steps for carrying out a task before starting it.',
-          'The individual examines the information or situation before taking action.',
-          'The individual seeks the views of others before deciding on a shared course of action.',
-          'The individual adapts the way a task is carried out when the original plan is disrupted.',
-          'The individual ensures that the main outcome to be achieved is clear before organising the steps for carrying it out.',
-          'The individual coordinates actions with others when carrying out shared responsibilities.',
-          'The individual takes long-term implications into account in the suggestions made or actions taken.',
-          'The individual continues using methods that have demonstrated their effectiveness.',
-          'The individual explores alternative approaches when given the opportunity, even when a familiar method is already in use.',
-          'The individual identifies changes in the surrounding situation while carrying out a task.'
+          'The individual readily understands tasks and additional information through reading materials.',
+          'The individual readily adapts and builds relationships with colleagues.',
+          'The individual can offer suggestions and alternative approaches when the original plan cannot be implemented.',
+          'The individual is able to maintain focus on a task until it is completed.',
+          'The individual is able to attract interest and encourage others to participate in a shared activity or effort.',
+          'The individual can assist with or coordinate the tasks and responsibilities of team members.',
+          'The individual can identify changes or potential problems before they become apparent to others.',
+          'The individual ensures that all task requirements and implementation are well organised.',
+          'The individual shows concern and willingness to help colleagues facing difficulties.',
+          'The individual proposes new ideas or approaches in carrying out a task.'
         ],
         allRequired: 'All indicators must be answered.',
         confirmMethodLabel: 'I confirm that the answers provided are based on the assessment conducted.',
         secCTitle: 'C. ASSESSMENT COMPLETION CONFIRMATION',
-        secCDesc1: 'You have completed one of the two selected assessment methods.',
-        secCDesc2: 'You may proceed with the second method or conclude the assessment based on the completed method.',
-        secCAgree: 'I agree to conclude the assessment using only one completed method. Upon confirmation, the findings will be locked and the second method cannot be continued for this assessment record.',
+        secCDesc1: 'You have completed at least one selected assessment method.',
+        secCDesc2: 'You may continue the remaining methods or conclude the assessment using the completed methods.',
+        secCAgree: 'I agree to conclude the assessment using the completed methods. Upon confirmation, the findings will be locked and methods not continued cannot be resumed for this record.',
         confirmAndLock: 'CONFIRM & LOCK',
         statusLabels: {
           INCOMPLETE: 'Assessment incomplete.',
@@ -177,7 +176,7 @@
           },
           SUPPORTING: {
             heading: 'SUPPORTING FUNCTION',
-            def: 'A function supported by two of the three comparison sources.'
+            def: 'A function supported by more than one comparison source.'
           },
           DEVELOPABLE: {
             heading: 'FUNCTION FOR FURTHER DEVELOPMENT',
@@ -191,13 +190,13 @@
         bdNoticeHeading: 'ASSESSMENT NOTICE',
         bdNoticeBody: 'Some indicators could not yet be assessed. The findings in this report are summarised based on the available assessment information.',
         notDetectedTitle: 'DSI FINDINGS COULD NOT BE DETECTED',
-        notDetectedBody: 'Organisational assessment findings have not met the criteria for issuing a DSI. This is a status display only; no official DSI is issued. The original LAF is retained.',
+        notDetectedBody: 'Organisational assessment findings have not met the criteria for issuing a DSI. No official DSI is issued; the original LAF is retained.',
         statusClosed: 'DSI access closed.',
         statusIncomplete: 'Assessment incomplete.',
         statusAwaiting: 'Awaiting confirmation.',
         mottoTop: 'OBSERVE • TEST • REPEAT',
         mottoBottom: 'We Do Not Judge, We Seek to Understand.',
-        footerMeta: 'IFM-SD-11 • Final V1.1 • Instrumen ujian rintis'
+        footerMeta: 'IFM-SD-09 • V1.4 • Instrumen ujian rintis'
       }
     },
     'zh-Hans': {
@@ -221,7 +220,7 @@
         evaluatorRole: '评估人员职务 / 角色（必填）',
         assessmentDate: '评估日期（必填）',
         secB: 'B. 评估方式选择',
-        secBHint: '请选择至少一种、最多两种评估方式。',
+        secBHint: '请选择至少一种、最多四种评估方式。',
         methods: {
           M01: '访谈',
           M02: '记录与经验审查',
@@ -229,23 +228,23 @@
           M04: '现场观察'
         },
         indicators: [
-          '该人员在开始一项任务之前，会先安排任务的执行步骤。',
-          '该人员在采取行动之前，会先了解并分析相关信息或实际情况。',
-          '该人员在确定共同行动方案之前，会先听取他人的意见。',
-          '当原有计划受到干扰时，该人员会调整任务的执行方式。',
-          '该人员在安排执行步骤之前，会先确保需要达成的主要结果已经明确。',
-          '该人员在履行共同责任时，会与他人协调行动。',
-          '该人员在提出建议或采取行动时，会考虑其长期影响。',
-          '该人员会继续使用已经显示出成效的方法。',
-          '即使已经有自己熟悉的方法，该人员在有机会的情况下，仍会探索其他做法。',
-          '该人员在执行任务的过程中，能够识别周围情况的变化。'
+          '该人员能够通过阅读材料轻松理解任务及补充信息。',
+          '该人员能够较容易地适应环境并与同事建立关系。',
+          '当原定计划无法实施时，该人员能够提出建议和替代方案。',
+          '该人员能够持续专注于一项任务，直至完成。',
+          '该人员能够引起他人的兴趣，并鼓励他人参与共同活动或行动。',
+          '该人员能够协助或协调团队成员的任务与职责。',
+          '该人员能够在变化或潜在问题对他人变得明显之前识别它们。',
+          '该人员确保任务的各项需求及执行安排井然有序。',
+          '该人员关心遇到困难的同事，并愿意提供帮助。',
+          '该人员在执行任务时提出新的想法或方法。'
         ],
         allRequired: '所有评估指标均须作答。',
         confirmMethodLabel: '我确认所提供的答案均基于已进行的评估。',
         secCTitle: 'C. 评估结束确认',
-        secCDesc1: '您已完成所选两种评估方式中的一种。',
-        secCDesc2: '您可以继续进行第二种评估方式，也可以根据已完成的一种评估方式结束本次评估。',
-        secCAgree: '我同意仅使用已完成的一种评估方式结束本次评估。确认后，评估结果将被锁定，本评估记录中的第二种评估方式将无法继续进行。',
+        secCDesc1: '您已完成至少一种所选评估方式。',
+        secCDesc2: '您可以继续尚未完成的评估方式，也可以根据已完成的方式结束本次评估。',
+        secCAgree: '我同意根据已完成的评估方式结束评估。确认后，结果将被锁定，未继续的评估方式无法在本记录中恢复。',
         confirmAndLock: '确认并锁定',
         statusLabels: {
           INCOMPLETE: '评估尚未完成。',
@@ -273,7 +272,7 @@
           },
           SUPPORTING: {
             heading: '支持功能',
-            def: '在三个比较来源中获得其中两个来源支持的功能。'
+            def: '在多个比较来源中获得支持的功能。'
           },
           DEVELOPABLE: {
             heading: '可进一步发展的功能',
@@ -287,13 +286,13 @@
         bdNoticeHeading: '评估说明',
         bdNoticeBody: '部分指标暂无法评估。本报告的结果根据现有评估信息汇总得出。',
         notDetectedTitle: '未能检测到 DSI 结果',
-        notDetectedBody: '组织评估结果尚未达到发出 DSI 的标准。此处仅显示状态，不发出正式 DSI。保留原有 LAF。',
+        notDetectedBody: '组织评估结果尚未达到发出 DSI 的标准。不发出正式 DSI；保留原有 LAF。',
         statusClosed: 'DSI 访问权限已关闭。',
         statusIncomplete: '评估尚未完成。',
         statusAwaiting: '等待确认。',
         mottoTop: '可观察 • 可测试 • 可重复',
         mottoBottom: '我们不作评判，只求理解。',
-        footerMeta: 'IFM-SD-11 • Final V1.1 • Instrumen ujian rintis'
+        footerMeta: 'IFM-SD-09 • V1.4 • Instrumen ujian rintis'
       }
     }
   };

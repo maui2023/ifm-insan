@@ -443,8 +443,34 @@
     return { category: 'NONE', limited: false };
   }
 
+  function classifyMultiMethods(lafBit, statuses) {
+    if (statuses.length === 1) return classifyOneMethod(lafBit, statuses[0]);
+    if (statuses.length === 2) return classifyTwoMethods(lafBit, statuses[0], statuses[1]);
+
+    var hasBD = false;
+    var allBD = true;
+    var orgYes = 0;
+    for (var i = 0; i < statuses.length; i++) {
+      if (statuses[i] === 'BD') hasBD = true;
+      else allBD = false;
+      if (statuses[i] === 1) orgYes += 1;
+    }
+
+    if (lafBit === 1) {
+      if (orgYes === statuses.length) return { category: 'DOMINANT', limited: false };
+      if (orgYes >= 1) return { category: 'SUPPORTING', limited: hasBD };
+      if (allBD) return { category: 'INCOMPLETE_BD', limited: true };
+      return { category: 'UNSUPPORTED', limited: hasBD };
+    }
+
+    if (orgYes >= 2) return { category: 'SUPPORTING', limited: hasBD };
+    if (orgYes === 1) return { category: 'DEVELOPABLE', limited: hasBD };
+    if (hasBD) return { category: 'INCOMPLETE_BD', limited: true };
+    return { category: 'NONE', limited: false };
+  }
+
   /**
-   * Evaluate SD-10 V1.2 Comparison Analysis & SD-11 V1.1 DSI eligibility.
+   * Evaluate SD-08 V3.4 / SD-09 V1.4 Comparison Analysis & DSI eligibility (1 to 4 methods).
    */
   function evaluateComparison(record, evaluation) {
     var ev = evaluation || evaluateRecord(record);
@@ -489,33 +515,37 @@
 
     var methodResponses = sd09.methodResponses || {};
     var continuedMethods = [];
-    var excludedMethod = null;
+    var excludedMethods = [];
     var methodComputed = {};
     var anyIncomplete = false;
+    var anyCompleted = false;
 
     for (var i = 0; i < selected.length; i++) {
       var mCode = selected[i];
       var mData = methodResponses[mCode];
       if (mData && mData.status === 'NOT_CONTINUED') {
-        excludedMethod = mCode;
+        excludedMethods.push(mCode);
         continue;
       }
       continuedMethods.push(mCode);
       var comp = computeSd09Method(mData ? mData.answers : []);
       methodComputed[mCode] = comp;
-      if (!mData || mData.status !== 'COMPLETED' || !comp.complete) {
+      if (mData && mData.status === 'COMPLETED' && comp.complete) {
+        anyCompleted = true;
+      } else {
         anyIncomplete = true;
       }
     }
+
+    var excludedMethod = excludedMethods.length > 0 ? excludedMethods[0] : null;
 
     if (continuedMethods.length === 0) {
       return baseFail('ASSESSMENT_INCOMPLETE');
     }
 
-    // If 2 selected, 1 complete and 1 not complete & not yet terminated -> awaiting confirmation or incomplete
-    if (selected.length === 2 && !excludedMethod && anyIncomplete) {
-      var oneDone = methodComputed[selected[0]].complete || methodComputed[selected[1]].complete;
-      return baseFail(oneDone ? 'AWAITING_CONFIRMATION' : 'ASSESSMENT_INCOMPLETE');
+    // If multiple continued methods exist and >=1 complete while others incomplete -> awaiting confirmation
+    if (continuedMethods.length >= 2 && anyCompleted && anyIncomplete) {
+      return baseFail('AWAITING_CONFIRMATION');
     }
 
     if (anyIncomplete) {
@@ -526,7 +556,7 @@
       return baseFail('AWAITING_CONFIRMATION');
     }
 
-    // All continued methods completed & SD-09 locked -> run SD-10 matrix!
+    // All continued methods completed & SD-08 locked -> run comparative summary (SD-09 V1.4)!
     var lafMap = createZeroMap();
     for (var p = 0; p < ev.preliminary.length; p++) lafMap[ev.preliminary[p]] = 1;
     for (var s = 0; s < ev.supporting.length; s++) lafMap[ev.supporting[s]] = 1;
@@ -543,20 +573,23 @@
     for (var d = 0; d < DIMENSIONS.length; d++) {
       var dim = DIMENSIONS[d];
       var lafBit = lafMap[dim];
-      var k1 = methodComputed[continuedMethods[0]].dimStatus[dim];
-      var k2 = continuedMethods.length === 2 ? methodComputed[continuedMethods[1]].dimStatus[dim] : null;
+      var statuses = [];
+      for (var c = 0; c < continuedMethods.length; c++) {
+        var st = methodComputed[continuedMethods[c]].dimStatus[dim];
+        statuses.push(st);
+        if (st === 1) anyOrgTick = true;
+        if (st === 'BD') hasBD = true;
+      }
 
-      if (k1 === 1 || k2 === 1) anyOrgTick = true;
-      if (k1 === 'BD' || k2 === 'BD') hasBD = true;
-
-      var res = continuedMethods.length === 1
-        ? classifyOneMethod(lafBit, k1)
-        : classifyTwoMethods(lafBit, k1, k2);
+      var res = classifyMultiMethods(lafBit, statuses);
 
       dimDetails[dim] = {
         laf: lafBit,
-        k1: k1,
-        k2: k2,
+        k1: statuses[0],
+        k2: statuses.length >= 2 ? statuses[1] : null,
+        k3: statuses.length >= 3 ? statuses[2] : null,
+        k4: statuses.length >= 4 ? statuses[3] : null,
+        statuses: statuses,
         category: res.category,
         limited: res.limited
       };
@@ -575,6 +608,7 @@
         route: route,
         continuedMethods: continuedMethods,
         excludedMethod: excludedMethod,
+        excludedMethods: excludedMethods,
         hasBD: hasBD,
         anyOrgTick: false,
         dimensions: dimDetails,
@@ -592,6 +626,7 @@
       route: route,
       continuedMethods: continuedMethods,
       excludedMethod: excludedMethod,
+      excludedMethods: excludedMethods,
       hasBD: hasBD,
       anyOrgTick: true,
       dimensions: dimDetails,

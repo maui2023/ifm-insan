@@ -66,7 +66,7 @@
           <img src="../assets/logo-ifm.jpg" alt="Logo IFM">
           <div>
             <p class="admin-brand-title" data-i18n="admin.brandTitle">Dashboard Admin &amp; Pengurusan IFM</p>
-            <p class="admin-brand-sub" data-i18n="admin.brandSub">Operasi SD-07 V3.1 • LAF SD-08 V1.1 • Penilaian SD-09 V3.1 • Analisis SD-10 V1.2 • DSI SD-11 V1.1</p>
+            <p class="admin-brand-sub" data-i18n="admin.brandSub">Operasi SD-06 V4.2 • LAF SD-07 V1.4 • Penilaian SD-08 V3.4 • Pemprosesan DSI SD-09 V1.4</p>
           </div>
         </div>
 
@@ -250,9 +250,9 @@
 
             <!-- Route Gatekeeper (SD-08) -->
             <div id="route-gatekeeper-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
-              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);" data-i18n="admin.routeTitle">3. Gerbang Pilihan Penggunaan LAF (SD-08 V1.1)</h3>
+              <h3 style="margin:0 0 6px;font-size:0.98rem;color:var(--navy);" data-i18n="admin.routeTitle">3. Gerbang Pilihan Penggunaan LAF (SD-07 V1.4)</h3>
               <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 10px;" data-i18n="admin.routeDesc">
-                Pemilihan mesti dibuat dan dikunci sebelum kandungan LAF dipaparkan. Laluan C mengunci LAF sehingga penilaian SD-09 dimuktamadkan.
+                Pemilihan mesti dibuat dan dikunci sebelum kandungan LAF dipaparkan. Laluan C mengunci LAF sehingga penilaian SD-08 dimuktamadkan.
               </p>
 
               <div id="route-selection-form">
@@ -260,7 +260,7 @@
                   <label class="route-card" data-route="A">
                     <input type="radio" name="laf-route" value="A" style="margin-right:6px;">
                     <strong id="route-opt-a-title">A — LAF Sahaja</strong>
-                    <p id="route-opt-a-desc" style="margin-top:4px;">Terima LAF tanpa meneruskan proses DSI. Akses SD-09, SD-10 dan SD-11 ditutup bagi rekod ini.</p>
+                    <p id="route-opt-a-desc" style="margin-top:4px;">Terima LAF tanpa meneruskan proses DSI. Akses SD-08, SD-09 dan SD-10 ditutup bagi rekod ini.</p>
                   </label>
                   <label class="route-card" data-route="B">
                     <input type="radio" name="laf-route" value="B" style="margin-right:6px;">
@@ -288,9 +288,9 @@
             <div id="sd09-module-box" class="panel-card" style="margin-top:16px;margin-bottom:0;background:var(--bg-surface);" hidden>
               <div class="panel-header" style="margin-bottom:10px;">
                 <div>
-                  <h3 style="margin:0 0 4px;font-size:0.98rem;color:var(--navy);" data-i18n="admin.sd09Title">4. Instrumen Penilaian Majikan &amp; Organisasi (IFM-SD-09 V3.1)</h3>
+                  <h3 style="margin:0 0 4px;font-size:0.98rem;color:var(--navy);" data-i18n="admin.sd09Title">4. Instrumen Penilaian Majikan &amp; Organisasi (IFM-SD-08 FINAL V3.4)</h3>
                   <p style="font-size:0.82rem;color:var(--text-muted);margin:0;" data-i18n="admin.sd09DescHtml" data-i18n-html="true">
-                    Team IFM mengisi &amp; mengunci dapatan penilaian organisasi (1–2 kaedah, 10 indikator setiap kaedah). Portal <code>/majikan</code> hanya melihat jawapan &amp; keputusan tanpa identiti pemilik.
+                    Team IFM mengisi &amp; mengunci dapatan penilaian organisasi (1–4 kaedah, 10 indikator setiap kaedah). Portal <code>/majikan</code> hanya melihat jawapan &amp; keputusan tanpa identiti pemilik.
                   </p>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;">
@@ -329,7 +329,7 @@
               <!-- Section B: Method Selection -->
               <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px;">
                 <p id="sd09-sec-b-title" style="margin:0 0 4px;font-size:0.86rem;font-weight:700;color:var(--navy);">B. PEMILIHAN KAEDAH PENILAIAN</p>
-                <p id="sd09-sec-b-hint" style="margin:0 0 10px;font-size:0.8rem;color:var(--text-muted);">Sila pilih minimum satu dan maksimum dua kaedah penilaian.</p>
+                <p id="sd09-sec-b-hint" style="margin:0 0 10px;font-size:0.8rem;color:var(--text-muted);">Sila pilih minimum satu dan maksimum empat kaedah penilaian.</p>
                 <div id="sd09-methods-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
                   <label style="background:var(--bg-surface);border:1px solid var(--border);padding:8px 10px;border-radius:var(--radius);font-size:0.85rem;cursor:pointer;">
                     <input type="checkbox" class="sd09-method-cb" value="M01"> <span data-method-label="M01">Temu Duga</span>
@@ -374,10 +374,18 @@
                   <input type="checkbox" id="sd09-terminate-agree-cb" style="margin-top:3px;">
                   <span id="sd09-sec-c-agree"></span>
                 </label>
-                <button type="button" id="btn-terminate-sd09" class="btn btn-primary btn-sm" disabled data-i18n="admin.sd09BtnTerminate1">SAHKAN &amp; KUNCI (1 KAEDAH)</button>
+                <button type="button" id="btn-terminate-sd09" class="btn btn-primary btn-sm" disabled data-i18n="admin.sd09BtnTerminate1">SAHKAN &amp; KUNCI</button>
               </div>
 
               <div id="sd09-locked-msg" class="alert-box alert-success" style="margin-top:10px;margin-bottom:0;" hidden></div>
+
+              <details id="sd08-fpd-preview-wrap" class="internal-preview" style="margin-top:12px;margin-bottom:0;" hidden>
+                <summary class="internal-preview-summary">Simulasi Penghantaran SD-08 V3.4 &rarr; Team FPD (SD-09 V1.4)</summary>
+                <div class="internal-preview-body">
+                  <p class="internal-preview-note">Format nyah-identiti (tanpa identiti peribadi peserta &amp; penilai). Kaedah tidak diteruskan dikecualikan.</p>
+                  <pre id="sd08-fpd-preview" class="payload-preview"></pre>
+                </div>
+              </details>
             </div>
 
             <!-- SD-10 V1.2 Comparison Analysis (Internal Team IFM) -->
@@ -436,7 +444,7 @@
                   </div>
                 </div>
                 <div style="text-align:right;font-size:8pt;color:var(--text-muted);">
-                  <strong>IFM-SD-08 | V1.1</strong>
+                  <strong>IFM-SD-07 | V1.4</strong>
                 </div>
               </div>
 
@@ -473,7 +481,7 @@
                   <span class="laf-motto" id="laf-motto-top"></span> &bull;
                   <span id="laf-motto-bottom"></span>
                 </div>
-                <div id="laf-footer-meta">IFM-SD-08 • Final V1.1 • Instrumen ujian rintis</div>
+                <div id="laf-footer-meta">IFM-SD-07 • V1.4 • Instrumen ujian rintis</div>
               </footer>
             </article>
           </div>
@@ -482,7 +490,7 @@
           <div id="dsi-viewer-panel" class="panel-card" style="margin-top:20px;" hidden>
             <div class="laf-controls-bar no-print">
               <div>
-                <h2 class="panel-title" data-i18n="admin.dsiPanelTitle">Decision Support Instrument (DSI — IFM-SD-11 V1.1) — Format Rasmi A4</h2>
+                <h2 class="panel-title" data-i18n="admin.dsiPanelTitle">Decision Support Instrument (DSI — IFM-SD-09 V1.4) — Format Rasmi A4</h2>
                 <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-muted);" data-i18n="admin.dsiPanelSub">
                   Mematuhi peraturan paparan &amp; larangan SD-11 (organisasi disembunyikan jika kosong, tiada fungsi berulang, tiada skor/tick/Petunjuk Angka).
                 </p>
@@ -512,7 +520,7 @@
                   </div>
                 </div>
                 <div style="text-align:right;font-size:8pt;color:var(--text-muted);">
-                  <strong>IFM-SD-11 | V1.1</strong>
+                  <strong>IFM-SD-09 | V1.4</strong>
                 </div>
               </div>
 
@@ -553,7 +561,7 @@
                   <span class="laf-motto" id="dsi-motto-top"></span> &bull;
                   <span id="dsi-motto-bottom"></span>
                 </div>
-                <div id="dsi-footer-meta">IFM-SD-11 • Final V1.1 • Instrumen ujian rintis</div>
+                <div id="dsi-footer-meta">IFM-SD-09 • V1.4 • Instrumen ujian rintis</div>
               </footer>
             </article>
           </div>

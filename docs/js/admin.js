@@ -575,14 +575,14 @@
   function cloneSd09(raw) {
     var s = raw && typeof raw === 'object' ? JSON.parse(JSON.stringify(raw)) : {};
     return {
-      instrumentVersion: s.instrumentVersion || '3.1',
+      instrumentVersion: s.instrumentVersion || 'SD-08 V3.4',
       organisationName: s.organisationName || '',
       evaluatorName: s.evaluatorName || '',
       evaluatorRole: s.evaluatorRole || '',
       assessmentDate: s.assessmentDate || '',
       selectedMethods: Array.isArray(s.selectedMethods) ? s.selectedMethods.slice() : [],
       methodResponses: s.methodResponses && typeof s.methodResponses === 'object' ? s.methodResponses : {},
-      earlyTermination: s.earlyTermination || { agreed: false, agreedAt: null, agreedBy: null, excludedMethod: null },
+      earlyTermination: s.earlyTermination || { agreed: false, agreedAt: null, agreedBy: null, excludedMethod: null, excludedMethods: [] },
       locked: Boolean(s.locked),
       lockedAt: s.lockedAt || null,
       lockedBy: s.lockedBy || null
@@ -640,12 +640,19 @@
     renderSd09IndicatorsArea(dict);
 
     var sd09Msg = document.getElementById('sd09-locked-msg');
+    var fpdPreviewWrap = document.getElementById('sd08-fpd-preview-wrap');
+    var fpdPreviewEl = document.getElementById('sd08-fpd-preview');
     if (isLocked) {
       sd09Msg.hidden = false;
       sd09Msg.textContent = dict.statusLabels.LOCKED + ' (' + (workingSd09.lockedAt || '-') + '). ' +
         (policy.route === 'C' ? t('admin.sd09RouteCUnlocked') : '');
+      if (fpdPreviewWrap && fpdPreviewEl && window.IFM_MOCK_STORE && typeof window.IFM_MOCK_STORE.formatTeamFpdSd08Preview === 'function') {
+        fpdPreviewWrap.hidden = false;
+        fpdPreviewEl.textContent = window.IFM_MOCK_STORE.formatTeamFpdSd08Preview(record);
+      }
     } else {
       sd09Msg.hidden = true;
+      if (fpdPreviewWrap) fpdPreviewWrap.hidden = true;
     }
   }
 
@@ -753,8 +760,8 @@
     document.getElementById('btn-complete-sd09-method').disabled = isMethodLocked;
     document.getElementById('btn-lock-sd09').disabled = isGlobalLocked || completedCount === 0;
 
-    // Section C: Early Termination Consent (only if 2 methods selected, 1 completed, not yet locked)
-    if (!isGlobalLocked && selected.length === 2 && completedCount === 1) {
+    // Section C: Early Termination Consent (if >= 2 methods selected, >= 1 completed, and still incomplete methods remain)
+    if (!isGlobalLocked && selected.length >= 2 && completedCount >= 1 && completedCount < selected.length) {
       termBox.hidden = false;
       document.getElementById('sd09-sec-c-title').textContent = dict.secCTitle;
       document.getElementById('sd09-sec-c-desc').textContent = dict.secCDesc1 + ' ' + dict.secCDesc2;
@@ -802,7 +809,12 @@
       var det = cmp.dimensions && cmp.dimensions[d] ? cmp.dimensions[d] : null;
       var lafBit = lafMap[d] ? 1 : 0;
       var k1 = det ? det.k1 : '—';
-      var k2 = det && det.k2 !== null && det.k2 !== undefined ? det.k2 : '—';
+      var k2 = '—';
+      if (det && Array.isArray(det.statuses) && det.statuses.length >= 2) {
+        k2 = det.statuses.slice(1).join(' / ');
+      } else if (det && det.k2 !== null && det.k2 !== undefined) {
+        k2 = det.k2;
+      }
       var cat = det ? (catLabel[det.category] || det.category) : '—';
       var had = det && det.limited ? '<span class="badge badge-pending">' + escapeHtml(t('admin.sd10LimitedBadge')) + '</span>' : '—';
       html += '<tr>' +
@@ -1334,7 +1346,7 @@
         for (var k = 0; k < allCbs.length; k++) {
           if (allCbs[k].checked) checked.push(allCbs[k].value);
         }
-        if (checked.length > 2) {
+        if (checked.length > 4) {
           this.checked = false;
           showToast(t('admin.toastMax2Methods'), 'error');
           return;

@@ -362,25 +362,99 @@
       ? s.selectedMethods
       : (Array.isArray(s.methods) ? s.methods : []);
     return {
-      instrumentVersion: s.instrumentVersion || '3.1',
+      instrumentVersion: s.instrumentVersion || 'SD-08 V3.4',
       organisationName: (s.organisationName || '').trim(),
       evaluatorName: (s.evaluatorName || '').trim(),
       evaluatorRole: (s.evaluatorRole || '').trim(),
       assessmentDate: (s.assessmentDate || '').trim(),
       selectedMethods: selected.filter(function (m) {
         return ['M01', 'M02', 'M03', 'M04'].indexOf(m) !== -1;
-      }).slice(0, 2),
+      }).slice(0, 4),
       methodResponses: s.methodResponses && typeof s.methodResponses === 'object' ? s.methodResponses : {},
       earlyTermination: s.earlyTermination && typeof s.earlyTermination === 'object' ? s.earlyTermination : {
         agreed: false,
         agreedAt: null,
         agreedBy: null,
-        excludedMethod: null
+        excludedMethod: null,
+        excludedMethods: []
       },
       locked: Boolean(s.locked),
       lockedAt: s.lockedAt || null,
       lockedBy: s.lockedBy || null
     };
+  }
+
+  /**
+   * Build de-identified Team IFM -> Team FPD payload for SD-08 V3.4 / SD-09 V1.4.
+   * Excludes participant PII and assessor identity.
+   */
+  function buildTeamFpdSd08Payload(record) {
+    if (!record || !record.sd09 || !record.sd09.locked) return null;
+    var s = record.sd09;
+    var route = record.routeSelection && record.routeSelection.route ? record.routeSelection.route : null;
+    var selected = Array.isArray(s.selectedMethods) ? s.selectedMethods : [];
+    var methods = [];
+    var excluded = [];
+    var methodLabels = {
+      M01: 'Temu Duga',
+      M02: 'Semakan Rekod & Pengalaman',
+      M03: 'Simulasi Tugasan',
+      M04: 'Pemerhatian Lapangan'
+    };
+
+    for (var i = 0; i < selected.length; i++) {
+      var code = selected[i];
+      var mr = s.methodResponses && s.methodResponses[code] ? s.methodResponses[code] : null;
+      if (!mr || mr.status === 'NOT_CONTINUED') {
+        excluded.push(code);
+        continue;
+      }
+      var ans = Array.isArray(mr.answers) ? mr.answers : [];
+      var yesList = [];
+      var bdList = [];
+      for (var q = 0; q < ans.length; q++) {
+        if (ans[q] === 'YES') yesList.push(q + 1);
+        else if (ans[q] === 'BD') bdList.push(q + 1);
+      }
+      methods.push({
+        code: code,
+        label: methodLabels[code] || code,
+        yesIndicators: yesList,
+        bdIndicators: bdList
+      });
+    }
+
+    return {
+      participantId: record.participant && record.participant.participantId ? record.participant.participantId : '-',
+      lafSessionId: (record.consent && record.consent.sessionId) || record.recordId || '-',
+      assessmentId: record.recordId || '-',
+      instrumentVersion: 'SD-08 V3.4',
+      exchangeSpecVersion: 'SD-09 V1.4',
+      route: route,
+      continuedMethods: methods.map(function (m) { return m.code; }),
+      excludedMethods: excluded,
+      methods: methods,
+      status: 'LOCKED_SUBMITTED',
+      lockedAt: s.lockedAt || null
+    };
+  }
+
+  function formatTeamFpdSd08Preview(record) {
+    var p = buildTeamFpdSd08Payload(record);
+    if (!p) return '';
+    var lines = [
+      'ID: ' + p.participantId + ' | Sesi LAF: ' + p.lafSessionId + ' | Penilaian: ' + p.assessmentId + ' | ' + p.instrumentVersion + ' | Laluan ' + (p.route || '-')
+    ];
+    for (var i = 0; i < p.methods.length; i++) {
+      var m = p.methods[i];
+      var yesStr = m.yesIndicators.length > 0 ? m.yesIndicators.join(', ') : 'Tiada';
+      var bdStr = m.bdIndicators.length > 0 ? m.bdIndicators.join(', ') : 'Tiada';
+      lines.push(m.code + ' \u2014 ' + m.label + ': YA ' + yesStr + ' | BD ' + bdStr);
+    }
+    if (p.excludedMethods.length > 0) {
+      lines.push('Kaedah yang tidak diteruskan: dikecualikan (' + p.excludedMethods.join(', ') + ').');
+    }
+    return lines.join('\n');
   }
 
   /**
@@ -407,8 +481,8 @@
       if (!nextSd09.evaluatorName || !nextSd09.evaluatorRole || !nextSd09.assessmentDate) {
         return { ok: false, errorCode: 'SD09_HEADER_REQUIRED', error: 'Nama Penilai, Jawatan / Peranan Penilai, dan Tarikh Penilaian wajib diisi.' };
       }
-      if (nextSd09.selectedMethods.length < 1 || nextSd09.selectedMethods.length > 2) {
-        return { ok: false, errorCode: 'SD09_METHODS_COUNT', error: 'Sila pilih minimum 1 dan maksimum 2 kaedah penilaian (SD-09 V3.1).' };
+      if (nextSd09.selectedMethods.length < 1 || nextSd09.selectedMethods.length > 4) {
+        return { ok: false, errorCode: 'SD09_METHODS_COUNT', error: 'Sila pilih minimum 1 dan maksimum 4 kaedah penilaian (SD-08 V3.4).' };
       }
     }
 
@@ -445,30 +519,33 @@
         nextSd09.lockedBy = actor || 'admin';
       }
     } else if (action === 'TERMINATE_ONE_METHOD') {
-      if (nextSd09.selectedMethods.length !== 2) {
-        return { ok: false, errorCode: 'SD09_TERM_ONLY_2', error: 'Penamatan satu kaedah hanya terpakai apabila 2 kaedah dipilih.' };
+      if (nextSd09.selectedMethods.length < 2) {
+        return { ok: false, errorCode: 'SD09_TERM_ONLY_2', error: 'Penamatan awal hanya terpakai apabila sekurang-kurangnya 2 kaedah dipilih.' };
       }
       var completedCodes = nextSd09.selectedMethods.filter(function (c) {
         return nextSd09.methodResponses[c] && nextSd09.methodResponses[c].status === 'COMPLETED';
       });
-      if (completedCodes.length !== 1) {
-        return { ok: false, errorCode: 'SD09_TERM_NEED_1_DONE', error: 'Sila lengkapkan tepat 1 kaedah sebelum menamatkan kaedah kedua.' };
+      if (completedCodes.length < 1 || completedCodes.length >= nextSd09.selectedMethods.length) {
+        return { ok: false, errorCode: 'SD09_TERM_NEED_1_DONE', error: 'Sila lengkapkan sekurang-kurangnya 1 kaedah sebelum menamatkan kaedah yang belum lengkap.' };
       }
       if (!opts.agreed) {
-        return { ok: false, errorCode: 'SD09_TERM_CONSENT_REQUIRED', error: 'Persetujuan eksplisit penamatan mesti ditanda (SD-09 Seksyen C).' };
+        return { ok: false, errorCode: 'SD09_TERM_CONSENT_REQUIRED', error: 'Persetujuan eksplisit penamatan mesti ditanda (SD-08 V3.4 Seksyen C).' };
       }
-      var excluded = nextSd09.selectedMethods.filter(function (c) { return c !== completedCodes[0]; })[0];
-      nextSd09.methodResponses[excluded] = {
-        status: 'NOT_CONTINUED',
-        answers: [],
-        confirmed: false,
-        completedAt: null
-      };
+      var excludedList = nextSd09.selectedMethods.filter(function (c) { return completedCodes.indexOf(c) === -1; });
+      for (var ex = 0; ex < excludedList.length; ex++) {
+        nextSd09.methodResponses[excludedList[ex]] = {
+          status: 'NOT_CONTINUED',
+          answers: [],
+          confirmed: false,
+          completedAt: null
+        };
+      }
       nextSd09.earlyTermination = {
         agreed: true,
         agreedAt: ts,
         agreedBy: actor || 'admin',
-        excludedMethod: excluded
+        excludedMethod: excludedList[0] || null,
+        excludedMethods: excludedList
       };
       nextSd09.locked = true;
       nextSd09.lockedAt = ts;
@@ -767,6 +844,8 @@
     getAuditLogs: getAuditLogs,
     saveFromParticipantFlow: saveFromParticipantFlow,
     saveFpdSubmission: saveFpdSubmission,
+    buildTeamFpdSd08Payload: buildTeamFpdSd08Payload,
+    formatTeamFpdSd08Preview: formatTeamFpdSd08Preview,
     lockNumericIndicators: lockNumericIndicators,
     reprocessBirthDate11A: reprocessBirthDate11A,
     confirmRoute: confirmRoute,
