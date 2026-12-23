@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <title>IFM — Insan Functional Mapping | Soalan Konteks Berstruktur</title>
+  <title>IFM — Insan Functional Mapping | Pengesahan &amp; Penghantaran</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="content-page" data-page="context">
+<body class="content-page" data-page="submit">
   <header class="site-header">
     <div class="overview-container header-inner">
       <a href="index.html" class="brand-link" aria-label="IFM — Insan Functional Mapping">
@@ -40,101 +40,124 @@
 
   <main class="overview-main">
     <div class="overview-container">
-      <section id="context-stage" aria-live="polite">
-        <div class="question-meta-header">
-          <div>
-            <p class="eyebrow" data-i18n="cEyebrow">MUKA 06 &bull; BAHAGIAN 2</p>
-            <h1 class="question-page-title" data-i18n="cTitle">SOALAN KONTEKS BERSTRUKTUR</h1>
-            <p class="question-page-subtitle" data-i18n="cSubtitle">10 soalan &bull; A–E &bull; Instrumen ujian rintis</p>
-          </div>
-          <div class="question-progress-badge" id="context-progress">01 / 10</div>
-        </div>
-
-        <div class="timer-block" aria-label="Pemasa Soalan">
-          <div class="timer-row">
-            <span class="timer-label" data-i18n="qTimerLabel">Baki Masa</span>
-            <span class="timer-value" id="timer-value">25 <span data-i18n="qTimerUnit">saat</span></span>
-          </div>
-          <div class="timer-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="25" id="timer-progressbar">
-            <div class="timer-fill" id="timer-fill"></div>
-          </div>
-        </div>
-
-        <p class="context-instruction" data-i18n="cInstruction">
-          Pilih satu jawapan yang paling menggambarkan pendekatan atau tindakan anda dalam situasi yang diberikan.
+      <!-- Peringkat 1: Semakan & Pengesahan Peserta Sebelum Hantar -->
+      <section id="submit-confirm-stage" aria-live="polite">
+        <p class="eyebrow" data-i18n="subEyebrow">MUKA 06 &bull; PENGESAHAN &amp; PENGHANTARAN</p>
+        <h1 class="hero-title" data-i18n="subTitle">SAHKAN &amp; HANTAR JAWAPAN</h1>
+        <p class="hero-lead" data-i18n="subLead">
+          Anda telah melengkapkan ketiga-tiga set soalan (FPD 1, FPD 2 dan FPD 3). Sila sahkan untuk mengunci dan menghantar keseluruhan jawapan anda kepada sistem IFM.
         </p>
 
-        <article class="question-card">
-          <p class="question-number" id="context-number-label">01</p>
-          <p class="context-situation" id="context-situation"></p>
-          <p class="context-prompt" id="context-prompt"></p>
-
-          <div class="choice-list" role="group" aria-label="Pilihan Jawapan A hingga E">
-            <button type="button" class="choice-option" data-choice="A" aria-pressed="false">
-              <span class="choice-key">A</span>
-              <span class="choice-label" id="choice-label-A"></span>
-            </button>
-            <button type="button" class="choice-option" data-choice="B" aria-pressed="false">
-              <span class="choice-key">B</span>
-              <span class="choice-label" id="choice-label-B"></span>
-            </button>
-            <button type="button" class="choice-option" data-choice="C" aria-pressed="false">
-              <span class="choice-key">C</span>
-              <span class="choice-label" id="choice-label-C"></span>
-            </button>
-            <button type="button" class="choice-option" data-choice="D" aria-pressed="false">
-              <span class="choice-key">D</span>
-              <span class="choice-label" id="choice-label-D"></span>
-            </button>
-            <button type="button" class="choice-option" data-choice="E" aria-pressed="false">
-              <span class="choice-key">E</span>
-              <span class="choice-label" id="choice-label-E"></span>
-            </button>
-          </div>
-
-          <p class="question-hint" id="context-hint" data-i18n="cUnselectedHint">
-            Sila pilih satu jawapan (A–E) dalam tempoh 25 saat. Soalan tanpa jawapan akan dilangkau automatik apabila masa tamat.
-          </p>
-        </article>
-      </section>
-
-      <section id="context-complete-stage" hidden>
-        <p class="eyebrow" data-i18n="cDoneEyebrow">BAHAGIAN 2 SELESAI</p>
-        <h1 class="hero-title" data-i18n="cDoneTitle">Semua Soalan Konteks Berstruktur Telah Selesai</h1>
-        <p class="hero-lead" data-i18n="cDoneLead">
-          Terima kasih. Semua 10 item bagi Bahagian 2 (Soalan Konteks Berstruktur) telah diproses mengikut had masa 25 saat setiap soalan.
-        </p>
-
-        <section class="record-card" aria-labelledby="done-context-summary-heading">
-          <h2 id="done-context-summary-heading" class="record-card-title" data-i18n="cTitle">
-            SOALAN KONTEKS BERSTRUKTUR
+        <section class="record-card" aria-labelledby="sub-summary-heading">
+          <h2 id="sub-summary-heading" class="record-card-title" data-i18n="subSummaryHeading">
+            STATUS PENYERTAAN
           </h2>
           <dl class="record-list">
             <dt data-i18n="qDoneParticipantIdLabel">ID Peserta</dt>
-            <dd id="done-participant-id">—</dd>
+            <dd id="sub-participant-id">&mdash;</dd>
 
-            <dt data-i18n="cDonePart1Label">Bahagian 1 (Kecenderungan)</dt>
-            <dd id="done-part1-answered">0 / 10</dd>
+            <dt data-i18n="fpdSessionIdLabel">ID Sesi</dt>
+            <dd id="sub-session-id">&mdash;</dd>
 
-            <dt data-i18n="cDonePart2Label">Bahagian 2 (Konteks Berstruktur)</dt>
-            <dd id="done-answered-count">0 / 10</dd>
+            <dt data-i18n="subInstrumentLabel">Versi Instrumen</dt>
+            <dd id="sub-instrument-version">SD-05 V1.1</dd>
 
-            <dt data-i18n="qDoneSkippedLabel">Dilangkau (Tamat Masa)</dt>
-            <dd id="done-skipped-count">0 / 10</dd>
+            <dt data-i18n="subSet1Label">FPD 1 (10 soalan)</dt>
+            <dd id="sub-set-FPD1">&mdash;</dd>
+
+            <dt data-i18n="subSet2Label">FPD 2 (10 soalan)</dt>
+            <dd id="sub-set-FPD2">&mdash;</dd>
+
+            <dt data-i18n="subSet3Label">FPD 3 (10 soalan)</dt>
+            <dd id="sub-set-FPD3">&mdash;</dd>
+
+            <dt data-i18n="fpdNoRespLabel">Tiada Respons</dt>
+            <dd id="sub-total-noresp">&mdash;</dd>
           </dl>
         </section>
 
-        <p class="question-hint" id="done-mockup-note" data-i18n="cDoneMockupNote">
-          Rekod telah disimpan dalam cache pelayar (localStorage). Anda juga boleh memuat turun fail JSON untuk dimuat naik ke /admin.
+        <div class="draft-banner" data-i18n="subLockNotice">
+          Selepas dihantar, jawapan anda akan dikunci dan tidak boleh dipinda. Respons yang tidak dijawab dalam tempoh masa direkodkan secara berasingan sebagai Tiada Respons.
+        </div>
+
+        <section class="privacy-section" aria-label="Pengesahan Penghantaran">
+          <label class="consent-label" for="submit-confirm-checkbox">
+            <input
+              type="checkbox"
+              id="submit-confirm-checkbox"
+              class="consent-checkbox"
+              autocomplete="off"
+            >
+            <span class="consent-text" data-i18n="subConfirmLabel">
+              Saya mengesahkan bahawa jawapan di atas adalah lengkap untuk dihantar dan dikunci dalam sistem IFM.
+            </span>
+          </label>
+        </section>
+
+        <nav class="action-bar action-bar--single" aria-label="Navigasi Pengesahan">
+          <button type="button" id="btn-submit-lock" class="btn btn-primary" disabled data-i18n="subBtnSubmit">
+            SAHKAN &amp; HANTAR JAWAPAN
+          </button>
+        </nav>
+      </section>
+
+      <!-- Peringkat 2: Resit Pengesahan Selepas Dikunci & Dihantar -->
+      <section id="submit-done-stage" hidden>
+        <p class="eyebrow" data-i18n="subDoneEyebrow">TERKUNCI &amp; DIHANTAR</p>
+        <h1 class="hero-title" data-i18n="subDoneTitle">Terima Kasih! Jawapan Anda Telah Diterima</h1>
+        <p class="hero-lead" data-i18n="subDoneLead">
+          Keseluruhan 30 respons (FPD 1, FPD 2 dan FPD 3) telah disimpan dan dikunci dalam sistem IFM. Tiada tindakan lanjut diperlukan daripada anda pada peringkat ini.
         </p>
 
-        <nav class="action-bar" aria-label="Navigasi Selesai">
-          <button type="button" id="btn-download-json" class="btn btn-primary" data-i18n="cDoneDownloadJsonBtn">
-            Muat Turun Rekod JSON (Mockup)
+        <section class="record-card" aria-labelledby="sub-receipt-heading">
+          <h2 id="sub-receipt-heading" class="record-card-title" data-i18n="subReceiptHeading">
+            RESIT PENGHANTARAN
+          </h2>
+          <dl class="record-list">
+            <dt data-i18n="qDoneParticipantIdLabel">ID Peserta</dt>
+            <dd id="done-participant-id">&mdash;</dd>
+
+            <dt data-i18n="fpdSessionIdLabel">ID Sesi</dt>
+            <dd id="done-session-id">&mdash;</dd>
+
+            <dt data-i18n="subInstrumentLabel">Versi Instrumen</dt>
+            <dd>SD-05 V1.1</dd>
+
+            <dt data-i18n="subStatusLabel">Status</dt>
+            <dd id="done-status-text" data-i18n="subStatusLocked">Terkunci &amp; Dihantar</dd>
+
+            <dt data-i18n="subLockedAtLabel">Masa Penguncian</dt>
+            <dd id="done-locked-at">&mdash;</dd>
+
+            <dt data-i18n="qDoneAnsweredLabel">Dijawab</dt>
+            <dd id="done-answered-count">0 / 30</dd>
+
+            <dt data-i18n="fpdNoRespLabel">Tiada Respons</dt>
+            <dd id="done-noresp-count">0 / 30</dd>
+          </dl>
+        </section>
+
+        <div class="motto-block motto-block--center">
+          <p class="motto-primary" data-i18n="mottoLine1">DIPERHATI &bull; DIUJI &bull; DIULANG</p>
+          <p class="motto-secondary" data-i18n="mottoLine2">Kita Tidak Menilai, Kita Memahami.</p>
+        </div>
+
+        <details class="internal-preview">
+          <summary class="internal-preview-summary" data-i18n="subPreviewToggle">
+            Paparan Simulasi Penghantaran Team IFM (Rujukan Dalaman — Mod Mockup)
+          </summary>
+          <div class="internal-preview-body">
+            <p class="internal-preview-note" data-i18n="subPreviewNote">
+              Format nyah-identiti tanpa nama, tahun kelahiran, umur, nombor telefon atau alamat e-mel. Rekod Tiada Respons dihantar sebagai metadata berasingan.
+            </p>
+            <pre id="fpd-payload-preview" class="payload-preview"></pre>
+          </div>
+        </details>
+
+        <nav class="action-bar action-bar--receipt" aria-label="Tindakan Lanjut">
+          <button type="button" id="btn-download-fpd-json" class="btn btn-primary" data-i18n="subBtnDownloadJson">
+            Muat Turun Payload JSON (Mockup)
           </button>
-          <a href="admin/index.html" class="btn btn-secondary" data-i18n="cDoneAdminLink">
-            Buka Dashboard Admin (/admin)
-          </a>
           <button type="button" id="btn-restart-session" class="btn btn-secondary" data-i18n="qDoneRestartBtn">
             Mula Sesi Baharu (Muka 01)
           </button>
@@ -145,11 +168,12 @@
 
   <footer class="site-footer site-footer--compact">
     <div class="overview-container">
-      <p class="footer-meta" data-i18n="footerMeta">INSAN FUNCTIONAL MAPPING | Versi 1.2</p>
+      <p class="footer-meta" data-i18n="footerMetaSd06">INSAN FUNCTIONAL MAPPING | SD-06 V4.2</p>
     </div>
   </footer>
 
   <script src="js/i18n.js"></script>
+  <script src="js/fpd-items.js"></script>
   <script src="js/mock-store.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -5,16 +5,18 @@
   var STORAGE_CONSENT_KEY = 'ifm_privacy_consent';
   var STORAGE_PARTICIPANT_KEY = 'ifm_participant';
   var STORAGE_GUIDE_KEY = 'ifm_guide_confirmed';
+  var STORAGE_FPD_KEY = 'ifm_fpd_state';
+  var STORAGE_SUBMIT_KEY = 'ifm_fpd_submitted';
   var STORAGE_QUESTIONS_KEY = 'ifm_q_state';
   var STORAGE_CONTEXT_KEY = 'ifm_c_state';
 
   var NOTICE_VERSION = '1.2';
-  var INSTRUMENT_VERSION = '6.1';
-  var CONTEXT_VERSION = '2.1';
+  var FPD_VERSION = 'SD-05 V1.1';
+  var EXCHANGE_VERSION = 'SD-06 V4.2';
   var DEFAULT_LANG = 'ms';
   var SUPPORTED_LANGS = ['ms', 'en', 'zh-Hans'];
-  var QUESTION_DURATION_MS = 15000;
-  var CONTEXT_DURATION_MS = 25000;
+  var FPD_DURATION_MS = 60000;
+  var ADVANCE_GUARD_MS = 200;
 
   function normalizeLang(lang) {
     if (!lang) return null;
@@ -152,6 +154,8 @@
       window.sessionStorage.removeItem(STORAGE_CONSENT_KEY);
       window.sessionStorage.removeItem(STORAGE_PARTICIPANT_KEY);
       window.sessionStorage.removeItem(STORAGE_GUIDE_KEY);
+      window.sessionStorage.removeItem(STORAGE_FPD_KEY);
+      window.sessionStorage.removeItem(STORAGE_SUBMIT_KEY);
       window.sessionStorage.removeItem(STORAGE_QUESTIONS_KEY);
       window.sessionStorage.removeItem(STORAGE_CONTEXT_KEY);
     } catch (e) {
@@ -176,7 +180,8 @@
       { id: 'privacy-back-link', base: 'penerangan.html' },
       { id: 'privacy-back-btn', base: 'penerangan.html' },
       { id: 'start-back-overview', base: 'penerangan.html' },
-      { id: 'guide-back-reg', base: 'mula.html' }
+      { id: 'guide-back-reg', base: 'mula.html' },
+      { id: 'btn-to-submit', base: 'konteks.html' }
     ];
 
     for (var i = 0; i < links.length; i++) {
@@ -200,7 +205,7 @@
       document.title = dict.guidePageTitle;
     } else if (pageType === 'questions' && dict.questionsPageTitle) {
       document.title = dict.questionsPageTitle;
-    } else if (pageType === 'context' && dict.contextPageTitle) {
+    } else if ((pageType === 'context' || pageType === 'submit') && dict.contextPageTitle) {
       document.title = dict.contextPageTitle;
     } else if (dict.pageTitle) {
       document.title = dict.pageTitle;
@@ -511,15 +516,166 @@
   }
 
   /* ========================================================================
-     Muka 04: Panduan Menjawab (IFM-SD-04 V1.1)
+     Muka 04: Panduan Menjawab (IFM-SD-04 V1.4)
      ======================================================================== */
+  function generateSessionId() {
+    var rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+    return 'S-' + rand;
+  }
+
+  function loadFpdState(participantId) {
+    try {
+      var raw = window.sessionStorage.getItem(STORAGE_FPD_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.participantId === participantId && Array.isArray(parsed.responses)) {
+        return parsed;
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveFpdState(state) {
+    try {
+      window.sessionStorage.setItem(STORAGE_FPD_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Abaikan jika sessionStorage disekat
+    }
+  }
+
+  function loadSubmittedRecord(participantId, sessionId) {
+    try {
+      var raw = window.sessionStorage.getItem(STORAGE_SUBMIT_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (
+        parsed &&
+        parsed.teamFpdPayload &&
+        parsed.teamFpdPayload.participantId === participantId &&
+        parsed.teamFpdPayload.sessionId === sessionId
+      ) {
+        return parsed;
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveSubmittedRecord(record) {
+    try {
+      window.sessionStorage.setItem(STORAGE_SUBMIT_KEY, JSON.stringify(record));
+    } catch (e) {
+      // Abaikan jika sessionStorage disekat
+    }
+  }
+
+  function computeFpdStats(responses) {
+    var answered = 0;
+    var noResponse = 0;
+    var bySet = {
+      FPD1: { answered: 0, noResponse: 0, total: 10 },
+      FPD2: { answered: 0, noResponse: 0, total: 10 },
+      FPD3: { answered: 0, noResponse: 0, total: 10 }
+    };
+    for (var i = 0; i < responses.length; i++) {
+      var r = responses[i];
+      var bucket = bySet[r.setId];
+      if (r.answer === 'YES' || r.answer === 'NO') {
+        answered += 1;
+        if (bucket) bucket.answered += 1;
+      } else {
+        noResponse += 1;
+        if (bucket) bucket.noResponse += 1;
+      }
+    }
+    return { answered: answered, noResponse: noResponse, bySet: bySet };
+  }
+
+  /**
+   * Bina payload nyah-identiti mengikut IFM-SD-05 V1.1 & IFM-SD-06 V4.2.
+   * TIADA nama, tahun kelahiran, umur, nombor telefon atau e-mel disertakan.
+   */
+  function buildTeamFpdPayload(state, lockedAtIso) {
+    var yesBySet = { FPD1: [], FPD2: [], FPD3: [] };
+    var noResponses = [];
+
+    for (var i = 0; i < state.responses.length; i++) {
+      var r = state.responses[i];
+      if (r.answer === 'YES') {
+        if (!yesBySet[r.setId]) yesBySet[r.setId] = [];
+        yesBySet[r.setId].push({
+          question: r.num,
+          questionId: r.questionId,
+          internalCode: r.code
+        });
+      } else if (r.status === 'NO_RESPONSE') {
+        noResponses.push({
+          set: r.setId,
+          question: r.num,
+          questionId: r.questionId
+        });
+      }
+    }
+
+    return {
+      participantId: state.participantId,
+      sessionId: state.sessionId,
+      instrumentVersion: FPD_VERSION,
+      exchangeSpecVersion: EXCHANGE_VERSION,
+      status: 'LOCKED_SUBMITTED',
+      lockedAt: lockedAtIso,
+      yesBySet: yesBySet,
+      noResponses: noResponses,
+      controlNote: 'TIADA RESPONS dihantar secara berasingan sebagai metadata kawalan, bukan TIDAK atau input formula.'
+    };
+  }
+
+  function formatTeamFpdPreview(payload, dict) {
+    var noneTxt = dict.subNoneText || 'Tiada';
+    var yesTok = dict.subYesToken || 'YA';
+    var noRespHdr = dict.subNoRespHeader || 'TIADA RESPONS';
+    var qWord = dict.subQuestionWord || 'soalan';
+
+    function fmtSet(label, list) {
+      if (!list || list.length === 0) return label + ': ' + noneTxt;
+      var parts = [];
+      for (var i = 0; i < list.length; i++) {
+        parts.push(String(list[i].question) + ' ' + yesTok);
+      }
+      return label + ': ' + parts.join(' | ');
+    }
+
+    var noRespLine = noneTxt;
+    if (payload.noResponses && payload.noResponses.length > 0) {
+      var nrParts = [];
+      for (var j = 0; j < payload.noResponses.length; j++) {
+        var nr = payload.noResponses[j];
+        var setLbl = nr.set.replace('FPD', 'FPD ');
+        nrParts.push(setLbl + ' \u00b7 ' + qWord + ' ' + nr.question);
+      }
+      noRespLine = nrParts.join(' | ');
+    }
+
+    return [
+      'ID PESERTA: ' + payload.participantId + ' | SESI: ' + payload.sessionId + ' | ' + payload.instrumentVersion,
+      fmtSet('FPD 1', payload.yesBySet.FPD1),
+      fmtSet('FPD 2', payload.yesBySet.FPD2),
+      fmtSet('FPD 3', payload.yesBySet.FPD3),
+      noRespHdr + ': ' + noRespLine
+    ].join('\n');
+  }
+
   function initGuidePage() {
     var initialLang = resolveInitialLang();
     if (!getConsentRecord()) {
       window.location.replace('penerangan.html?lang=' + encodeURIComponent(initialLang));
       return;
     }
-    if (!getParticipantRecord()) {
+    var participant = getParticipantRecord();
+    if (!participant) {
       window.location.replace('mula.html?lang=' + encodeURIComponent(initialLang));
       return;
     }
@@ -568,44 +724,10 @@
   }
 
   /* ========================================================================
-     Muka 05 & 06: Enjin Pemasa Tetap Bersama (IFM-SD-05 V6.1 & IFM-SD-06 V2.1)
+     Muka 05: Field Pattern Detector — FPD 1 / 2 / 3 (IFM-SD-05 V1.1)
+     30 soalan tetap, 60s/soalan, Auto-Next, tiada kembali atau pindaan.
      ======================================================================== */
-  function loadTimedState(storageKey, participantId) {
-    try {
-      var raw = window.sessionStorage.getItem(storageKey);
-      if (!raw) return null;
-      var parsed = JSON.parse(raw);
-      if (parsed && parsed.participantId === participantId && Array.isArray(parsed.responses)) {
-        return parsed;
-      }
-      return null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function saveTimedState(storageKey, state) {
-    try {
-      window.sessionStorage.setItem(storageKey, JSON.stringify(state));
-    } catch (e) {
-      // Abaikan jika sessionStorage disekat
-    }
-  }
-
-  function countResponseStats(responses) {
-    var answered = 0;
-    var skipped = 0;
-    for (var i = 0; i < responses.length; i++) {
-      if (responses[i].status === 'answered') {
-        answered += 1;
-      } else {
-        skipped += 1;
-      }
-    }
-    return { answered: answered, skipped: skipped };
-  }
-
-  function runTimedInstrument(cfg) {
+  function initFpdPage() {
     var initialLang = resolveInitialLang();
     if (!getConsentRecord()) {
       window.location.replace('penerangan.html?lang=' + encodeURIComponent(initialLang));
@@ -620,72 +742,126 @@
       window.location.replace('panduan.html?lang=' + encodeURIComponent(initialLang));
       return;
     }
-    if (cfg.requirePart1Completed) {
-      var part1State = loadTimedState(STORAGE_QUESTIONS_KEY, participant.participantId);
-      if (!part1State || !part1State.completed) {
-        window.location.replace('soalan.html?lang=' + encodeURIComponent(initialLang));
-        return;
-      }
-    }
+    if (!window.IFM_FPD_ITEMS) return;
 
-    var stageEl = document.getElementById(cfg.stageId);
-    var completeEl = document.getElementById(cfg.completeId);
-    var progressEl = document.getElementById(cfg.progressId);
-    var numberEl = document.getElementById(cfg.numberId);
+    var totalItems = window.IFM_FPD_ITEMS.TOTAL_ITEMS;
+    var itemsPerSet = window.IFM_FPD_ITEMS.ITEMS_PER_SET;
+    var durationMs = window.IFM_FPD_ITEMS.DURATION_MS || FPD_DURATION_MS;
+
+    var stageEl = document.getElementById('fpd-stage');
+    var completeEl = document.getElementById('fpd-complete-stage');
+    var eyebrowEl = document.getElementById('fpd-set-eyebrow');
+    var setTitleEl = document.getElementById('fpd-set-title');
+    var setProgressEl = document.getElementById('fpd-set-progress');
+    var overallProgressEl = document.getElementById('fpd-overall-progress');
+    var itemNumberEl = document.getElementById('fpd-item-number');
+    var itemIdEl = document.getElementById('fpd-item-id');
+    var questionTextEl = document.getElementById('fpd-question-text');
+    var guideYesTextEl = document.getElementById('fpd-guide-yes-text');
+    var guideNoTextEl = document.getElementById('fpd-guide-no-text');
     var timerValueEl = document.getElementById('timer-value');
     var timerFillEl = document.getElementById('timer-fill');
     var timerBarEl = document.getElementById('timer-progressbar');
+    var btnYes = document.getElementById('choice-yes');
+    var btnNo = document.getElementById('choice-no');
+    var toSubmitBtn = document.getElementById('btn-to-submit');
+    var pillEls = {
+      FPD1: document.getElementById('fpd-pill-FPD1'),
+      FPD2: document.getElementById('fpd-pill-FPD2'),
+      FPD3: document.getElementById('fpd-pill-FPD3')
+    };
 
-    var items = getDict(initialLang)[cfg.itemsKey] || [];
-    var totalQuestions = items.length;
-
-    var state = loadTimedState(cfg.storageKey, participant.participantId);
+    var state = loadFpdState(participant.participantId);
     if (!state) {
       state = {
         participantId: participant.participantId,
-        instrumentVersion: cfg.instrumentVersion,
+        sessionId: generateSessionId(),
+        instrumentVersion: FPD_VERSION,
+        language: initialLang,
         currentIndex: 0,
-        deadline: Date.now() + cfg.durationMs,
-        currentChoice: null,
+        deadline: null,
         responses: [],
         completed: false
       };
-      saveTimedState(cfg.storageKey, state);
+      saveFpdState(state);
     }
 
     var timerIntervalId = null;
+    var isAdvancing = false;
 
-    function finalizeCurrentQuestion() {
-      var activeItems = getDict(getActiveLang())[cfg.itemsKey] || items;
-      var qObj = activeItems[state.currentIndex];
-      var qId = qObj ? qObj.id : ('Q' + String(state.currentIndex + 1).padStart(2, '0'));
-      var chosen = state.currentChoice;
+    function getActiveItems() {
+      return window.IFM_FPD_ITEMS.getFlatItems(getActiveLang());
+    }
+
+    function updatePills(activeSetId, activeSetIndex) {
+      var order = ['FPD1', 'FPD2', 'FPD3'];
+      for (var i = 0; i < order.length; i++) {
+        var id = order[i];
+        var el = pillEls[id];
+        if (!el) continue;
+        el.classList.toggle('is-active', !state.completed && id === activeSetId);
+        el.classList.toggle('is-done', state.completed || i < activeSetIndex);
+      }
+    }
+
+    function lockAndAdvance(choice) {
+      if (state.completed || isAdvancing) return;
+      isAdvancing = true;
+
+      var items = getActiveItems();
+      var item = items[state.currentIndex];
+      var isAnswered = choice === 'YES' || choice === 'NO';
 
       state.responses.push({
-        questionId: qId,
-        answer: chosen,
-        status: chosen ? 'answered' : 'skipped',
-        recordedAt: new Date().toISOString()
+        setId: item.setId,
+        setLabel: item.setLabel,
+        questionId: item.id,
+        num: item.num,
+        code: item.code,
+        answer: isAnswered ? choice : null,
+        status: isAnswered ? 'ANSWERED' : 'NO_RESPONSE',
+        lang: getActiveLang(),
+        lockedAt: new Date().toISOString()
       });
 
       state.currentIndex += 1;
-      state.currentChoice = null;
-
-      if (state.currentIndex >= totalQuestions) {
+      if (state.currentIndex >= totalItems) {
         state.completed = true;
         state.deadline = null;
       } else {
-        state.deadline = Date.now() + cfg.durationMs;
+        state.deadline = Date.now() + durationMs;
       }
-      saveTimedState(cfg.storageKey, state);
+      saveFpdState(state);
+
+      renderView();
+      window.setTimeout(function () {
+        isAdvancing = false;
+      }, ADVANCE_GUARD_MS);
     }
 
-    function reconcileElapsedTime() {
+    function updateTimerDisplay() {
       if (state.completed) return;
-      var remaining = state.deadline - Date.now();
-      if (remaining <= 0) {
-        finalizeCurrentQuestion();
+      if (!state.deadline) {
+        state.deadline = Date.now() + durationMs;
+        saveFpdState(state);
       }
+      var remainingMs = Math.max(0, state.deadline - Date.now());
+      if (remainingMs <= 0) {
+        lockAndAdvance(null);
+        return;
+      }
+
+      var secondsLeft = Math.ceil(remainingMs / 1000);
+      var pct = Math.max(0, Math.min(100, (remainingMs / durationMs) * 100));
+      var dict = getDict(getActiveLang());
+
+      timerValueEl.textContent = secondsLeft + ' ' + dict.qTimerUnit;
+      timerFillEl.style.width = pct.toFixed(1) + '%';
+      timerBarEl.setAttribute('aria-valuenow', String(secondsLeft));
+
+      var isUrgent = secondsLeft <= 10;
+      timerValueEl.classList.toggle('is-urgent', isUrgent);
+      timerFillEl.classList.toggle('is-urgent', isUrgent);
     }
 
     function renderView() {
@@ -699,137 +875,222 @@
         }
         stageEl.hidden = true;
         completeEl.hidden = false;
-        var stats = countResponseStats(state.responses);
-        cfg.onComplete(participant, stats, totalQuestions, lang);
+        updatePills(null, 3);
+
+        var stats = computeFpdStats(state.responses);
+        document.getElementById('done-participant-id').textContent = state.participantId;
+        document.getElementById('done-session-id').textContent = state.sessionId;
+        document.getElementById('done-answered-count').textContent = stats.answered + ' / ' + totalItems;
+        document.getElementById('done-noresp-count').textContent = stats.noResponse + ' / ' + totalItems;
+        if (toSubmitBtn) {
+          toSubmitBtn.setAttribute('href', 'konteks.html?lang=' + encodeURIComponent(lang));
+        }
         return;
       }
 
       stageEl.hidden = false;
       completeEl.hidden = true;
 
-      var qList = dict[cfg.itemsKey] || items;
-      var qItem = qList[state.currentIndex];
-      var numFormatted = String(state.currentIndex + 1).padStart(2, '0');
-      var totalFormatted = String(totalQuestions).padStart(2, '0');
+      var items = getActiveItems();
+      var item = items[state.currentIndex];
+      var setNumStr = String(item.num).padStart(2, '0');
+      var globalNumStr = String(state.currentIndex + 1).padStart(2, '0');
+      var pagePrefix = lang === 'en' ? 'PAGE 05' : (lang === 'zh-Hans' ? '第 05 页' : 'MUKA 05');
 
-      progressEl.textContent = numFormatted + ' / ' + totalFormatted;
-      numberEl.textContent = numFormatted;
+      eyebrowEl.textContent = pagePrefix + ' \u2022 ' + item.setLabel;
+      setTitleEl.textContent = item.setLabel;
+      setProgressEl.textContent = setNumStr + ' / ' + String(itemsPerSet).padStart(2, '0');
+      overallProgressEl.textContent = globalNumStr + ' / ' + String(totalItems).padStart(2, '0');
+      itemNumberEl.textContent = setNumStr;
+      itemIdEl.textContent = item.id;
+      questionTextEl.textContent = item.text;
+      guideYesTextEl.textContent = item.yesGuide;
+      guideNoTextEl.textContent = item.noGuide;
 
-      cfg.renderItem(qItem, dict, state.currentChoice);
+      // Pastikan tiada jawapan pratanda dan kedua-dua butang sama saiz/warna
+      btnYes.classList.remove('is-selected');
+      btnYes.setAttribute('aria-pressed', 'false');
+      btnNo.classList.remove('is-selected');
+      btnNo.setAttribute('aria-pressed', 'false');
+
+      updatePills(item.setId, item.setIndex);
+
+      // Pemasa bermula selepas soalan dan panduan dipaparkan sepenuhnya
+      if (!state.deadline) {
+        state.deadline = Date.now() + durationMs;
+        saveFpdState(state);
+      }
       updateTimerDisplay();
     }
 
-    function updateTimerDisplay() {
-      if (state.completed) return;
-
-      var remainingMs = Math.max(0, state.deadline - Date.now());
-      if (remainingMs <= 0) {
-        finalizeCurrentQuestion();
-        renderView();
-        return;
-      }
-
-      var secondsLeft = Math.ceil(remainingMs / 1000);
-      var pct = Math.max(0, Math.min(100, (remainingMs / cfg.durationMs) * 100));
-      var dict = getDict(getActiveLang());
-
-      timerValueEl.textContent = secondsLeft + ' ' + dict.qTimerUnit;
-      timerFillEl.style.width = pct.toFixed(1) + '%';
-      timerBarEl.setAttribute('aria-valuenow', String(secondsLeft));
-
-      var isUrgent = secondsLeft <= 5;
-      timerValueEl.classList.toggle('is-urgent', isUrgent);
-      timerFillEl.classList.toggle('is-urgent', isUrgent);
-    }
-
-    var getActiveLang = bindLanguageSwitcher(cfg.pageType, function () {
+    var getActiveLang = bindLanguageSwitcher('questions', function (nextLang) {
+      state.language = nextLang;
+      saveFpdState(state);
       renderView();
     });
 
-    function selectAnswer(choice) {
-      if (state.completed) return;
-      if (state.deadline - Date.now() <= 0) {
-        finalizeCurrentQuestion();
-        renderView();
-        return;
-      }
-      state.currentChoice = choice;
-      saveTimedState(cfg.storageKey, state);
-      var qList = getDict(getActiveLang())[cfg.itemsKey] || items;
-      cfg.renderItem(qList[state.currentIndex], getDict(getActiveLang()), state.currentChoice);
+    btnYes.addEventListener('click', function () {
+      if (state.completed || isAdvancing) return;
+      lockAndAdvance('YES');
+    });
+
+    btnNo.addEventListener('click', function () {
+      if (state.completed || isAdvancing) return;
+      lockAndAdvance('NO');
+    });
+
+    // Selaraskan masa jika halaman dimuat semula
+    if (!state.completed && state.deadline && Date.now() >= state.deadline) {
+      lockAndAdvance(null);
+    } else {
+      renderView();
     }
-
-    cfg.bindChoices(selectAnswer);
-
-    reconcileElapsedTime();
-    renderView();
 
     if (!state.completed) {
       timerIntervalId = window.setInterval(updateTimerDisplay, 200);
     }
 
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && !state.completed) {
-        reconcileElapsedTime();
-        renderView();
+      if (!document.hidden && !state.completed && state.deadline && Date.now() >= state.deadline) {
+        lockAndAdvance(null);
       }
     });
   }
 
-  function initQuestionsPage() {
-    var textEl = document.getElementById('question-text');
-    var hintEl = document.getElementById('question-hint');
-    var btnYes = document.getElementById('choice-yes');
-    var btnNo = document.getElementById('choice-no');
-    var nextPart2Btn = document.getElementById('btn-next-part2');
+  /* ========================================================================
+     Muka 06: Pengesahan & Penghantaran Respons (IFM-SD-06 V4.2)
+     ======================================================================== */
+  function initSubmitPage() {
+    var initialLang = resolveInitialLang();
+    if (!getConsentRecord()) {
+      window.location.replace('penerangan.html?lang=' + encodeURIComponent(initialLang));
+      return;
+    }
+    var participant = getParticipantRecord();
+    if (!participant) {
+      window.location.replace('mula.html?lang=' + encodeURIComponent(initialLang));
+      return;
+    }
+    if (!getGuideConfirmed()) {
+      window.location.replace('panduan.html?lang=' + encodeURIComponent(initialLang));
+      return;
+    }
 
-    runTimedInstrument({
-      pageType: 'questions',
-      storageKey: STORAGE_QUESTIONS_KEY,
-      instrumentVersion: INSTRUMENT_VERSION,
-      durationMs: QUESTION_DURATION_MS,
-      itemsKey: 'qItems',
-      stageId: 'question-stage',
-      completeId: 'question-complete-stage',
-      progressId: 'question-progress',
-      numberId: 'question-number-label',
-      requirePart1Completed: false,
-      renderItem: function (qItem, dict, currentChoice) {
-        textEl.textContent = qItem ? qItem.text : '';
-        var isYes = currentChoice === 'YES';
-        var isNo = currentChoice === 'NO';
-        btnYes.classList.toggle('is-selected', isYes);
-        btnYes.setAttribute('aria-pressed', isYes ? 'true' : 'false');
-        btnNo.classList.toggle('is-selected', isNo);
-        btnNo.setAttribute('aria-pressed', isNo ? 'true' : 'false');
-        hintEl.textContent = currentChoice ? dict.qSelectedHint : dict.qUnselectedHint;
-      },
-      bindChoices: function (selectAnswer) {
-        btnYes.addEventListener('click', function () {
-          selectAnswer('YES');
-        });
-        btnNo.addEventListener('click', function () {
-          selectAnswer('NO');
-        });
-      },
-      onComplete: function (participant, stats, totalQuestions, lang) {
-        document.getElementById('done-participant-id').textContent = participant.participantId;
-        document.getElementById('done-answered-count').textContent = stats.answered + ' / ' + totalQuestions;
-        document.getElementById('done-skipped-count').textContent = stats.skipped + ' / ' + totalQuestions;
-        if (nextPart2Btn) {
-          nextPart2Btn.setAttribute('href', 'konteks.html?lang=' + encodeURIComponent(lang));
-        }
-      }
-    });
-  }
+    var fpdState = loadFpdState(participant.participantId);
+    if (!fpdState || !fpdState.completed || fpdState.responses.length < 30) {
+      window.location.replace('soalan.html?lang=' + encodeURIComponent(initialLang));
+      return;
+    }
 
-  function initContextPage() {
-    var situationEl = document.getElementById('context-situation');
-    var promptEl = document.getElementById('context-prompt');
-    var hintEl = document.getElementById('context-hint');
-    var choiceBtns = document.querySelectorAll('.choice-option[data-choice]');
+    var confirmStage = document.getElementById('submit-confirm-stage');
+    var doneStage = document.getElementById('submit-done-stage');
+    var confirmCheckbox = document.getElementById('submit-confirm-checkbox');
+    var submitBtn = document.getElementById('btn-submit-lock');
+    var downloadBtn = document.getElementById('btn-download-fpd-json');
     var restartBtn = document.getElementById('btn-restart-session');
-    var optionKeys = ['A', 'B', 'C', 'D', 'E'];
+    var previewEl = document.getElementById('fpd-payload-preview');
+
+    var submitted = loadSubmittedRecord(participant.participantId, fpdState.sessionId);
+
+    function formatSetStatus(setStats, dict) {
+      var fmt = dict.subSetStatusFmt || '{answered} / {total} dijawab ({noresp} tiada respons)';
+      return fmt
+        .replace('{answered}', String(setStats.answered))
+        .replace('{total}', String(setStats.total))
+        .replace('{noresp}', String(setStats.noResponse));
+    }
+
+    function renderView() {
+      var lang = getActiveLang();
+      var dict = getDict(lang);
+      var stats = computeFpdStats(fpdState.responses);
+
+      if (submitted && submitted.teamFpdPayload) {
+        confirmStage.hidden = true;
+        doneStage.hidden = false;
+
+        var payload = submitted.teamFpdPayload;
+        document.getElementById('done-participant-id').textContent = payload.participantId;
+        document.getElementById('done-session-id').textContent = payload.sessionId;
+        document.getElementById('done-locked-at').textContent = payload.lockedAt;
+        document.getElementById('done-answered-count').textContent = stats.answered + ' / 30';
+        document.getElementById('done-noresp-count').textContent = stats.noResponse + ' / 30';
+
+        if (previewEl) {
+          previewEl.textContent = formatTeamFpdPreview(payload, dict);
+        }
+        return;
+      }
+
+      confirmStage.hidden = false;
+      doneStage.hidden = true;
+
+      document.getElementById('sub-participant-id').textContent = fpdState.participantId;
+      document.getElementById('sub-session-id').textContent = fpdState.sessionId;
+      document.getElementById('sub-instrument-version').textContent = fpdState.instrumentVersion;
+      document.getElementById('sub-set-FPD1').textContent = formatSetStatus(stats.bySet.FPD1, dict);
+      document.getElementById('sub-set-FPD2').textContent = formatSetStatus(stats.bySet.FPD2, dict);
+      document.getElementById('sub-set-FPD3').textContent = formatSetStatus(stats.bySet.FPD3, dict);
+      document.getElementById('sub-total-noresp').textContent = stats.noResponse + ' / 30';
+    }
+
+    var getActiveLang = bindLanguageSwitcher('submit', function () {
+      renderView();
+    });
+
+    if (confirmCheckbox && submitBtn) {
+      confirmCheckbox.checked = false;
+      submitBtn.disabled = true;
+
+      confirmCheckbox.addEventListener('change', function () {
+        submitBtn.disabled = !confirmCheckbox.checked;
+      });
+
+      submitBtn.addEventListener('click', function () {
+        if (!confirmCheckbox.checked || submitted) {
+          submitBtn.disabled = true;
+          return;
+        }
+        var lockedAt = new Date().toISOString();
+        var teamFpdPayload = buildTeamFpdPayload(fpdState, lockedAt);
+
+        submitted = {
+          teamFpdPayload: teamFpdPayload,
+          consent: getConsentRecord(),
+          lang: getActiveLang(),
+          lockedAt: lockedAt
+        };
+        saveSubmittedRecord(submitted);
+
+        if (window.IFM_MOCK_STORE && typeof window.IFM_MOCK_STORE.saveFpdSubmission === 'function') {
+          window.IFM_MOCK_STORE.saveFpdSubmission({
+            participant: participant,
+            consent: getConsentRecord(),
+            teamFpdPayload: teamFpdPayload,
+            responses: fpdState.responses,
+            lang: getActiveLang()
+          });
+        }
+
+        renderView();
+      });
+    }
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', function () {
+        if (!submitted || !submitted.teamFpdPayload) return;
+        // Muat turun payload nyah-identiti Team FPD sahaja (tiada PII mengikut SD-06 V4.2)
+        var blob = new Blob([JSON.stringify(submitted.teamFpdPayload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = submitted.teamFpdPayload.participantId + '_' + submitted.teamFpdPayload.sessionId + '_SD06.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
 
     if (restartBtn) {
       restartBtn.addEventListener('click', function () {
@@ -840,84 +1101,7 @@
       });
     }
 
-    runTimedInstrument({
-      pageType: 'context',
-      storageKey: STORAGE_CONTEXT_KEY,
-      instrumentVersion: CONTEXT_VERSION,
-      durationMs: CONTEXT_DURATION_MS,
-      itemsKey: 'cItems',
-      stageId: 'context-stage',
-      completeId: 'context-complete-stage',
-      progressId: 'context-progress',
-      numberId: 'context-number-label',
-      requirePart1Completed: true,
-      renderItem: function (cItem, dict, currentChoice) {
-        situationEl.textContent = cItem ? cItem.situation : '';
-        promptEl.textContent = cItem ? cItem.prompt : '';
-
-        for (var i = 0; i < optionKeys.length; i++) {
-          var key = optionKeys[i];
-          var labelEl = document.getElementById('choice-label-' + key);
-          if (labelEl && cItem && cItem.options) {
-            labelEl.textContent = cItem.options[key] || '';
-          }
-        }
-
-        for (var j = 0; j < choiceBtns.length; j++) {
-          var btn = choiceBtns[j];
-          var isSelected = btn.getAttribute('data-choice') === currentChoice;
-          btn.classList.toggle('is-selected', isSelected);
-          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        }
-
-        hintEl.textContent = currentChoice ? dict.cSelectedHint : dict.cUnselectedHint;
-      },
-      bindChoices: function (selectAnswer) {
-        for (var i = 0; i < choiceBtns.length; i++) {
-          choiceBtns[i].addEventListener('click', function () {
-            selectAnswer(this.getAttribute('data-choice'));
-          });
-        }
-      },
-      onComplete: function (participant, stats, totalQuestions, lang) {
-        var part1State = loadTimedState(STORAGE_QUESTIONS_KEY, participant.participantId);
-        var part2State = loadTimedState(STORAGE_CONTEXT_KEY, participant.participantId);
-        var part1Stats = part1State ? countResponseStats(part1State.responses) : { answered: 0 };
-        document.getElementById('done-participant-id').textContent = participant.participantId;
-        document.getElementById('done-part1-answered').textContent = part1Stats.answered + ' / ' + totalQuestions;
-        document.getElementById('done-answered-count').textContent = stats.answered + ' / ' + totalQuestions;
-        document.getElementById('done-skipped-count').textContent = stats.skipped + ' / ' + totalQuestions;
-
-        var savedRecord = null;
-        if (window.IFM_MOCK_STORE) {
-          savedRecord = window.IFM_MOCK_STORE.saveFromParticipantFlow(
-            participant,
-            getConsentRecord(),
-            part1State ? part1State.responses : [],
-            part2State ? part2State.responses : [],
-            lang
-          );
-        }
-
-        var downloadBtn = document.getElementById('btn-download-json');
-        if (downloadBtn) {
-          downloadBtn.onclick = function () {
-            if (!window.IFM_MOCK_STORE || !savedRecord) return;
-            var payload = window.IFM_MOCK_STORE.exportRecordJson(savedRecord.recordId);
-            if (!payload) return;
-            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = (participant.participantId || 'IFM') + '_record.json';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-          };
-        }
-      }
-    });
+    renderView();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -933,9 +1117,9 @@
     } else if (page === 'guide') {
       initGuidePage();
     } else if (page === 'questions') {
-      initQuestionsPage();
-    } else if (page === 'context') {
-      initContextPage();
+      initFpdPage();
+    } else if (page === 'submit' || page === 'context') {
+      initSubmitPage();
     }
   });
 })();

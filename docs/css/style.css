@@ -1080,7 +1080,7 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Muka 04: Panduan Menjawab (IFM-SD-04)
+   Muka 04: Panduan Menjawab (IFM-SD-04 V1.4)
    ========================================================================== */
 
 .guide-rules {
@@ -1095,6 +1095,263 @@ select:focus-visible {
   font-size: 0.96875rem;
   line-height: 1.65;
   color: var(--text-body);
+}
+
+.fpd-summary-box {
+  margin: 0 0 24px;
+  padding: 20px 22px;
+  background-color: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.fpd-summary-heading {
+  margin: 0 0 12px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+
+.fpd-set-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fpd-set-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+}
+
+.fpd-summary-sub {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.fpd-summary-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.guide-section {
+  margin: 0 0 22px;
+}
+
+.guide-section-heading {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+
+.guide-section-text {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.guide-section-text:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 540px) {
+  .action-bar--guide {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.action-bar--single {
+  display: block;
+}
+
+@media (min-width: 480px) {
+  .action-bar--receipt {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==========================================================================
+   Muka 05: Field Pattern Detector — FPD 1 / 2 / 3 (IFM-SD-05 V1.1)
+   ========================================================================== */
+
+.progress-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.question-progress-overall {
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.fpd-set-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.fpd-set-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 4px 8px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.fpd-set-pill.is-active {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.fpd-set-pill.is-done {
+  border-color: var(--gold);
+  color: var(--navy);
+  background-color: #fbf8f1;
+}
+
+.question-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.question-card-top .question-number {
+  margin: 0;
+}
+
+.question-id-tag {
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg-page);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.fpd-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.fpd-guide-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.fpd-guide-row dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--navy);
+}
+
+.fpd-guide-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.choice-btn.is-equal {
+  background-color: var(--bg-page);
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Muka 06: Pengesahan & Penghantaran Respons (IFM-SD-06 V4.2)
+   ========================================================================== */
+
+.motto-block--center {
+  text-align: center;
+  margin: 8px 0 24px;
+}
+
+.internal-preview {
+  margin: 0 0 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background-color: var(--bg-surface);
+}
+
+.internal-preview-summary {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.internal-preview-body {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.internal-preview-note {
+  margin: 12px 0 10px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.payload-preview {
+  margin: 0;
+  padding: 14px 16px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--navy);
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .guide-parts {

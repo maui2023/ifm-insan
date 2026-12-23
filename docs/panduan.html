@@ -43,7 +43,7 @@
       <p class="eyebrow" data-i18n="guideEyebrow">MUKA 04 &bull; PANDUAN MENJAWAB</p>
       <h1 class="hero-title" data-i18n="guideTitle">PANDUAN MENJAWAB</h1>
       <p class="hero-lead" data-i18n="guideLead">
-        Sila baca setiap soalan dengan teliti.
+        Sila baca setiap soalan dan panduan menjawab dengan teliti.
       </p>
 
       <ul class="guide-rules">
@@ -61,39 +61,46 @@
         </li>
       </ul>
 
-      <div class="guide-parts">
-        <section class="guide-part-card" aria-labelledby="part1-title">
-          <h2 id="part1-title" class="guide-part-title" data-i18n="guidePart1Title">
-            BAHAGIAN 1 — SOALAN KECENDERUNGAN
-          </h2>
-          <p class="guide-part-desc" data-i18n="guidePart1Desc">
-            Pilih satu jawapan bagi setiap soalan.
-          </p>
-          <p class="guide-part-options" data-i18n="guidePart1Options">
-            YA / TIDAK
-          </p>
-        </section>
+      <section class="fpd-summary-box" aria-labelledby="fpd-summary-title">
+        <h2 id="fpd-summary-title" class="fpd-summary-heading" data-i18n="guideSummaryHeading">
+          30 SOALAN &bull; 3 SET
+        </h2>
+        <div class="fpd-set-row" aria-label="Set FPD">
+          <span class="fpd-set-label">FPD 1</span>
+          <span class="fpd-set-label">FPD 2</span>
+          <span class="fpd-set-label">FPD 3</span>
+        </div>
+        <p class="fpd-summary-sub" data-i18n="guideSummarySub">
+          10 soalan setiap set &bull; YA / TIDAK
+        </p>
+        <p class="fpd-summary-note" data-i18n="guideSummaryNote">
+          60 saat setiap soalan. Anda boleh menjawab lebih awal. Jumlah maksimum masa menjawab ialah 30 minit.
+        </p>
+      </section>
 
-        <section class="guide-part-card" aria-labelledby="part2-title">
-          <h2 id="part2-title" class="guide-part-title" data-i18n="guidePart2Title">
-            BAHAGIAN 2 — SOALAN KONTEKS
-          </h2>
-          <p class="guide-part-desc" data-i18n="guidePart2Desc">
-            Pilih satu jawapan yang paling menggambarkan pendekatan atau tindakan anda dalam situasi yang diberikan.
-          </p>
-          <p class="guide-part-options" data-i18n="guidePart2Options">
-            A / B / C / D / E
-          </p>
-        </section>
-      </div>
+      <section class="guide-section" aria-labelledby="guide-choices-heading">
+        <h2 id="guide-choices-heading" class="guide-section-heading" data-i18n="guideChoicesHeading">
+          PANDUAN PILIHAN
+        </h2>
+        <p class="guide-section-text" data-i18n="guideChoiceYes">
+          YA — Jika pernyataan dan panduan YA lebih menggambarkan diri anda.
+        </p>
+        <p class="guide-section-text" data-i18n="guideChoiceNo">
+          TIDAK — Jika panduan TIDAK lebih menggambarkan diri anda.
+        </p>
+        <p class="guide-section-text" data-i18n="guideChoiceBoth">
+          Jika kedua-duanya sesuai, pilih kecenderungan yang lebih lazim dalam kehidupan anda.
+        </p>
+      </section>
 
-      <div class="draft-banner timer-notice" data-i18n="guideTimerNotice">
-        Had Masa Soalan: Bahagian 1 (Soalan Kecenderungan) mempunyai tempoh 15 saat setiap soalan, manakala Bahagian 2 (Soalan Konteks Berstruktur) mempunyai tempoh 25 saat setiap soalan. Anda boleh menukar jawapan dalam tempoh tersebut sebelum sistem beralih secara automatik ke soalan seterusnya. Jika tiada jawapan dipilih apabila masa tamat, soalan akan dilangkau secara automatik.
-      </div>
-
-      <p class="mandatory-note" data-i18n="guideMandatoryNote">
-        Semua soalan wajib dijawab.
-      </p>
+      <section class="guide-section" aria-labelledby="guide-before-heading">
+        <h2 id="guide-before-heading" class="guide-section-heading" data-i18n="guideBeforeHeading">
+          SEBELUM MULA
+        </h2>
+        <p class="guide-section-text" data-i18n="guideBeforeBody">
+          Soalan bergerak secara automatik selepas jawapan dipilih atau masa tamat. Anda tidak boleh kembali, mengulang atau meminda jawapan. Selepas FPD 3, sahkan dan hantar jawapan kepada sistem IFM.
+        </p>
+      </section>
 
       <section class="privacy-section" aria-label="Pengesahan Panduan">
         <label class="consent-label" for="guide-confirm-checkbox">
@@ -109,7 +116,7 @@
         </label>
       </section>
 
-      <nav class="action-bar" aria-label="Navigasi Muka 04">
+      <nav class="action-bar action-bar--guide" aria-label="Navigasi Muka 04">
         <a href="mula.html" id="guide-back-reg" class="btn btn-secondary" data-i18n="btnBack">
           KEMBALI
         </a>
@@ -122,7 +129,7 @@
 
   <footer class="site-footer site-footer--compact">
     <div class="overview-container">
-      <p class="footer-meta" data-i18n="footerMeta">INSAN FUNCTIONAL MAPPING | Versi 1.2</p>
+      <p class="footer-meta" data-i18n="footerMetaV14">INSAN FUNCTIONAL MAPPING | Versi 1.4</p>
     </div>
   </footer>
 

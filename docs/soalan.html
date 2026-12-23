@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <title>IFM — Insan Functional Mapping | Soalan Kecenderungan</title>
+  <title>IFM — Insan Functional Mapping | Field Pattern Detector</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,71 +40,99 @@
 
   <main class="overview-main">
     <div class="overview-container">
-      <section id="question-stage" aria-live="polite">
+      <section id="fpd-stage" aria-live="polite">
         <div class="question-meta-header">
           <div>
-            <p class="eyebrow" data-i18n="qEyebrow">MUKA 05 &bull; BAHAGIAN 1</p>
-            <h1 class="question-page-title" data-i18n="qTitle">SOALAN KECENDERUNGAN</h1>
-            <p class="question-page-subtitle" data-i18n="qSubtitle">10 soalan &bull; Instrumen ujian rintis</p>
+            <p class="eyebrow" id="fpd-set-eyebrow">MUKA 05 &bull; FPD 1</p>
+            <h1 class="question-page-title" id="fpd-set-title">FPD 1</h1>
+            <p class="question-page-subtitle" data-i18n="fpdSubtitle">
+              Pilih jawapan yang paling menggambarkan kebiasaan diri anda.
+            </p>
           </div>
-          <div class="question-progress-badge" id="question-progress">01 / 10</div>
+          <div class="progress-badges">
+            <div class="question-progress-badge" id="fpd-set-progress">01 / 10</div>
+            <div class="question-progress-overall" id="fpd-overall-progress">01 / 30</div>
+          </div>
+        </div>
+
+        <div class="fpd-set-tabs" aria-hidden="true">
+          <span class="fpd-set-pill is-active" id="fpd-pill-FPD1">FPD 1</span>
+          <span class="fpd-set-pill" id="fpd-pill-FPD2">FPD 2</span>
+          <span class="fpd-set-pill" id="fpd-pill-FPD3">FPD 3</span>
         </div>
 
         <div class="timer-block" aria-label="Pemasa Soalan">
           <div class="timer-row">
             <span class="timer-label" data-i18n="qTimerLabel">Baki Masa</span>
-            <span class="timer-value" id="timer-value">15 <span data-i18n="qTimerUnit">saat</span></span>
+            <span class="timer-value" id="timer-value">60 saat</span>
           </div>
-          <div class="timer-track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="15" id="timer-progressbar">
+          <div class="timer-track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60" id="timer-progressbar">
             <div class="timer-fill" id="timer-fill"></div>
           </div>
         </div>
 
         <article class="question-card">
-          <p class="question-number" id="question-number-label">01</p>
-          <p class="question-text" id="question-text"></p>
+          <div class="question-card-top">
+            <p class="question-number" id="fpd-item-number">01</p>
+            <p class="question-id-tag" id="fpd-item-id">FPD1-Q01</p>
+          </div>
+          <p class="question-text" id="fpd-question-text"></p>
+
+          <dl class="fpd-guide-list">
+            <div class="fpd-guide-row">
+              <dt id="fpd-guide-yes-label" data-i18n="fpdOptYes">YA</dt>
+              <dd id="fpd-guide-yes-text"></dd>
+            </div>
+            <div class="fpd-guide-row">
+              <dt id="fpd-guide-no-label" data-i18n="fpdOptNo">TIDAK</dt>
+              <dd id="fpd-guide-no-text"></dd>
+            </div>
+          </dl>
 
           <div class="choice-group" role="group" aria-label="Pilihan Jawapan">
             <button type="button" class="choice-btn" id="choice-yes" data-choice="YES" aria-pressed="false">
-              <span data-i18n="qOptYes">YA</span>
+              <span data-i18n="fpdOptYes">YA</span>
             </button>
             <button type="button" class="choice-btn" id="choice-no" data-choice="NO" aria-pressed="false">
-              <span data-i18n="qOptNo">TIDAK</span>
+              <span data-i18n="fpdOptNo">TIDAK</span>
             </button>
           </div>
 
-          <p class="question-hint" id="question-hint" data-i18n="qUnselectedHint">
-            Sila pilih satu jawapan dalam tempoh 15 saat. Soalan tanpa jawapan akan dilangkau automatik apabila masa tamat.
+          <p class="question-hint" data-i18n="fpdAutoNextHint">
+            Jawapan akan dikunci dan beralih secara automatik ke soalan seterusnya selepas dipilih atau apabila masa 60 saat tamat. Anda tidak boleh kembali atau meminda jawapan.
           </p>
         </article>
       </section>
 
-      <section id="question-complete-stage" hidden>
-        <p class="eyebrow" data-i18n="qDoneEyebrow">BAHAGIAN 1 SELESAI</p>
-        <h1 class="hero-title" data-i18n="qDoneTitle">Semua Soalan Kecenderungan Telah Selesai</h1>
-        <p class="hero-lead" data-i18n="qDoneLead">
-          Terima kasih. Semua 10 item bagi Bahagian 1 (Soalan Kecenderungan) telah diproses mengikut had masa 15 saat setiap soalan. Sila teruskan ke Bahagian 2 (Soalan Konteks Berstruktur).
+      <section id="fpd-complete-stage" hidden>
+        <p class="eyebrow" data-i18n="fpdDoneEyebrow">FPD 1, 2 &amp; 3 SELESAI</p>
+        <h1 class="hero-title" data-i18n="fpdDoneTitle">Semua 30 Soalan Telah Selesai</h1>
+        <p class="hero-lead" data-i18n="fpdDoneLead">
+          Terima kasih. Semua 3 set (FPD 1, FPD 2 dan FPD 3) telah diproses. Sila teruskan ke halaman pengesahan untuk menyemak status dan menghantar jawapan anda kepada sistem IFM.
         </p>
 
-        <section class="record-card" aria-labelledby="done-summary-heading">
-          <h2 id="done-summary-heading" class="record-card-title" data-i18n="qTitle">
-            SOALAN KECENDERUNGAN
+        <section class="record-card" aria-labelledby="fpd-done-summary-heading">
+          <h2 id="fpd-done-summary-heading" class="record-card-title" data-i18n="fpdDoneSummaryHeading">
+            RINGKASAN SESI
           </h2>
           <dl class="record-list">
             <dt data-i18n="qDoneParticipantIdLabel">ID Peserta</dt>
-            <dd id="done-participant-id">—</dd>
+            <dd id="done-participant-id">&mdash;</dd>
+
+            <dt data-i18n="fpdSessionIdLabel">ID Sesi</dt>
+            <dd id="done-session-id">&mdash;</dd>
 
             <dt data-i18n="qDoneAnsweredLabel">Dijawab</dt>
-            <dd id="done-answered-count">0 / 10</dd>
+            <dd id="done-answered-count">0 / 30</dd>
 
-            <dt data-i18n="qDoneSkippedLabel">Dilangkau (Tamat Masa)</dt>
-            <dd id="done-skipped-count">0 / 10</dd>
+            <dt data-i18n="fpdNoRespLabel">Tiada Respons</dt>
+            <dd id="done-noresp-count">0 / 30</dd>
           </dl>
         </section>
 
-        <nav class="action-bar" aria-label="Navigasi Selesai">
-          <a href="konteks.html" id="btn-next-part2" class="btn btn-primary" data-i18n="qDoneNextBtn">
-            TERUSKAN KE BAHAGIAN 2 (MUKA 06)
+        <nav class="action-bar action-bar--single" aria-label="Navigasi ke Pengesahan">
+          <a href="konteks.html" id="btn-to-submit" class="btn btn-primary" data-i18n="fpdDoneNextBtn">
+            TERUSKAN KE PENGESAHAN &amp; PENGHANTARAN (MUKA 06)
           </a>
         </nav>
       </section>
@@ -113,11 +141,12 @@
 
   <footer class="site-footer site-footer--compact">
     <div class="overview-container">
-      <p class="footer-meta" data-i18n="footerMeta">INSAN FUNCTIONAL MAPPING | Versi 1.2</p>
+      <p class="footer-meta" data-i18n="footerMetaSd05">INSAN FUNCTIONAL MAPPING | SD-05 V1.1</p>
     </div>
   </footer>
 
   <script src="js/i18n.js"></script>
+  <script src="js/fpd-items.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

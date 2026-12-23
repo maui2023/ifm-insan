@@ -2,6 +2,7 @@
   'use strict';
 
   var RECORDS_KEY = 'ifm_mock_records_v1';
+  var FPD_SUBMISSIONS_KEY = 'ifm_mock_fpd_v1';
   var AUDIT_KEY = 'ifm_mock_audit_v1';
   var SCHEMA_VERSION = '1.0-mockup';
 
@@ -716,6 +717,42 @@
     return result;
   }
 
+  function saveFpdSubmission(submission) {
+    if (!submission || !submission.teamFpdPayload || !submission.teamFpdPayload.participantId) {
+      return null;
+    }
+    var list = readStorage(FPD_SUBMISSIONS_KEY, []);
+    if (!Array.isArray(list)) list = [];
+
+    for (var i = 0; i < list.length; i++) {
+      if (
+        list[i] &&
+        list[i].teamFpdPayload &&
+        list[i].teamFpdPayload.participantId === submission.teamFpdPayload.participantId &&
+        list[i].teamFpdPayload.sessionId === submission.teamFpdPayload.sessionId
+      ) {
+        // Anti-overwrite: locked FPD submission cannot be overwritten directly
+        return clone(list[i]);
+      }
+    }
+
+    var recordId = generateRecordId();
+    var entry = clone(submission);
+    entry.recordId = recordId;
+    entry.savedAt = nowIso();
+
+    list.unshift(entry);
+    writeStorage(FPD_SUBMISSIONS_KEY, list);
+    appendAudit(
+      'FPD_RESPONSES_LOCKED',
+      recordId,
+      submission.teamFpdPayload.participantId,
+      'participant',
+      'SD-05 V1.1 / SD-06 V4.2 | Sesi ' + submission.teamFpdPayload.sessionId
+    );
+    return clone(entry);
+  }
+
   function clearAll(actor) {
     writeStorage(RECORDS_KEY, []);
     writeStorage(AUDIT_KEY, []);
@@ -729,6 +766,7 @@
     getRecordById: getRecordById,
     getAuditLogs: getAuditLogs,
     saveFromParticipantFlow: saveFromParticipantFlow,
+    saveFpdSubmission: saveFpdSubmission,
     lockNumericIndicators: lockNumericIndicators,
     reprocessBirthDate11A: reprocessBirthDate11A,
     confirmRoute: confirmRoute,
